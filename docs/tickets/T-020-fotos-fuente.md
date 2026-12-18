@@ -1,6 +1,6 @@
 # T-020: Fotos fuente de los personajes
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** assets
 **Rama:** `feature/T-020-fotos-fuente`
 
