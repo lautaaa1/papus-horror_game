@@ -20,7 +20,7 @@
 
 | Ticket | Descripción | Estado |
 |---|---|---|
-| T-013 | Pintado de personajes reutilizable: separar lo común (cara, pelo, relleno de costuras) de la ropa por personaje; datos de la foto en un archivo de config. Pablo sale igual que ahora | Pendiente |
+| T-013 | Pintado de personajes reutilizable: separar lo común (cara, pelo, relleno de costuras) de la ropa por personaje; datos de la foto en un archivo de config. Pablo sale igual que ahora | En progreso |
 | T-014 | NPC Mauri: cara, remera blanca con la cara de Kanye, short marrón, zapatillas de cuero; 1,65 m | Pendiente |
 | T-015 | NPC Tavo: cara, en cuero, short de jean baggy, zapatillas negras; 1,74 m | Pendiente |
 | T-016 | NPC Moya: cara, remera "AMO RACING Y AXEL", chupín de jean roto, zapatillas negras; 1,68 m | Pendiente |
