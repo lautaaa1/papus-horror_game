@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/entities/ascensor/ascensor.gd" id="1_ascensor"]
+[ext_resource type="Script" path="res://src/systems/interaction/interactable.gd" id="2_interactable"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_cabina"]
+albedo_color = Color(0.5, 0.5, 0.52, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_boton"]
+albedo_color = Color(0.9, 0.6, 0.1, 1)
+emission_enabled = true
+emission = Color(0.9, 0.6, 0.1, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="BoxMesh" id="Mesh_horizontal"]
+material = SubResource("Mat_cabina")
+size = Vector3(1.14, 0.1, 1.14)
+
+[sub_resource type="BoxShape3D" id="Shape_horizontal"]
+size = Vector3(1.14, 0.1, 1.14)
+
+[sub_resource type="BoxMesh" id="Mesh_fondo"]
+material = SubResource("Mat_cabina")
+size = Vector3(1.14, 2.3, 0.05)
+
+[sub_resource type="BoxShape3D" id="Shape_fondo"]
+size = Vector3(1.14, 2.3, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_lateral"]
+material = SubResource("Mat_cabina")
+size = Vector3(0.05, 2.3, 1.14)
+
+[sub_resource type="BoxShape3D" id="Shape_lateral"]
+size = Vector3(0.05, 2.3, 1.14)
+
+[sub_resource type="BoxMesh" id="Mesh_boton"]
+material = SubResource("Mat_boton")
+size = Vector3(0.03, 0.1, 0.1)
+
+[sub_resource type="BoxShape3D" id="Shape_boton"]
+size = Vector3(0.1, 0.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_interior"]
+size = Vector3(1.0, 2.0, 1.0)
+
+[node name="Ascensor" type="Node3D"]
+script = ExtResource("1_ascensor")
+
+[node name="Cabina" type="AnimatableBody3D" parent="."]
+unique_name_in_owner = true
+sync_to_physics = true
+
+[node name="Piso" type="MeshInstance3D" parent="Cabina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("Mesh_horizontal")
+
+[node name="PisoColision" type="CollisionShape3D" parent="Cabina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+shape = SubResource("Shape_horizontal")
+
+[node name="Techo" type="MeshInstance3D" parent="Cabina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+mesh = SubResource("Mesh_horizontal")
+
+[node name="TechoColision" type="CollisionShape3D" parent="Cabina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 0)
+shape = SubResource("Shape_horizontal")
+
+[node name="Fondo" type="MeshInstance3D" parent="Cabina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.545)
+mesh = SubResource("Mesh_fondo")
+
+[node name="FondoColision" type="CollisionShape3D" parent="Cabina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.545)
+shape = SubResource("Shape_fondo")
+
+[node name="LateralIzq" type="MeshInstance3D" parent="Cabina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.545, 1.15, 0)
+mesh = SubResource("Mesh_lateral")
+
+[node name="LateralIzqColision" type="CollisionShape3D" parent="Cabina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.545, 1.15, 0)
+shape = SubResource("Shape_lateral")
+
+[node name="LateralDer" type="MeshInstance3D" parent="Cabina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.545, 1.15, 0)
+mesh = SubResource("Mesh_lateral")
+
+[node name="LateralDerColision" type="CollisionShape3D" parent="Cabina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.545, 1.15, 0)
+shape = SubResource("Shape_lateral")
+
+[node name="Luz" type="OmniLight3D" parent="Cabina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
+light_color = Color(0.9, 0.95, 1, 1)
+light_energy = 0.4
+shadow_enabled = true
+omni_range = 2.0
+
+[node name="Boton" type="MeshInstance3D" parent="Cabina"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.505, 1.2, -0.2)
+mesh = SubResource("Mesh_boton")
+
+[node name="Interactable" type="Area3D" parent="Cabina/Boton"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_interactable")
+prompt_text = "Usar ascensor"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabina/Boton/Interactable"]
+shape = SubResource("Shape_boton")
+
+[node name="Interior" type="Area3D" parent="Cabina"]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cabina/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("Shape_interior")
+
+[connection signal="interacted" from="Cabina/Boton/Interactable" to="." method="_on_boton_interacted"]

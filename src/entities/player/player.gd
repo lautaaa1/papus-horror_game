@@ -1,0 +1,44 @@
+class_name Player
+extends CharacterBody3D
+
+const MAX_PITCH_DEG: float = 89.0
+
+@export var walk_speed: float = 3.0
+@export var mouse_sensitivity: float = 0.002
+
+var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+@onready var interaction_ray: InteractionRay = %InteractionRay
+@onready var _head: Node3D = %Head
+
+
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		_look(event.relative)
+	elif event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event is InputEventMouseButton and event.pressed:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity.y -= _gravity * delta
+
+	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var direction: Vector3 = (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
+	velocity.x = direction.x * walk_speed
+	velocity.z = direction.z * walk_speed
+
+	move_and_slide()
+
+
+func _look(relative: Vector2) -> void:
+	rotate_y(-relative.x * mouse_sensitivity)
+	_head.rotate_x(-relative.y * mouse_sensitivity)
+	var max_pitch: float = deg_to_rad(MAX_PITCH_DEG)
+	_head.rotation.x = clampf(_head.rotation.x, -max_pitch, max_pitch)
