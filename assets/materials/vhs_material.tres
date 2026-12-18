@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/vhs.gdshader" id="1_vhs"]
+
+[resource]
+shader = ExtResource("1_vhs")
+shader_parameter/pixel_size = 2.0
+shader_parameter/chroma_offset = 0.002
+shader_parameter/saturation = 0.75
+shader_parameter/scanline_count = 360.0
+shader_parameter/scanline_intensity = 0.15
+shader_parameter/noise_intensity = 0.06
+shader_parameter/jitter_amount = 0.0008
+shader_parameter/jitter_rate = 24.0
+shader_parameter/tracking_speed = 0.08
+shader_parameter/tracking_height = 0.04
+shader_parameter/tracking_distortion = 0.006
+shader_parameter/vignette_intensity = 0.4

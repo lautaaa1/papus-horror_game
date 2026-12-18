@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://src/core/main.gd" id="0_main"]
 [ext_resource type="PackedScene" path="res://src/levels/torres/torres_piso.tscn" id="1_nivel"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/dialogue/dialogue_box.tscn" id="5_dialogue_box"]
 [ext_resource type="Script" path="res://src/systems/meters/pablo_meters.gd" id="6_pablo_meters"]
 [ext_resource type="Resource" path="res://src/systems/meters/meter_rules.tres" id="7_meter_rules"]
+[ext_resource type="PackedScene" path="res://src/systems/post_process/vhs_filter.tscn" id="8_vhs_filter"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("0_main")
@@ -15,6 +16,8 @@ script = ExtResource("0_main")
 [node name="TorresPiso" parent="." instance=ExtResource("1_nivel")]
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="VhsFilter" parent="." instance=ExtResource("8_vhs_filter")]
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]
 
