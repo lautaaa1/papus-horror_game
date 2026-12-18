@@ -10,3 +10,4 @@
 | 2026-12-18 | Ramas: `main` estable, `dev` integración, `feature/`/`fix/` por ticket | Flujo simple para proyecto personal. |
 | 2026-12-18 | Historial previo `TICKET-00X` se renombra a `T-00X`; T-001/T-002 se adaptan a `CLAUDE.md` | Unificar el setup de T-000 con `dev` sin duplicar estructura. |
 | 2026-12-18 | Niveles separados de `main.tscn` en `src/levels/` | `main.tscn` solo arranca: instancia nivel y jugador. |
+| 2026-12-18 | Interacción: componente `Interactable` (Area3D, capa 3) + `RayCast3D` en la cámara; `main.gd` conecta el rayo con el HUD | Cualquier objeto se vuelve interactuable agregando un hijo; el HUD no conoce la lógica. |
