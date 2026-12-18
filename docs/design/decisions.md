@@ -1,0 +1,12 @@
+# Registro de decisiones
+
+| Fecha | Decisión | Motivo |
+|---|---|---|
+| 2026-12-18 | Motor: Godot 4.8 (versión estándar) | Liviano, gratis, curva baja, escenas en texto editables vía Git. |
+| 2026-12-18 | Lenguaje: GDScript con tipado estático | Simple de leer y aprender; integrado al editor. |
+| 2026-12-18 | Física 3D: Jolt | Default en Godot 4.6+, estable y usado en juegos AAA. |
+| 2026-12-18 | Renderer: Forward+ | Niebla volumétrica, sombras e iluminación global para atmósfera de terror. |
+| 2026-12-18 | Tickets en Markdown en `docs/tickets/` | Versionados con el código, accesibles sin herramientas externas. |
+| 2026-12-18 | Ramas: `main` estable, `dev` integración, `feature/`/`fix/` por ticket | Flujo simple para proyecto personal. |
+| 2026-12-18 | Historial previo `TICKET-00X` se renombra a `T-00X`; T-001/T-002 se adaptan a `CLAUDE.md` | Unificar el setup de T-000 con `dev` sin duplicar estructura. |
+| 2026-12-18 | Niveles separados de `main.tscn` en `src/levels/` | `main.tscn` solo arranca: instancia nivel y jugador. |
