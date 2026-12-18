@@ -9,7 +9,7 @@
 | T-004 | Escena de prueba de las torres (pasillo, ascensor, depto con formas simples) | Hecho |
 | T-005 | Ascensor funcional (subir y bajar con E) | Hecho |
 | T-006 | NPC de prueba con foto real en la cara (Pablo), estilo Fear to Fathom | Hecho |
-| T-007 | Sistema de diálogos con decisiones (base para los moños) | Pendiente |
+| T-007 | Sistema de diálogos con decisiones (base para los moños) | Hecho |
 | T-008 | Medidores ocultos de Resentimiento y Apego | Pendiente |
 | T-009 | Filtro VHS (shader de post-procesado) | Pendiente |
 | T-010 | Punto de aparición del jugador por nivel (`PlayerSpawn`). Hacer antes de T-005 | Hecho |
