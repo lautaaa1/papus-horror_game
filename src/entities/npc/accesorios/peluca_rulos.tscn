@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/entities/npc/accesorios/peluca_rulos.gd" id="1_peluca"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_rulos"]
+albedo_color = Color(0.13, 0.11, 0.1, 1)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="Mesh_rulo"]
+material = SubResource("Mat_rulos")
+radius = 1.0
+height = 2.0
+radial_segments = 10
+rings = 5
+
+[sub_resource type="MultiMesh" id="MultiMesh_rulos"]
+resource_local_to_scene = true
+transform_format = 1
+mesh = SubResource("Mesh_rulo")
+
+[node name="PelucaRulos" type="MultiMeshInstance3D"]
+multimesh = SubResource("MultiMesh_rulos")
+script = ExtResource("1_peluca")

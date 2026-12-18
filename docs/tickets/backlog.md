@@ -20,11 +20,11 @@
 
 | Ticket | Descripción | Estado |
 |---|---|---|
-| T-013 | Pintado de personajes reutilizable: separar lo común (cara, pelo, relleno de costuras) de la ropa por personaje; datos de la foto en un archivo de config. Pablo sale igual que ahora | En revisión |
-| T-014 | NPC Mauri: cara, remera blanca con la cara de Kanye, short marrón, zapatillas de cuero; 1,65 m | Pendiente |
+| T-013 | Pintado de personajes reutilizable: separar lo común (cara, pelo, relleno de costuras) de la ropa por personaje; datos de la foto en un archivo de config. Pablo sale igual que ahora | Hecho |
+| T-014 | NPC Mauri: cara, remera blanca con la cara de Kanye, short marrón, zapatillas de cuero; 1,65 m; peluca de rulos con pelotitas 3D | Hecho |
 | T-015 | NPC Tavo: cara, en cuero, short de jean baggy, zapatillas negras; 1,74 m | Pendiente |
 | T-016 | NPC Moya: cara, remera "AMO RACING Y AXEL", chupín de jean roto, zapatillas negras; 1,68 m | Pendiente |
 | T-017 | Accesorios en la cabeza del `Npc` (modelo pegado al hueso `Head`): gorra y anteojos | Pendiente |
 | T-018 | NPC Supra: cara, ojeras, jean baggy, zapatillas negras, gorra Yeezy Gap con llamas; 1,74 m | Pendiente |
 | T-019 | NPC Fran: cara, remera de Boca, short negro, zapatillas negras, anteojos; 1,71 m | Pendiente |
-| T-020 | Fotos fuente de los personajes en el proyecto (`assets/textures/personajes/fotos/`) y recorte de la cara de Pablo rehecho para `pintar.py`. Hacer antes de T-014 | Pendiente |
+| T-020 | Fotos fuente de los personajes en el proyecto (`assets/textures/personajes/fotos/`) y recorte de la cara de Pablo rehecho para `pintar.py`. Hacer antes de T-014 | Hecho |
