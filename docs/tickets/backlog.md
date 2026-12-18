@@ -3,7 +3,7 @@
 | Ticket | Descripción | Estado |
 |---|---|---|
 | TICKET-001 | Estructura del proyecto, rama `dev` y escena principal vacía | Hecho |
-| TICKET-002 | Controlador en primera persona (caminar, mirar, colisiones) | Pendiente |
+| TICKET-002 | Controlador en primera persona (caminar, mirar, colisiones) | Hecho |
 | TICKET-003 | Sistema de interacción (mirar un objeto y apretar E) | Pendiente |
 | TICKET-004 | Escena de prueba de las torres (pasillo, ascensor, depto con formas simples) | Pendiente |
 | TICKET-005 | NPC de prueba con foto real en la cara (Pablo), estilo Fear to Fathom | Pendiente |
