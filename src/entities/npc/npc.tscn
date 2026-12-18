@@ -1,0 +1,136 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/entities/npc/npc.gd" id="1_npc"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_cuerpo"]
+radius = 0.28
+height = 1.77
+
+[sub_resource type="StandardMaterial3D" id="Mat_piel"]
+albedo_color = Color(0.808, 0.573, 0.404, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_remera"]
+albedo_color = Color(0.92, 0.92, 0.9, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_banda"]
+albedo_color = Color(0.8, 0.08, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_pantalon"]
+albedo_color = Color(0.07, 0.07, 0.08, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_zapatilla"]
+albedo_color = Color(0.95, 0.95, 0.93, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_suela"]
+albedo_color = Color(0.1, 0.5, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_cara"]
+resource_local_to_scene = true
+roughness = 1.0
+texture_filter = 0
+
+[sub_resource type="SphereMesh" id="Mesh_cabeza"]
+radius = 0.105
+height = 0.25
+radial_segments = 24
+rings = 12
+
+[sub_resource type="BoxMesh" id="Mesh_cuello"]
+material = SubResource("Mat_piel")
+size = Vector3(0.1, 0.06, 0.1)
+
+[sub_resource type="BoxMesh" id="Mesh_torso"]
+material = SubResource("Mat_remera")
+size = Vector3(0.42, 0.6, 0.22)
+
+[sub_resource type="BoxMesh" id="Mesh_banda"]
+material = SubResource("Mat_banda")
+size = Vector3(0.5, 0.08, 0.01)
+
+[sub_resource type="BoxMesh" id="Mesh_manga"]
+material = SubResource("Mat_remera")
+size = Vector3(0.12, 0.2, 0.13)
+
+[sub_resource type="BoxMesh" id="Mesh_brazo"]
+material = SubResource("Mat_piel")
+size = Vector3(0.1, 0.44, 0.11)
+
+[sub_resource type="BoxMesh" id="Mesh_pierna"]
+material = SubResource("Mat_pantalon")
+size = Vector3(0.15, 0.77, 0.17)
+
+[sub_resource type="BoxMesh" id="Mesh_zapatilla"]
+material = SubResource("Mat_zapatilla")
+size = Vector3(0.14, 0.06, 0.26)
+
+[sub_resource type="BoxMesh" id="Mesh_suela"]
+material = SubResource("Mat_suela")
+size = Vector3(0.14, 0.02, 0.26)
+
+[node name="Npc" type="CharacterBody3D"]
+collision_layer = 8
+script = ExtResource("1_npc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.885, 0)
+shape = SubResource("Shape_cuerpo")
+
+[node name="Cuerpo" type="Node3D" parent="."]
+
+[node name="Cabeza" type="MeshInstance3D" parent="Cuerpo"]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1.08, 0, 1.62, 0)
+mesh = SubResource("Mesh_cabeza")
+surface_material_override/0 = SubResource("Mat_cara")
+
+[node name="Cuello" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, 0)
+mesh = SubResource("Mesh_cuello")
+
+[node name="Torso" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+mesh = SubResource("Mesh_torso")
+
+[node name="Banda" type="MeshInstance3D" parent="Cuerpo/Torso"]
+transform = Transform3D(0.7071, 0.7071, 0, -0.7071, 0.7071, 0, 0, 0, 1, 0, 0, 0.115)
+mesh = SubResource("Mesh_banda")
+
+[node name="MangaIzq" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.275, 1.35, 0)
+mesh = SubResource("Mesh_manga")
+
+[node name="BrazoIzq" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.275, 1.03, 0)
+mesh = SubResource("Mesh_brazo")
+
+[node name="MangaDer" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.275, 1.35, 0)
+mesh = SubResource("Mesh_manga")
+
+[node name="BrazoDer" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.275, 1.03, 0)
+mesh = SubResource("Mesh_brazo")
+
+[node name="PiernaIzq" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.465, 0)
+mesh = SubResource("Mesh_pierna")
+
+[node name="ZapatillaIzq" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.05, 0.04)
+mesh = SubResource("Mesh_zapatilla")
+
+[node name="SuelaIzq" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.01, 0.04)
+mesh = SubResource("Mesh_suela")
+
+[node name="PiernaDer" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.465, 0)
+mesh = SubResource("Mesh_pierna")
+
+[node name="ZapatillaDer" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.05, 0.04)
+mesh = SubResource("Mesh_zapatilla")
+
+[node name="SuelaDer" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.01, 0.04)
+mesh = SubResource("Mesh_suela")

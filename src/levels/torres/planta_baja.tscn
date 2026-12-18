@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://src/entities/npc/npc.tscn" id="1_npc"]
+[ext_resource type="Texture2D" path="res://assets/textures/caras/pablo.png" id="2_cara_pablo"]
+
 [sub_resource type="StandardMaterial3D" id="Mat_estructura"]
 albedo_color = Color(0.35, 0.33, 0.3, 1)
 
@@ -45,3 +48,7 @@ light_color = Color(1, 0.85, 0.6, 1)
 light_energy = 0.6
 shadow_enabled = true
 omni_range = 5.0
+
+[node name="Pablo" parent="." instance=ExtResource("1_npc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.9, 0, -8.6)
+face_texture = ExtResource("2_cara_pablo")

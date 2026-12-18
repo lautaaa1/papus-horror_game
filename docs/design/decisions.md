@@ -13,3 +13,4 @@
 | 2026-12-18 | Interacción: componente `Interactable` (Area3D, capa 3) + `RayCast3D` en la cámara; `main.gd` conecta el rayo con el HUD | Cualquier objeto se vuelve interactuable agregando un hijo; el HUD no conoce la lógica. |
 | 2026-12-18 | Blockout de niveles con un `CSGCombiner3D` sustractivo (bloque sólido menos ambientes y aberturas) | Paredes, piso y techo salen de una sola forma con colisión; mover un ambiente o una abertura es editar una caja. |
 | 2026-12-18 | Ascensor: `AnimatableBody3D` movido con `Tween` en proceso de física; el botón solo responde con el jugador dentro de la cabina | Lleva al jugador sin temblar y evita dejar el hueco abierto mandando la cabina desde afuera. |
+| 2026-12-18 | NPCs: escena única `Npc` con la cara como `QuadMesh` y la foto en `@export face_texture`; capa de colisión propia (4 `npc`) | Cada amigo es una instancia con otra foto; separar NPCs del mundo sirve para persecuciones y detección. |
