@@ -12,3 +12,4 @@
 | T-007 | Sistema de diálogos con decisiones (base para los moños) | Pendiente |
 | T-008 | Medidores ocultos de Resentimiento y Apego | Pendiente |
 | T-009 | Filtro VHS (shader de post-procesado) | Pendiente |
+| T-010 | Punto de aparición del jugador por nivel (`PlayerSpawn`). Hacer antes de T-005 | Pendiente |
