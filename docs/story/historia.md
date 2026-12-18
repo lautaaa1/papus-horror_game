@@ -35,10 +35,10 @@ Medidores ocultos: **Resentimiento** y **Apego**. Pablo siempre te mira fijo ant
 | Pablo | 1,60 m (el más bajo) | Normal |
 | Mauri | 1,65 m | Normal |
 | Moya | 1,68 m | — |
+| Fran | 1,71 m | — |
 | Tavo | 1,74 m | Normal |
 | Supra | 1,74 m | Normal |
 | Tomi | 1,80 m (el más alto) | Más gordito |
-| Fran | Pendiente | — |
 
 ## Mapa por zonas
 | Zona | Personaje |

@@ -26,4 +26,4 @@
 | T-016 | NPC Moya: cara, remera "AMO RACING Y AXEL", chupín de jean roto, zapatillas negras; 1,68 m | Pendiente |
 | T-017 | Accesorios en la cabeza del `Npc` (modelo pegado al hueso `Head`): gorra y anteojos | Pendiente |
 | T-018 | NPC Supra: cara, ojeras, jean baggy, zapatillas negras, gorra Yeezy Gap con llamas; 1,74 m | Pendiente |
-| T-019 | NPC Fran: cara, remera de Boca, short negro, zapatillas negras, anteojos; altura pendiente | Pendiente |
+| T-019 | NPC Fran: cara, remera de Boca, short negro, zapatillas negras, anteojos; 1,71 m | Pendiente |
