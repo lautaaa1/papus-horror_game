@@ -1,6 +1,6 @@
 # T-022: Moldes de pantalón y zapatillas
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** refactor
 **Rama:** `feature/T-022-moldes-pantalon-zapatillas`
 
