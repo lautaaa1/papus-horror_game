@@ -1,15 +1,31 @@
 class_name Npc
 extends CharacterBody3D
 
-@export var face_texture: Texture2D
+const BASE_HEIGHT: float = 1.8
+const BASE_RADIUS: float = 0.25
 
-@onready var _head: MeshInstance3D = %Cabeza
+@export var character_texture: Texture2D
+@export var body_mesh: MeshInstance3D
+@export_range(1.4, 2.0, 0.01, "suffix:m") var height_m: float = BASE_HEIGHT
+
+@onready var _model: Node3D = %Modelo
+@onready var _collision: CollisionShape3D = %Colision
 
 
 func _ready() -> void:
-	_apply_face()
+	_apply_texture()
+	_apply_height()
 
 
-func _apply_face() -> void:
-	var material := _head.get_active_material(0) as StandardMaterial3D
-	material.albedo_texture = face_texture
+func _apply_texture() -> void:
+	var material := body_mesh.get_active_material(0) as StandardMaterial3D
+	material.albedo_texture = character_texture
+
+
+func _apply_height() -> void:
+	var factor := height_m / BASE_HEIGHT
+	_model.scale = Vector3.ONE * factor
+	var shape := _collision.shape as CapsuleShape3D
+	shape.radius = BASE_RADIUS * factor
+	shape.height = height_m
+	_collision.position.y = height_m / 2.0

@@ -1,6 +1,6 @@
 # T-006: NPC de prueba con foto en la cara (Pablo)
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-006-npc-pablo`
 
@@ -19,12 +19,12 @@ Validar el look de los personajes antes de hacer al resto del grupo. Día 1: Pab
 - Instancia `Pablo` en `src/levels/torres/planta_baja.tscn`, en el hall cerca del ascensor, mirando hacia la entrada.
 
 ## Criterios de aceptación
-- [ ] Pablo aparece parado en el hall de planta baja con proporciones humanas creíbles (~1,75 m).
-- [ ] La cabeza es redonda y el rostro se ve aplicado sobre ella (sin el fondo de la foto), derecho y sin espejar.
-- [ ] De costado y de atrás se ve piel y pelo, sin cortes ni costuras visibles.
-- [ ] La cara recibe la luz del hall (no brilla sola en la oscuridad).
-- [ ] El jugador choca contra Pablo y no lo puede atravesar ni empujar.
-- [ ] Cambiar `face_texture` en el inspector cambia la cara sin tocar el script.
+- [x] Pablo aparece parado en el hall de planta baja con proporciones humanas creíbles (~1,75 m).
+- [x] La cabeza es redonda y el rostro se ve aplicado sobre ella (sin el fondo de la foto), derecho y sin espejar.
+- [x] De costado y de atrás se ve piel y pelo, sin cortes ni costuras visibles.
+- [x] La cara recibe la luz del hall (no brilla sola en la oscuridad).
+- [x] El jugador choca contra Pablo y no lo puede atravesar ni empujar.
+- [x] Cambiar `face_texture` en el inspector cambia la cara sin tocar el script.
 
 ## Fuera de alcance
 - Diálogos e interacción con E (T-007), mirar al jugador, animaciones, caminar, IA, voces.
