@@ -15,8 +15,6 @@ PRINT_PATH = Path(__file__).resolve().parents[3] / "assets/textures/personajes/e
 PRINT_CENTER = np.array([0.0, 1.2])
 PRINT_HALF = np.array([0.095, 0.095])
 PRINT_BORDER = 0.97
-SHORTS_BOTTOM = 0.56
-SHOE_TOP, SOLE_TOP = 0.1, 0.03
 
 
 def pintar(lz):
@@ -47,10 +45,10 @@ def _estampa(lz):
 
 
 def _short(lz):
-	shorts = lz.cov & ~lz.shirt & (lz.Y > SHORTS_BOTTOM) & (lz.Y <= 0.93)
-	lz.paint(shorts, SHORTS)
+	lz.paint(comun.molde_pantalon(lz, comun.SHORT_ABAJO), SHORTS)
 
 
 def _zapatillas(lz):
-	lz.paint(lz.cov & (lz.Y <= SHOE_TOP), SHOE)
-	lz.paint(lz.cov & (lz.Y <= SOLE_TOP), SOLE)
+	zapatilla, suela = comun.molde_zapatillas(lz)
+	lz.paint(zapatilla, SHOE)
+	lz.paint(suela, SOLE)

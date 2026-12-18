@@ -1,4 +1,4 @@
-"""Parte común del pintado de personajes: cabeza (piel, pelo, cara de la foto) y relleno de costuras."""
+"""Parte común del pintado de personajes: cabeza (piel, pelo, cara de la foto), moldes de ropa y relleno de costuras."""
 import cv2
 import numpy as np
 from scipy.spatial import cKDTree
@@ -13,8 +13,15 @@ FACE_FADE = 0.18
 FACE_SIDE_FADE = 0.3
 SEAM_PASSES = 8
 
+# Cortes de la ropa sobre el maniquí base
+CINTURA = 0.93
+SHORT_ABAJO = 0.56
+ZAPATILLA_ARRIBA = 0.1
+SUELA_ARRIBA = 0.03
+PANTALON_ABAJO = ZAPATILLA_ARRIBA
+
 # Molde de remera de manga corta sobre el maniquí base
-REMERA_ABAJO = 0.93
+REMERA_ABAJO = CINTURA
 REMERA_HOMBRO = 1.42
 REMERA_HOMBRO_ALTO = 1.47
 REMERA_CUELLO_R = 0.06
@@ -88,6 +95,16 @@ def molde_cuello(lz, torso, remera):
 	collar = np.zeros_like(lz.cov)
 	collar[near_neck] = cKDTree(lz.pos[neck_skin]).query(lz.pos[near_neck])[0] < CUELLO_ANCHO
 	return collar
+
+
+def molde_pantalon(lz, abajo):
+	"""Pantalón o short desde la cintura hasta `abajo` (PANTALON_ABAJO o SHORT_ABAJO), sin pisar la remera."""
+	return lz.cov & ~lz.shirt & (lz.Y > abajo) & (lz.Y <= CINTURA)
+
+
+def molde_zapatillas(lz):
+	"""Máscaras de las zapatillas: devuelve (zapatilla completa, suela)."""
+	return lz.cov & (lz.Y <= ZAPATILLA_ARRIBA), lz.cov & (lz.Y <= SUELA_ARRIBA)
 
 
 def rellenar_costuras(lz):

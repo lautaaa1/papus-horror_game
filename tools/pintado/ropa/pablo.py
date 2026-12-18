@@ -31,7 +31,7 @@ def _remera(lz):
 
 def _pantalon(lz):
 	X, Y, Z = lz.X, lz.Y, lz.Z
-	pants = lz.cov & ~lz.shirt & (Y > 0.1) & (Y <= 0.93)
+	pants = comun.molde_pantalon(lz, comun.PANTALON_ABAJO)
 	lz.paint(pants, PANTS)
 	side = np.sign(X)
 	ang = np.arctan2(Z, (X - side * 0.085) * side)
@@ -40,5 +40,6 @@ def _pantalon(lz):
 
 
 def _zapatillas(lz):
-	lz.paint(lz.cov & (lz.Y <= 0.1), SHOE)
-	lz.paint(lz.cov & (lz.Y <= 0.03), SOLE)
+	zapatilla, suela = comun.molde_zapatillas(lz)
+	lz.paint(zapatilla, SHOE)
+	lz.paint(suela, SOLE)
