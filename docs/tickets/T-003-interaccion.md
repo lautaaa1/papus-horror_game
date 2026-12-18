@@ -1,6 +1,6 @@
 # T-003: Sistema de interacción
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-003-interaccion`
 
