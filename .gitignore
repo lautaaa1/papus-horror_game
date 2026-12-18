@@ -10,3 +10,9 @@
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Python
+__pycache__/
+
+# App de Claude
+Claude outputs/

@@ -1,6 +1,6 @@
 # T-021: Moldes de ropa comunes
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** refactor
 **Rama:** `feature/T-021-moldes-ropa-comunes`
 
