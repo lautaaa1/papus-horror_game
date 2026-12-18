@@ -1,6 +1,6 @@
 # T-005: Ascensor funcional
 
-**Estado:** Pendiente
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-005-ascensor`
 
@@ -17,10 +17,10 @@ Día 1: Pablo te encara en el ascensor. Lo usás todos los días para entrar y s
 - Mientras viaja, el botón no responde.
 
 ## Criterios de aceptación
-- [ ] Con E en el botón, la cabina sube o baja según dónde esté.
-- [ ] El jugador viaja dentro sin atravesar el piso ni temblar.
-- [ ] Al llegar, puede salir al piso correspondiente.
-- [ ] E durante el viaje no hace nada.
+- [x] Con E en el botón, la cabina sube o baja según dónde esté.
+- [x] El jugador viaja dentro sin atravesar el piso ni temblar.
+- [x] Al llegar, puede salir al piso correspondiente.
+- [x] E durante el viaje no hace nada.
 
 ## Fuera de alcance
 - Puertas automáticas, botones por piso, sonido, la escena con Pablo.
