@@ -28,3 +28,4 @@
 | T-018 | NPC Supra: cara, ojeras, jean baggy, zapatillas negras, gorra Yeezy Gap con llamas; 1,74 m | Pendiente |
 | T-019 | NPC Fran: cara, remera de Boca, short negro, zapatillas negras, anteojos; 1,71 m | Pendiente |
 | T-020 | Fotos fuente de los personajes en el proyecto (`assets/textures/personajes/fotos/`) y recorte de la cara de Pablo rehecho para `pintar.py`. Hacer antes de T-014 | Hecho |
+| T-021 | Moldes de ropa comunes: forma de la remera y del cuello en `comun.py`, sin cambiar las texturas de Pablo y Mauri | En revisión |
