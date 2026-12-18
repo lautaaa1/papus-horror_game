@@ -84,6 +84,7 @@ Sigue la guía oficial de estilo de GDScript:
 - **Qué se hizo:** resumen concreto de los cambios.
 - **Cómo funciona:** lógica y archivos creados/modificados.
 - **Cómo testearlo:** pasos exactos en Godot y resultado esperado.
+- En tickets de arte (texturas, ropa, pintado): no se verifican imágenes ni se incluye "Cómo testearlo".
 
 ## 8. Eficiencia (ahorro de tokens)
 
