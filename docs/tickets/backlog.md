@@ -11,7 +11,7 @@
 | T-006 | NPC de prueba con foto real en la cara (Pablo), estilo Fear to Fathom | Hecho |
 | T-007 | Sistema de diálogos con decisiones (base para los moños) | Hecho |
 | T-008 | Medidores ocultos de Resentimiento y Apego | Hecho |
-| T-009 | Filtro VHS (shader de post-procesado) | Pendiente |
+| T-009 | Filtro VHS (shader de post-procesado) | Hecho |
 | T-010 | Punto de aparición del jugador por nivel (`PlayerSpawn`). Hacer antes de T-005 | Hecho |
 | T-011 | Modelo humano base para NPCs (Quaternius, CC0) | Cancelado (reemplazado por T-012) |
 | T-012 | Modelo base propio estilo maniquí (Blender por código) con cara y ropa de Pablo | Hecho |
