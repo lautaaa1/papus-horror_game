@@ -1,6 +1,6 @@
 # T-013: Pintado de personajes reutilizable
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** refactor
 **Rama:** `feature/T-013-pintado-reutilizable`
 
@@ -20,7 +20,7 @@ Que T-014 a T-019 (Mauri, Tavo, Moya, Supra, Fran) se reduzcan a escribir un con
 
 ## Criterios de aceptación
 - [x] `pintar.py pablo ...` genera un `pablo.png` idéntico al actual (diferencia de píxeles 0, o como mucho de ±1 por redondeo). Verificado: con la misma foto, el script viejo y el nuevo dan 0 píxeles distintos.
-- [ ] En Godot, Pablo se ve igual que en T-012: cara, pelo, River, pantalón y zapatillas, sin costuras nuevas.
+- [x] En Godot, Pablo se ve igual que en T-012: cara, pelo, River, pantalón y zapatillas, sin costuras nuevas.
 - [x] `comun.py` no tiene ningún dato propio de Pablo (ni colores de ropa ni coordenadas de su foto).
 - [x] Los números de la foto de Pablo están todos en `pablo.json`.
 - [x] `tools/paint_pablo.py` ya no existe.
