@@ -1,15 +1,16 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://src/core/main.gd" id="0_main"]
-[ext_resource type="PackedScene" path="res://src/levels/prueba/nivel_prueba.tscn" id="1_nivel"]
+[ext_resource type="PackedScene" path="res://src/levels/torres/torres_piso.tscn" id="1_nivel"]
 [ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="3_hud"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("0_main")
 
-[node name="NivelPrueba" parent="." instance=ExtResource("1_nivel")]
+[node name="TorresPiso" parent="." instance=ExtResource("1_nivel")]
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]
