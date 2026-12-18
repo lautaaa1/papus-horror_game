@@ -1,6 +1,6 @@
 # T-003: Sistema de interacción
 
-**Estado:** Pendiente
+**Estado:** En revisión
 **Tipo:** feature
 **Rama:** `feature/T-003-interaccion`
 
@@ -18,10 +18,10 @@ Base para agarrar cajas (día 1), usar el ascensor, la cama, el celular y hablar
 - Objeto de prueba en `nivel_prueba.tscn` que reacciona visiblemente al interactuar (ej. cambia de color).
 
 ## Criterios de aceptación
-- [ ] Al mirar el objeto de prueba a menos de ~2 m aparece el aviso; al dejar de mirarlo desaparece.
-- [ ] Con E el objeto reacciona; fuera de rango o sin mirarlo, E no hace nada.
-- [ ] La pared y la caja no muestran aviso.
-- [ ] Capa `interactuable` documentada.
+- [x] Al mirar el objeto de prueba a menos de ~2 m aparece el aviso; al dejar de mirarlo desaparece.
+- [x] Con E el objeto reacciona; fuera de rango o sin mirarlo, E no hace nada.
+- [x] La pared y la caja no muestran aviso.
+- [x] Capa `interactuable` documentada.
 
 ## Fuera de alcance
 - Agarrar/cargar objetos, diálogos, inventario, sonidos.

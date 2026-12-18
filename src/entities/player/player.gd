@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody3D
 
 const MAX_PITCH_DEG: float = 89.0
@@ -7,6 +8,7 @@ const MAX_PITCH_DEG: float = 89.0
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
+@onready var interaction_ray: InteractionRay = %InteractionRay
 @onready var _head: Node3D = %Head
 
 
