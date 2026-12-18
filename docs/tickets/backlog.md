@@ -6,7 +6,7 @@
 | T-001 | Escena principal, rama `dev` y unificación del setup | Hecho |
 | T-002 | Controlador en primera persona (caminar, mirar, colisiones) | Hecho |
 | T-003 | Sistema de interacción (mirar un objeto y apretar E) | Hecho |
-| T-004 | Escena de prueba de las torres (pasillo, ascensor, depto con formas simples) | En revisión |
+| T-004 | Escena de prueba de las torres (pasillo, ascensor, depto con formas simples) | Hecho |
 | T-005 | Ascensor funcional (subir y bajar con E) | Pendiente |
 | T-006 | NPC de prueba con foto real en la cara (Pablo), estilo Fear to Fathom | Pendiente |
 | T-007 | Sistema de diálogos con decisiones (base para los moños) | Pendiente |
