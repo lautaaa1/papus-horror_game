@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" path="res://src/entities/npc/npc.tscn" id="1_npc"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/pablo.png" id="2_cara_pablo"]
 [ext_resource type="Resource" path="res://assets/dialogos/pablo/dia1_primer_mono.tres" id="3_dialogo_pablo"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/mauri.png" id="4_textura_mauri"]
+[ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/peluca_rulos.tscn" id="5_peluca_rulos"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_estructura"]
 albedo_color = Color(0.35, 0.33, 0.3, 1)
@@ -55,3 +57,15 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.9, 0, -8.6)
 character_texture = ExtResource("2_cara_pablo")
 height_m = 1.6
 dialogue = ExtResource("3_dialogo_pablo")
+
+[node name="Mauri" parent="." instance=ExtResource("1_npc")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.9, 0, -8.6)
+character_texture = ExtResource("4_textura_mauri")
+height_m = 1.65
+
+[node name="Cabeza" type="BoneAttachment3D" parent="Mauri"]
+bone_name = "Head"
+use_external_skeleton = true
+external_skeleton = NodePath("../Modelo/Esqueleto/Skeleton3D")
+
+[node name="PelucaRulos" parent="Mauri/Cabeza" instance=ExtResource("5_peluca_rulos")]
