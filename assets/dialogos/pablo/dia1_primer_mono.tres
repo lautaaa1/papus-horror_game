@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+
+[sub_resource type="Resource" id="Linea_reir"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Ah, re gracioso el nuevo... Ya te vas a acomodar con estos."
+
+[sub_resource type="Resource" id="Linea_callar"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "...Bueno. Nos vemos, vecino."
+
+[sub_resource type="Resource" id="Linea_defender"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Gracias, amigo. Vos sos distinto a estos."
+
+[sub_resource type="Resource" id="Opcion_reir"]
+script = ExtResource("2_choice")
+text = "(Reírte) JAJAJA ¿la das, Pablo?"
+tag = &"reir"
+next = SubResource("Linea_reir")
+
+[sub_resource type="Resource" id="Opcion_callar"]
+script = ExtResource("2_choice")
+text = "(Quedarte callado) ..."
+tag = &"callar"
+next = SubResource("Linea_callar")
+
+[sub_resource type="Resource" id="Opcion_defender"]
+script = ExtResource("2_choice")
+text = "(Defenderlo) Dejalo, se entendió."
+tag = &"defender"
+next = SubResource("Linea_defender")
+
+[sub_resource type="Resource" id="Linea_pregunta"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "¿Qué? ¿De qué se ríen?"
+choices = Array[ExtResource("2_choice")]([SubResource("Opcion_reir"), SubResource("Opcion_callar"), SubResource("Opcion_defender")])
+
+[sub_resource type="Resource" id="Linea_risa"]
+script = ExtResource("1_line")
+speaker = "Mauri"
+text = "JAJAJAJAJAJAJAJAJA"
+next = SubResource("Linea_pregunta")
+
+[sub_resource type="Resource" id="Linea_silencio"]
+script = ExtResource("1_line")
+text = "(silencio)"
+next = SubResource("Linea_risa")
+
+[sub_resource type="Resource" id="Linea_mono"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Si necesitás algo, avisame. Yo siempre la doy... una mano, digo. Una mano."
+next = SubResource("Linea_silencio")
+
+[resource]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "¡Eh! ¿Vos sos el nuevo? Yo soy Pablo, vivo en el primero."
+next = SubResource("Linea_mono")

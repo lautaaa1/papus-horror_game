@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="MeterRules" format=3]
+
+[ext_resource type="Script" path="res://src/systems/meters/meter_rules.gd" id="1_rules"]
+[ext_resource type="Script" path="res://src/systems/meters/choice_effect.gd" id="2_effect"]
+
+[sub_resource type="Resource" id="Efecto_reir"]
+script = ExtResource("2_effect")
+tag = &"reir"
+resentment_delta = 10
+
+[sub_resource type="Resource" id="Efecto_callar"]
+script = ExtResource("2_effect")
+tag = &"callar"
+
+[sub_resource type="Resource" id="Efecto_defender"]
+script = ExtResource("2_effect")
+tag = &"defender"
+resentment_delta = -10
+attachment_delta = 10
+
+[resource]
+script = ExtResource("1_rules")
+effects = Array[ExtResource("2_effect")]([SubResource("Efecto_reir"), SubResource("Efecto_callar"), SubResource("Efecto_defender")])

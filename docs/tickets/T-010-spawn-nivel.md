@@ -1,6 +1,6 @@
 # T-010: Punto de aparición del jugador por nivel
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-010-spawn-nivel`
 

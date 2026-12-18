@@ -36,6 +36,7 @@ src/
 assets/
   models/ textures/ materials/ shaders/ fonts/
   audio/sfx/ audio/music/ audio/ambience/
+tools/        scripts externos que generan assets (Python); Godot los ignora
 docs/
   tickets/    un .md por ticket
   design/     diseño del juego, mecánicas

@@ -28,6 +28,18 @@ Medidores ocultos: **Resentimiento** y **Apego**. Pablo siempre te mira fijo ant
 | Tomás Gómez | Tomi / el papu tom | Callado, temperamental, el más alto. Celia (su madre) lo mandó a hacer Uber. Trata mal a la familia | — |
 | Sebas | — | Amigo alejado del grupo, oculto. Novia: **Nikki Hive** (easter egg) | — |
 
+### Alturas (para los NPC)
+
+| Personaje | Altura | Físico |
+|---|---|---|
+| Pablo | 1,60 m (el más bajo) | Normal |
+| Mauri | 1,65 m | Normal |
+| Moya | 1,68 m | — |
+| Tavo | 1,74 m | Normal |
+| Supra | 1,74 m | Normal |
+| Tomi | 1,80 m (el más alto) | Más gordito |
+| Fran | Pendiente | — |
+
 ## Mapa por zonas
 | Zona | Personaje |
 |---|---|

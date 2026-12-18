@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/entities/npc/npc.gd" id="1_npc"]
+[ext_resource type="PackedScene" path="res://assets/models/personajes/base/maniqui.glb" id="2_modelo"]
+[ext_resource type="Script" path="res://src/systems/interaction/interactable.gd" id="3_interactable"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_cuerpo"]
+resource_local_to_scene = true
+radius = 0.25
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_cuerpo"]
+resource_local_to_scene = true
+roughness = 1.0
+
+[node name="Npc" type="CharacterBody3D" node_paths=PackedStringArray("body_mesh")]
+collision_layer = 8
+script = ExtResource("1_npc")
+body_mesh = NodePath("Modelo/Esqueleto/Skeleton3D/Cuerpo")
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_cuerpo")
+
+[node name="Interactable" type="Area3D" parent="."]
+unique_name_in_owner = true
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_interactable")
+prompt_text = "Hablar"
+
+[node name="ZonaHablar" type="CollisionShape3D" parent="Interactable"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Shape_cuerpo")
+
+[node name="Modelo" parent="." instance=ExtResource("2_modelo")]
+unique_name_in_owner = true
+
+[node name="Skeleton3D" parent="Modelo/Esqueleto" index="0"]
+bones/13/rotation = Quaternion(-0.608761, 0, 0, 0.793353)
+bones/19/rotation = Quaternion(-0.608761, 0, 0, 0.793353)
+
+[node name="Cuerpo" parent="Modelo/Esqueleto/Skeleton3D" index="0"]
+surface_material_override/0 = SubResource("Mat_cuerpo")

@@ -132,6 +132,7 @@ interact={
 3d_physics/layer_1="mundo"
 3d_physics/layer_2="jugador"
 3d_physics/layer_3="interactuable"
+3d_physics/layer_4="npc"
 
 [physics]
 
