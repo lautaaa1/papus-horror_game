@@ -1,11 +1,13 @@
 extends CharacterBody3D
 
-@export var walk_speed := 3.0
-@export var mouse_sensitivity := 0.002
+const MAX_PITCH_DEG: float = 89.0
 
-@onready var head: Node3D = $Head
+@export var walk_speed: float = 3.0
+@export var mouse_sensitivity: float = 0.002
 
-var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+@onready var _head: Node3D = %Head
 
 
 func _ready() -> void:
@@ -14,9 +16,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		rotate_y(-event.relative.x * mouse_sensitivity)
-		head.rotate_x(-event.relative.y * mouse_sensitivity)
-		head.rotation.x = clampf(head.rotation.x, deg_to_rad(-89.0), deg_to_rad(89.0))
+		_look(event.relative)
 	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
@@ -25,11 +25,18 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
-		velocity.y -= gravity * delta
+		velocity.y -= _gravity * delta
 
-	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var direction := (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
+	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var direction: Vector3 = (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 	velocity.x = direction.x * walk_speed
 	velocity.z = direction.z * walk_speed
 
 	move_and_slide()
+
+
+func _look(relative: Vector2) -> void:
+	rotate_y(-relative.x * mouse_sensitivity)
+	_head.rotate_x(-relative.y * mouse_sensitivity)
+	var max_pitch: float = deg_to_rad(MAX_PITCH_DEG)
+	_head.rotation.x = clampf(_head.rotation.x, -max_pitch, max_pitch)
