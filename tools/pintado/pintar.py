@@ -1,6 +1,7 @@
 """Pinta la textura de un personaje sobre el maniquí: cara y pelo de su foto + su ropa.
 
 Uso: python pintar.py <personaje> <posmap.npz> <foto.png> <salida.png>
+La foto va en assets/textures/personajes/fotos/<personaje>.png.
 El posmap sale de: python tools/posmap.py assets/models/personajes/base/maniqui.glb posmap.npz 2048
 Lee los datos de la foto de personajes/<personaje>.json y la ropa de ropa/<personaje>.py.
 """
