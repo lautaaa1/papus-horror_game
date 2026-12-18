@@ -11,6 +11,5 @@ script = ExtResource("0_main")
 [node name="TorresPiso" parent="." instance=ExtResource("1_nivel")]
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
 
 [node name="HUD" parent="." instance=ExtResource("3_hud")]

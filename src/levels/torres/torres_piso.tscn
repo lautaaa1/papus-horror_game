@@ -35,6 +35,10 @@ albedo_color = Color(0.45, 0.32, 0.2, 1)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_torres")
 
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
+
 [node name="Estructura" type="CSGCombiner3D" parent="."]
 use_collision = true
 

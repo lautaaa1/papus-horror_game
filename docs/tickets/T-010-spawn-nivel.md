@@ -1,6 +1,6 @@
 # T-010: Punto de aparición del jugador por nivel
 
-**Estado:** Pendiente
+**Estado:** En revisión
 **Tipo:** feature
 **Rama:** `feature/T-010-spawn-nivel`
 
@@ -17,9 +17,9 @@ Hoy la posición del jugador está escrita a mano en `main.tscn`. Con niveles nu
 - Si el nivel no tiene `PlayerSpawn`, el jugador queda en el origen y se muestra un `push_warning`.
 
 ## Criterios de aceptación
-- [ ] Al dar F5 el jugador aparece en el mismo lugar que hoy (inicio del pasillo, mirando a la cabina).
-- [ ] Mover o rotar `PlayerSpawn` en el editor cambia dónde aparece y hacia dónde mira el jugador.
-- [ ] `main.tscn` ya no guarda la posición del jugador.
+- [x] Al dar F5 el jugador aparece en el mismo lugar que hoy (inicio del pasillo, mirando a la cabina).
+- [x] Mover o rotar `PlayerSpawn` en el editor cambia dónde aparece y hacia dónde mira el jugador.
+- [x] `main.tscn` ya no guarda la posición del jugador.
 
 ## Fuera de alcance
 - Varios spawns por nivel, cambio de nivel o teletransporte, guardado de posición.
