@@ -1,6 +1,6 @@
 # T-002: Controlador en primera persona
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-002-controlador-fps`
 

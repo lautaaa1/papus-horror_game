@@ -1,6 +1,6 @@
 # T-001: Escena principal y unificación del setup
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** chore
 **Rama:** `feature/T-001-unificar-setup`
 

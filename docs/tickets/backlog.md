@@ -3,8 +3,8 @@
 | Ticket | Descripción | Estado |
 |---|---|---|
 | T-000 | Setup del proyecto (Godot 4.8, Jolt, reglas) | Hecho |
-| T-001 | Escena principal, rama `dev` y unificación del setup | En revisión |
-| T-002 | Controlador en primera persona (caminar, mirar, colisiones) | En revisión |
+| T-001 | Escena principal, rama `dev` y unificación del setup | Hecho |
+| T-002 | Controlador en primera persona (caminar, mirar, colisiones) | Hecho |
 | T-003 | Sistema de interacción (mirar un objeto y apretar E) | Pendiente |
 | T-004 | Escena de prueba de las torres (pasillo, ascensor, depto con formas simples) | Pendiente |
 | T-005 | NPC de prueba con foto real en la cara (Pablo), estilo Fear to Fathom | Pendiente |
