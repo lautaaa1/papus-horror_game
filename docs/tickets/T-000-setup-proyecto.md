@@ -1,6 +1,6 @@
 # T-000: Setup inicial del proyecto
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** chore
 **Rama:** `feature/T-000-setup-proyecto`
 
@@ -18,9 +18,9 @@ Base de todo el proyecto, antes de cualquier mecánica.
 - `docs/design/decisions.md` con las decisiones iniciales.
 
 ## Criterios de aceptación
-- [ ] El proyecto se importa en Godot 4.8 sin errores (verificar el usuario).
+- [x] El proyecto se importa en Godot 4.8 sin errores.
 - [x] Física 3D configurada en Jolt.
-- [ ] Estructura de carpetas visible en el FileSystem de Godot.
+- [x] Estructura de carpetas visible en el FileSystem de Godot.
 - [x] `CLAUDE.md` y plantilla de tickets creados.
 
 ## Fuera de alcance
