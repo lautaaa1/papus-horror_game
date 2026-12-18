@@ -1,6 +1,6 @@
 # T-004: Escena de prueba de las torres
 
-**Estado:** Pendiente
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-004-escena-torres`
 
@@ -19,10 +19,10 @@ Hub del juego (día 1: mudanza). Sirve para medir escala, recorrido e iluminaci�
 - `main.tscn` instancia `torres_piso.tscn` en vez de `nivel_prueba.tscn`. El nivel de prueba queda en el repo.
 
 ## Criterios de aceptación
-- [ ] Al dar F5 el jugador aparece en el pasillo.
-- [ ] Puede recorrer pasillo, cabina y los 3 ambientes del depto sin trabarse en las aberturas.
-- [ ] No atraviesa paredes, piso, techo ni muebles.
-- [ ] La escala se siente creíble (puertas más altas que el jugador, pasillo angosto).
+- [x] Al dar F5 el jugador aparece en el pasillo.
+- [x] Puede recorrer pasillo, cabina y los 3 ambientes del depto sin trabarse en las aberturas.
+- [x] No atraviesa paredes, piso, techo ni muebles.
+- [x] La escala se siente creíble (puertas más altas que el jugador, pasillo angosto).
 
 ## Fuera de alcance
 - Ascensor funcional (T-005), puertas que se abren, texturas, modelos, sonido, NPCs.
