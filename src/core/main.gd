@@ -5,6 +5,7 @@ extends Node3D
 @onready var _hud: Hud = $HUD
 @onready var _dialogue_runner: DialogueRunner = $DialogueRunner
 @onready var _dialogue_box: DialogueBox = $DialogueBox
+@onready var _pablo_meters: PabloMeters = $PabloMeters
 
 
 func _ready() -> void:
@@ -31,3 +32,4 @@ func _connect_dialogue() -> void:
 	_dialogue_runner.dialogue_finished.connect(_dialogue_box.close)
 	_dialogue_box.advance_requested.connect(_dialogue_runner.advance)
 	_dialogue_box.choice_selected.connect(_dialogue_runner.choose)
+	_dialogue_runner.choice_made.connect(_pablo_meters.apply_choice)
