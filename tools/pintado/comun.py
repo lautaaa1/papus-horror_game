@@ -1,6 +1,7 @@
 """Parte común del pintado de personajes: cabeza (piel, pelo, cara de la foto) y relleno de costuras."""
 import cv2
 import numpy as np
+from scipy.spatial import cKDTree
 
 # Medidas de la cabeza del maniquí base (tools/maniqui/crear_maniqui.py)
 HEAD_C = np.array([0.0, 1.635, -0.005])
@@ -11,6 +12,18 @@ HAIR_FADE = 0.05
 FACE_FADE = 0.18
 FACE_SIDE_FADE = 0.3
 SEAM_PASSES = 8
+
+# Molde de remera de manga corta sobre el maniquí base
+REMERA_ABAJO = 0.93
+REMERA_HOMBRO = 1.42
+REMERA_HOMBRO_ALTO = 1.47
+REMERA_CUELLO_R = 0.06
+MANGA_X = 0.15
+MANGA_ABAJO, MANGA_ARRIBA = 1.30, 1.45
+MANGA_LARGO = 0.30
+CUELLO_ABAJO, CUELLO_ARRIBA = 1.38, 1.52
+CUELLO_DESDE = 1.36
+CUELLO_ANCHO = 0.012
 
 
 class Lienzo:
@@ -56,6 +69,25 @@ def pintar_cabeza(lz, foto_path, cfg):
 	dist = np.sqrt(((px - fcx) / frx) ** 2 + ((py - fcy) / fry) ** 2)
 	face = np.clip((1 - dist) / FACE_FADE, 0, 1) * np.clip(nz / FACE_SIDE_FADE, 0, 1)
 	lz.img = lz.img * (1 - (face * lz.head)[..., None]) + photo * (face * lz.head)[..., None]
+
+
+def molde_remera(lz):
+	"""Máscaras de una remera de manga corta: devuelve (torso, remera completa con mangas)."""
+	X, Y, Z, cov = lz.X, lz.Y, lz.Z, lz.cov
+	arm = (np.abs(X) > MANGA_X) & (Y > MANGA_ABAJO) & (Y < MANGA_ARRIBA)
+	hombro = (Y < REMERA_HOMBRO) | ((Y < REMERA_HOMBRO_ALTO) & (np.sqrt(X ** 2 + Z ** 2) > REMERA_CUELLO_R))
+	torso = cov & ~lz.head & (Y > REMERA_ABAJO) & hombro & ~arm
+	return torso, torso | (cov & arm & (np.abs(X) < MANGA_LARGO))
+
+
+def molde_cuello(lz, torso, remera):
+	"""Franja del borde de la remera pegada a la piel del cuello."""
+	Y = lz.Y
+	neck_skin = lz.cov & ~remera & ~lz.head & (Y > CUELLO_ABAJO) & (Y < CUELLO_ARRIBA)
+	near_neck = torso & (Y > CUELLO_DESDE)
+	collar = np.zeros_like(lz.cov)
+	collar[near_neck] = cKDTree(lz.pos[neck_skin]).query(lz.pos[near_neck])[0] < CUELLO_ANCHO
+	return collar
 
 
 def rellenar_costuras(lz):

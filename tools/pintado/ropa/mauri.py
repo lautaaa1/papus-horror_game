@@ -3,7 +3,8 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from scipy.spatial import cKDTree
+
+import comun
 
 WHITE, COLLAR = (236, 236, 238), (205, 205, 208)
 SHORTS = (40, 62, 98)
@@ -26,16 +27,9 @@ def pintar(lz):
 
 
 def _remera(lz):
-	X, Y, Z, cov, head = lz.X, lz.Y, lz.Z, lz.cov, lz.head
-	arm = (np.abs(X) > 0.15) & (Y > 1.30) & (Y < 1.45)
-	torso = cov & ~head & (Y > 0.93) & ((Y < 1.42) | ((Y < 1.47) & (np.sqrt(X ** 2 + Z ** 2) > 0.06))) & ~arm
-	lz.shirt = torso | (cov & arm & (np.abs(X) < 0.30))
+	torso, lz.shirt = comun.molde_remera(lz)
 	lz.paint(lz.shirt, WHITE)
-	neck_skin = cov & ~lz.shirt & ~head & (Y > 1.38) & (Y < 1.52)
-	near_neck = torso & (Y > 1.36)
-	collar = np.zeros_like(cov)
-	collar[near_neck] = cKDTree(lz.pos[neck_skin]).query(lz.pos[near_neck])[0] < 0.012
-	lz.paint(collar, COLLAR)
+	lz.paint(comun.molde_cuello(lz, torso, lz.shirt), COLLAR)
 
 
 def _estampa(lz):
