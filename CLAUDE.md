@@ -10,6 +10,8 @@ Rol de Claude: desarrollador senior. El usuario prueba en el editor de Godot (Wi
 - Cada ticket vive en `docs/tickets/T-XXX-nombre-corto.md` (plantilla: `docs/tickets/_TEMPLATE.md`).
 - Al empezar: leer el ticket. Al terminar: marcar los criterios cumplidos y pasar el estado a `En revisión`.
 - Si el ticket es ambiguo o contradice este archivo, preguntar antes de codear.
+- **Un chat nuevo por ticket.** El contexto vive en este archivo, el ticket y `docs/`, no en el historial del chat.
+- **Tickets chicos:** una mecánica por ticket, testeable en ~5 minutos. Si un ticket crece, se divide.
 
 ## 2. Ramas y commits
 
@@ -56,7 +58,13 @@ docs/
 - Rutas de nodos con `%NombreUnico` o `@onready`, no strings largos repetidos.
 - Física: `CharacterBody3D` para personajes, `RigidBody3D` para objetos físicos, `Area3D` para detección. Capas de colisión con nombre (Project Settings) y documentadas cuando se creen.
 
-## 5. Estilo de código (GDScript)
+## 5. Documentos de referencia
+
+- `docs/design/gdd.md`: documento de diseño corto (1-2 páginas) con lo esencial del juego. Se crea en la charla de diseño. Leerlo cuando el ticket toque mecánicas o contenido.
+- `docs/design/collision_layers.md`: tabla de capas y máscaras de colisión. Se crea con el primer ticket que use física. Toda capa nueva se registra ahí antes de usarla.
+- `docs/design/decisions.md`: registro de decisiones importantes, una línea cada una (fecha, decisión, motivo). Consultarlo antes de proponer cambios de tecnología o arquitectura; agregar una línea cada vez que se tome una decisión nueva.
+
+## 6. Estilo de código (GDScript)
 
 Sigue la guía oficial de estilo de GDScript:
 
@@ -70,13 +78,13 @@ Sigue la guía oficial de estilo de GDScript:
 - Comentarios solo cuando el *por qué* no es obvio. Nada de comentarios que repiten el código.
 - Sin código muerto ni `print()` de debug en los commits.
 
-## 6. Formato de respuesta al cerrar un ticket
+## 7. Formato de respuesta al cerrar un ticket
 
 - **Qué se hizo:** resumen concreto de los cambios.
 - **Cómo funciona:** lógica y archivos creados/modificados.
 - **Cómo testearlo:** pasos exactos en Godot y resultado esperado.
 
-## 7. Eficiencia (ahorro de tokens)
+## 8. Eficiencia (ahorro de tokens)
 
 - No leer archivos enteros si alcanza con `grep` o con un rango de líneas.
 - No abrir ni modificar `.godot/`, `*.import` ni binarios (modelos, audio, texturas).

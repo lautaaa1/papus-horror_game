@@ -15,6 +15,7 @@ Base de todo el proyecto, antes de cualquier mecánica.
 - Carpetas `src/`, `assets/`, `docs/` con `.gitkeep`.
 - `CLAUDE.md` con reglas de flujo, ramas, arquitectura, estilo y eficiencia.
 - `.gitignore`, `.gitattributes`, `.editorconfig`.
+- `docs/design/decisions.md` con las decisiones iniciales.
 
 ## Criterios de aceptación
 - [ ] El proyecto se importa en Godot 4.8 sin errores (verificar el usuario).
