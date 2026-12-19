@@ -1,6 +1,6 @@
 # T-026: Torres: pisos que faltan y tu depto en el 3°
 
-**Estado:** Pendiente
+**Estado:** En revisión
 **Tipo:** feature
 **Rama:** `feature/T-026-torres-pisos`
 
@@ -20,10 +20,10 @@ Hub del juego: todos los días empiezan y terminan acá. Pablo vive en el 1° y 
 - Borrar `torres_piso.tscn` si nada más la usa.
 
 ## Criterios de aceptación
-- [ ] F5 arranca en el pasillo del 3°, con tu depto como antes.
-- [ ] Los 4 niveles están alineados: los huecos del ascensor coinciden en todos los pisos.
-- [ ] Se ve la puerta de Pablo en el 1°.
-- [ ] El ascensor lleva de PB al 3° y vuelve.
+- [x] F5 arranca en el pasillo del 3°, con tu depto como antes.
+- [x] Los 4 niveles están alineados: los huecos del ascensor coinciden en todos los pisos.
+- [x] Se ve la puerta de Pablo en el 1°.
+- [x] El ascensor lleva de PB al 3° y vuelve.
 
 ## Fuera de alcance
 - Botonera por piso (T-027).

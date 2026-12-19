@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/levels/torres/planta_baja.tscn" id="1_planta_baja"]
+[ext_resource type="PackedScene" path="res://src/levels/torres/piso.tscn" id="2_piso"]
+[ext_resource type="PackedScene" path="res://src/levels/torres/depto_jugador.tscn" id="3_depto_jugador"]
+[ext_resource type="PackedScene" path="res://src/entities/ascensor/ascensor.tscn" id="4_ascensor"]
+
+[sub_resource type="Environment" id="Environment_torres"]
+background_mode = 1
+background_color = Color(0, 0, 0, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.25, 0.25, 0.3, 1)
+ambient_light_energy = 0.15
+
+[sub_resource type="StandardMaterial3D" id="Mat_puerta"]
+albedo_color = Color(0.3, 0.18, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_marco"]
+albedo_color = Color(0.18, 0.1, 0.06, 1)
+
+[node name="Torres" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_torres")
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, -0.6)
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="Cama" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 9, -8.4)
+
+[node name="PlantaBaja" parent="." instance=ExtResource("1_planta_baja")]
+
+[node name="Piso1" parent="." instance=ExtResource("2_piso")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="PuertaPablo" type="Node3D" parent="Piso1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0, -3.5)
+
+[node name="Hoja" type="CSGBox3D" parent="Piso1/PuertaPablo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+use_collision = true
+size = Vector3(0.05, 2.1, 0.9)
+material = SubResource("Mat_puerta")
+
+[node name="MarcoIzq" type="CSGBox3D" parent="Piso1/PuertaPablo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 1.08, 0.49)
+size = Vector3(0.08, 2.16, 0.08)
+material = SubResource("Mat_marco")
+
+[node name="MarcoDer" type="CSGBox3D" parent="Piso1/PuertaPablo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 1.08, -0.49)
+size = Vector3(0.08, 2.16, 0.08)
+material = SubResource("Mat_marco")
+
+[node name="MarcoArriba" type="CSGBox3D" parent="Piso1/PuertaPablo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 2.14, 0)
+size = Vector3(0.08, 0.08, 1.06)
+material = SubResource("Mat_marco")
+
+[node name="Piso2" parent="." instance=ExtResource("2_piso")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+
+[node name="PuertaVecino" type="CSGBox3D" parent="Piso2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 1.05, -3.5)
+use_collision = true
+size = Vector3(0.05, 2.1, 0.9)
+material = SubResource("Mat_puerta")
+
+[node name="Piso3" parent="." instance=ExtResource("2_piso")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+
+[node name="DeptoJugador" parent="." instance=ExtResource("3_depto_jugador")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+
+[node name="Ascensor" parent="." instance=ExtResource("4_ascensor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.8)
+top_height = 9.0
+bottom_height = 0.0

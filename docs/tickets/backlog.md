@@ -40,7 +40,7 @@ Diseño: `docs/design/mapa.md`. Orden sugerido: T-025 → torres (T-026 a T-028)
 | Ticket | Descripción | Estado |
 |---|---|---|
 | T-025 | Cambio de nivel: `ZoneData`, `LevelLoader` en `main` y spawns con nombre; `start_zone` para arrancar en cualquier zona | Pendiente |
-| T-026 | Torres: PB, 1°, 2° y 3° con `piso.tscn` reutilizable; tu depto en el 3° y puerta de Pablo en el 1° | Pendiente |
+| T-026 | Torres: PB, 1°, 2° y 3° con `piso.tscn` reutilizable; tu depto en el 3° y puerta de Pablo en el 1° | En revisión |
 | T-027 | Ascensor con botonera por piso, botón de llamada y puertas de hueco | Pendiente |
 | T-028 | Vereda de las torres con la parada del Uber y el auto de Tomi | Pendiente |
 | T-029 | Celular (`Tab`) con la app de Uber para elegir destino | Pendiente |
