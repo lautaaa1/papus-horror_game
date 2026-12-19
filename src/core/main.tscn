@@ -1,7 +1,6 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://src/core/main.gd" id="0_main"]
-[ext_resource type="PackedScene" path="res://src/levels/torres/torres_piso.tscn" id="1_nivel"]
 [ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="3_hud"]
 [ext_resource type="Script" path="res://src/systems/dialogue/dialogue_runner.gd" id="4_dialogue_runner"]
@@ -9,11 +8,15 @@
 [ext_resource type="Script" path="res://src/systems/meters/pablo_meters.gd" id="6_pablo_meters"]
 [ext_resource type="Resource" path="res://src/systems/meters/meter_rules.tres" id="7_meter_rules"]
 [ext_resource type="PackedScene" path="res://src/systems/post_process/vhs_filter.tscn" id="8_vhs_filter"]
+[ext_resource type="Script" path="res://src/systems/travel/level_loader.gd" id="9_level_loader"]
+[ext_resource type="Resource" path="res://src/systems/travel/zonas/torres.tres" id="10_start_zone"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("0_main")
+start_zone = ExtResource("10_start_zone")
 
-[node name="TorresPiso" parent="." instance=ExtResource("1_nivel")]
+[node name="LevelLoader" type="Node3D" parent="."]
+script = ExtResource("9_level_loader")
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 

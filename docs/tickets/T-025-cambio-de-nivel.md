@@ -1,6 +1,6 @@
 # T-025: Cambio de nivel y spawns con nombre
 
-**Estado:** Pendiente
+**Estado:** En revisión
 **Tipo:** feature
 **Rama:** `feature/T-025-cambio-de-nivel`
 
@@ -18,11 +18,11 @@ Base de toda la Etapa 3: sin esto no se puede pasar de las torres a otra zona ni
 - `main.gd`: saca `$TorresPiso` y usa `@export var start_zone: ZoneData`. Al recibir `level_loaded`, ubica al jugador y vuelve a conectar los diálogos de los `Npc` del nivel nuevo (hoy se conectan solo en `_ready`).
 
 ## Criterios de aceptación
-- [ ] Al dar F5 con `start_zone = torres.tres` todo funciona igual que hoy.
-- [ ] Cambiar `start_zone` en el inspector cambia el nivel con el que arranca.
-- [ ] Llamar `load_zone` dos veces seguidas no deja dos niveles cargados ni conexiones duplicadas.
-- [ ] Hablar con un NPC sigue funcionando después de un cambio de nivel.
-- [ ] Registrar la decisión en `decisions.md`.
+- [x] Al dar F5 con `start_zone = torres.tres` todo funciona igual que hoy.
+- [x] Cambiar `start_zone` en el inspector cambia el nivel con el que arranca.
+- [x] Llamar `load_zone` dos veces seguidas no deja dos niveles cargados ni conexiones duplicadas.
+- [x] Hablar con un NPC sigue funcionando después de un cambio de nivel.
+- [x] Registrar la decisión en `decisions.md`.
 
 ## Fuera de alcance
 - El celular, el Uber y el fundido (T-029, T-030).
