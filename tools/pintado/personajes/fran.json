@@ -1,0 +1,12 @@
+{
+	"cara_centro_x": 153.0,
+	"pelo_tope_y": 50.2,
+	"escala": 429.3,
+	"piel_elipse": [125, 135, 14, 10],
+	"piel_percentil": 35,
+	"pelo_muestra": [10, 40, 120, 200],
+	"pelo_brillo": 1.15,
+	"cara_elipse": [153, 121, 58, 73],
+	"linea_pelo": [0.42, 0.85],
+	"recorte": [155, 143, 55, 55]
+}

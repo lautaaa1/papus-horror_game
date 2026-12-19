@@ -32,15 +32,8 @@ def _remera(lz):
 
 def _estampa(lz):
 	"""Foto de la estampa proyectada de frente sobre el pecho, con un borde fino."""
-	u = (lz.X - PRINT_CENTER[0]) / PRINT_HALF[0]
-	v = (lz.Y - PRINT_CENTER[1]) / PRINT_HALF[1]
-	front = lz.shirt & (lz.Z > 0) & (np.abs(u) < 1) & (np.abs(v) < 1)
-	foto = cv2.imread(str(PRINT_PATH)).astype(np.float32)
-	h, w = foto.shape[:2]
-	px = ((u + 1) / 2 * (w - 1)).astype(np.float32)
-	py = ((1 - v) / 2 * (h - 1)).astype(np.float32)
-	estampa = cv2.remap(foto, px, py, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-	lz.img[front] = estampa[front]
+	foto = cv2.imread(str(PRINT_PATH))
+	front, u, v = comun.proyectar_frente(lz, lz.shirt, foto, PRINT_CENTER, PRINT_HALF)
 	lz.paint(front & ((np.abs(u) > PRINT_BORDER) | (np.abs(v) > PRINT_BORDER)), PRINT_EDGE)
 
 
