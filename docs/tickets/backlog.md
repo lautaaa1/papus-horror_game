@@ -32,3 +32,22 @@
 | T-022 | Moldes de pantalón/short y zapatillas en `comun.py`, sin cambiar las texturas de Pablo y Mauri | Hecho |
 | T-023 | Formas del cuerpo en el maniquí (blend shapes): jean baggy largo, short baggy y gordito; `body_shapes` en `Npc` | Hecho |
 | T-024 | NPC Tomi: cara (anteojos de la foto), campera negra con cierre, jean, zapatillas negras; 1,80 m y gordito | Hecho |
+
+# Backlog — Etapa 3: el mapa por sectores
+
+Diseño: `docs/design/mapa.md`. Orden sugerido: T-025 → torres (T-026 a T-028) → Uber (T-029, T-030) → zonas (T-031 a T-035, en cualquier orden) → T-036.
+
+| Ticket | Descripción | Estado |
+|---|---|---|
+| T-025 | Cambio de nivel: `ZoneData`, `LevelLoader` en `main` y spawns con nombre; `start_zone` para arrancar en cualquier zona | Pendiente |
+| T-026 | Torres: PB, 1°, 2° y 3° con `piso.tscn` reutilizable; tu depto en el 3° y puerta de Pablo en el 1° | Pendiente |
+| T-027 | Ascensor con botonera por piso, botón de llamada y puertas de hueco | Pendiente |
+| T-028 | Vereda de las torres con la parada del Uber y el auto de Tomi | Pendiente |
+| T-029 | Celular (`Tab`) con la app de Uber para elegir destino | Pendiente |
+| T-030 | Viaje en el Uber: fundido, línea de Tomi y llegada a la `Parada` | Pendiente |
+| T-031 | Blockout de Plaza Racing | Pendiente |
+| T-032 | Blockout del cuartel de bomberos | Pendiente |
+| T-033 | Blockout de la fábrica de Nelson con el mural del Che | Pendiente |
+| T-034 | Blockout de la cueva y el Golem | Pendiente |
+| T-035 | Blockout de la UTN con el banquito | Pendiente |
+| T-036 | Cada amigo en su zona (sacarlos del hall de la PB) | Pendiente |

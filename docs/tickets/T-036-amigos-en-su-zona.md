@@ -1,0 +1,24 @@
+# T-036: Cada amigo en su zona
+
+**Estado:** Pendiente
+**Tipo:** feature
+**Rama:** `feature/T-036-amigos-en-su-zona`
+
+## Qué
+Mover a cada NPC del hall de la PB a su sector.
+
+## Para qué / Cuándo
+Cierra la Etapa 3: el mapa queda poblado según `docs/historia.md`.
+
+## Cómo
+- Sacar las instancias de `planta_baja.tscn` y ponerlas en: Pablo → pasillo del 1° (frente a su puerta); Tomi → vereda, al lado del auto; Moya → Plaza Racing; Tavo → cuartel; Mauri → fábrica (frente al mural); Sosa → cueva (en la compu); Supra → banquito de la UTN.
+- Mover también sus accesorios (peluca de Mauri, gorra de Supra, anteojos) con el mismo `BoneAttachment3D`.
+- Cada uno mirando hacia la `Parada` o hacia donde llega el jugador.
+
+## Criterios de aceptación
+- [ ] Cada amigo está en su zona y ninguno queda en el hall.
+- [ ] Los accesorios siguen pegados a la cabeza.
+- [ ] Se puede hablar con cada uno después de viajar a su zona.
+
+## Fuera de alcance
+- Diálogos nuevos, animaciones, rutinas por día.
