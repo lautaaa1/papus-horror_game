@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://src/core/main.gd" id="0_main"]
 [ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="2_player"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/celular/celular.tscn" id="11_celular"]
 [ext_resource type="Script" path="res://src/systems/travel/zone_data.gd" id="12_zone_data"]
 [ext_resource type="Resource" path="res://src/systems/travel/zonas/prueba.tres" id="13_zona_prueba"]
+[ext_resource type="PackedScene" path="res://src/ui/transicion/transicion.tscn" id="14_transicion"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("0_main")
@@ -38,3 +39,5 @@ script = ExtResource("6_pablo_meters")
 rules = ExtResource("7_meter_rules")
 
 [node name="Celular" parent="." instance=ExtResource("11_celular")]
+
+[node name="Transicion" parent="." instance=ExtResource("14_transicion")]

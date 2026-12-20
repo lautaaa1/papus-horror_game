@@ -44,7 +44,7 @@ Diseño: `docs/design/mapa.md`. Orden sugerido: T-025 → torres (T-026 a T-028)
 | T-027 | Ascensor con botonera por piso, botón de llamada y puertas de hueco | En revisión |
 | T-028 | Vereda de las torres con la parada del Uber y el auto de Tomi | En revisión |
 | T-029 | Celular (`Tab`) con la app de Uber para elegir destino | Hecho |
-| T-030 | Viaje en el Uber: fundido, línea de Tomi y llegada a la `Parada` | Pendiente |
+| T-030 | Viaje en el Uber: fundido, línea de Tomi y llegada a la `Parada` | En revisión |
 | T-031 | Blockout de Plaza Racing | Pendiente |
 | T-032 | Blockout del cuartel de bomberos | Pendiente |
 | T-033 | Blockout de la fábrica de Nelson con el mural del Che | Pendiente |

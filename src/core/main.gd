@@ -4,6 +4,8 @@ extends Node3D
 @export var zones: Array[ZoneData] = []
 @export var uber_unlocked: bool = true
 
+var _traveling: bool = false
+
 @onready var _level_loader: LevelLoader = $LevelLoader
 @onready var _player: Player = $Player
 @onready var _hud: Hud = $HUD
@@ -11,6 +13,7 @@ extends Node3D
 @onready var _dialogue_box: DialogueBox = $DialogueBox
 @onready var _pablo_meters: PabloMeters = $PabloMeters
 @onready var _celular: Celular = $Celular
+@onready var _transicion: Transicion = $Transicion
 
 
 func _ready() -> void:
@@ -46,13 +49,24 @@ func _connect_dialogue() -> void:
 func _connect_celular() -> void:
 	_celular.open_requested.connect(_on_celular_open_requested)
 	_celular.closed.connect(_player.set_controls_enabled.bind(true))
+	_celular.destination_chosen.connect(_travel)
 
 
 func _on_celular_open_requested() -> void:
-	if _dialogue_runner.is_running():
+	if _traveling or _dialogue_runner.is_running():
 		return
 	_player.set_controls_enabled(false)
 	_celular.open(_destinations(), uber_unlocked)
+
+
+func _travel(zone: ZoneData) -> void:
+	_traveling = true
+	_player.set_controls_enabled(false)
+	await _transicion.cover(zone.nombre)
+	_level_loader.load_zone(zone, zone.spawn)
+	await _transicion.reveal()
+	_player.set_controls_enabled(true)
+	_traveling = false
 
 
 func _destinations() -> Array[ZoneData]:

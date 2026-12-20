@@ -25,3 +25,8 @@ size = Vector3(1, 1, 1)
 
 [node name="ObjetoPrueba" parent="." instance=ExtResource("1_objeto")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.2, -3)
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="Parada" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4)

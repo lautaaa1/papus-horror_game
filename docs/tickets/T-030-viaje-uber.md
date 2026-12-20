@@ -1,6 +1,6 @@
 # T-030: Viaje en el Uber de Tomi
 
-**Estado:** Pendiente
+**Estado:** En revisión
 **Tipo:** feature
 **Rama:** `feature/T-030-viaje-uber`
 
@@ -16,10 +16,10 @@ Cierra el sistema de transición entre zonas.
 - Duración del fundido con `@export`. Controles bloqueados durante el viaje.
 
 ## Criterios de aceptación
-- [ ] Elegir un destino lleva a esa zona y el jugador aparece en su `Parada`.
-- [ ] Se ve el fundido y la línea con el nombre de la zona.
-- [ ] Se puede ir de una zona a otra sin pasar por las torres, y volver.
-- [ ] No se puede abrir el celular durante el viaje.
+- [x] Elegir un destino lleva a esa zona y el jugador aparece en su `Parada`.
+- [x] Se ve el fundido y la línea con el nombre de la zona.
+- [x] Se puede ir de una zona a otra sin pasar por las torres, y volver.
+- [x] No se puede abrir el celular durante el viaje.
 
 ## Fuera de alcance
 - Diálogo con Tomi en el auto, sonido del auto, costo del viaje.
