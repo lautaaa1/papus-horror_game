@@ -11,7 +11,7 @@ Mover a cada NPC del hall de la PB a su sector.
 Cierra la Etapa 3: el mapa queda poblado según `docs/historia.md`.
 
 ## Cómo
-- Sacar las instancias de `planta_baja.tscn` y ponerlas en: Pablo → pasillo del 1° (frente a su puerta); Tomi → vereda, al lado del auto; Moya → Plaza Racing; Tavo → cuartel; Mauri → fábrica (frente al mural); Sosa → cueva (en la compu); Supra → banquito de la UTN.
+- Sacar las instancias de `planta_baja.tscn` y ponerlas en: Pablo → pasillo del 1° (frente a su puerta); Moya → Plaza Racing; Tavo → cuartel; Mauri → fábrica (frente al mural); Sosa → cueva (en la compu); Supra → banquito de la UTN.
 - Mover también sus accesorios (peluca de Mauri, gorra de Supra, anteojos) con el mismo `BoneAttachment3D`.
 - Cada uno mirando hacia la `Parada` o hacia donde llega el jugador.
 
@@ -21,4 +21,5 @@ Cierra la Etapa 3: el mapa queda poblado según `docs/historia.md`.
 - [ ] Se puede hablar con cada uno después de viajar a su zona.
 
 ## Fuera de alcance
+- Tomi: ya queda al lado de su auto en cada nivel con T-037.
 - Diálogos nuevos, animaciones, rutinas por día.

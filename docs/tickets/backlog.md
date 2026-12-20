@@ -36,18 +36,21 @@
 # Backlog — Etapa 3: el mapa por sectores
 
 Diseño: `docs/design/mapa.md`. Orden sugerido: T-025 → torres (T-026 a T-028) → Uber (T-029, T-030) → zonas (T-031 a T-035, en cualquier orden) → T-036.
+Cambio del 2026-12-20: antes de seguir con las zonas, T-037 (viaje con Tomi) y después T-038 (refactor de las torres).
 
 | Ticket | Descripción | Estado |
 |---|---|---|
-| T-025 | Cambio de nivel: `ZoneData`, `LevelLoader` en `main` y spawns con nombre; `start_zone` para arrancar en cualquier zona | En revisión |
-| T-026 | Torres: PB, 1°, 2° y 3° con `piso.tscn` reutilizable; tu depto en el 3° y puerta de Pablo en el 1° | En revisión |
-| T-027 | Ascensor con botonera por piso, botón de llamada y puertas de hueco | En revisión |
-| T-028 | Vereda de las torres con la parada del Uber y el auto de Tomi | En revisión |
-| T-029 | Celular (`Tab`) con la app de Uber para elegir destino | Hecho |
-| T-030 | Viaje en el Uber: fundido, línea de Tomi y llegada a la `Parada` | En revisión |
-| T-031 | Blockout de Plaza Racing (basada en el Parque del Fútbol) | En revisión |
+| T-025 | Cambio de nivel: `ZoneData`, `LevelLoader` en `main` y spawns con nombre; `start_zone` para arrancar en cualquier zona | Hecho |
+| T-026 | Torres: PB, 1°, 2° y 3° con `piso.tscn` reutilizable; tu depto en el 3° y puerta de Pablo en el 1° | Hecho |
+| T-027 | Ascensor con botonera por piso, botón de llamada y puertas de hueco | Hecho |
+| T-028 | Vereda de las torres con la parada del Uber y el auto de Tomi | Hecho |
+| T-029 | Celular (`Tab`) con la app de Uber para elegir destino (reemplazado por T-037) | Hecho |
+| T-030 | Viaje en el Uber: fundido, línea de Tomi y llegada a la `Parada` | Hecho |
+| T-031 | Blockout de Plaza Racing (basada en el Parque del Fútbol) | Hecho |
 | T-032 | Blockout del cuartel de bomberos | Pendiente |
 | T-033 | Blockout de la fábrica de Nelson con el mural del Che | Pendiente |
 | T-034 | Blockout de la cueva y el Golem | Pendiente |
 | T-035 | Blockout de la UTN con el banquito | Pendiente |
-| T-036 | Cada amigo en su zona (sacarlos del hall de la PB) | Pendiente |
+| T-036 | Cada amigo en su zona (sacarlos del hall de la PB; Tomi lo resuelve T-037) | Pendiente |
+| T-037 | Viajar con el papu tom: su auto y él en cada nivel, le hablás y elegís destino; se saca el celular | Pendiente |
+| T-038 | Refactor de las torres (alcance por definir) | Pendiente |

@@ -1,6 +1,6 @@
 # T-026: Torres: pisos que faltan y tu depto en el 3°
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-026-torres-pisos`
 

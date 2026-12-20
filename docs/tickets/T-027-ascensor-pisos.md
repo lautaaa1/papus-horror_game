@@ -1,6 +1,6 @@
 # T-027: Ascensor con botonera y llamada por piso
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-027-ascensor-pisos`
 

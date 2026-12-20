@@ -1,6 +1,6 @@
 # T-025: Cambio de nivel y spawns con nombre
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-025-cambio-de-nivel`
 

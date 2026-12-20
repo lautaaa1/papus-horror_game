@@ -1,6 +1,6 @@
 # T-028: Vereda de las torres con la parada del Uber
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-028-torres-vereda`
 

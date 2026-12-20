@@ -1,6 +1,6 @@
 # T-031: Blockout de Plaza Racing
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-031-plaza-racing`
 

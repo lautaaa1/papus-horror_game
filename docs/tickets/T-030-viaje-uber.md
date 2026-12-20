@@ -1,6 +1,6 @@
 # T-030: Viaje en el Uber de Tomi
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-030-viaje-uber`
 
