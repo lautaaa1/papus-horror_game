@@ -35,7 +35,7 @@ Tomi empieza a llevarte el día 2 (historia). Hasta que exista el sistema de dí
 
 | Zona | Personaje | Tipo | Tamaño aprox. | Elementos del blockout |
 |---|---|---|---|---|
-| Torres de Dock Sud | Pablo (1°), Tomi (vereda) | Interior + vereda | Torre 8 × 12 m, 4 niveles | PB con hall, pisos 1°-3°, tu depto en el 3°, vereda con la parada y el auto de Tomi |
+| Torres de Dock Sud | Pablo (1°), Tomi (calle) | Interior + plaza + vereda | Edificio 17 × 12 m y 36 m de alto (se juegan 4 niveles) + núcleo 6 × 6 m | Edificio de ladrillo, núcleo con ascensor y escalera, pasarelas, tu depto en el 3°, plaza con juegos, vereda con la parada y el auto de Tomi |
 | Plaza Racing | Moya | Exterior, noche | 40 × 40 m | Basada en el Parque del Fútbol (Avellaneda): bulevar desde Colón y sendero de vías viejas en cruz, juegos a los dos lados de la entrada, locomotora, galpón de ladrillo, báscula, skatepark, bancos, faroles LED, rejas; estacionamiento con `LugarMoto` para la 110; el Cilindro de fondo |
 | Cuartel de bomberos | Tavo | Exterior + interior | Galpón 20 × 15 m + vereda | Portón grande abierto, autobomba (caja), sala de guardia con mesa |
 | Fábrica de Nelson | Mauri | Interior industrial | Nave 30 × 20 m, 8 m de alto | Columnas, máquinas (cajas), oficina de Nelson, pared larga con el mural del Che (`assets/textures/murales/che.png`) |
@@ -45,16 +45,19 @@ Tomi empieza a llevarte el día 2 (historia). Hasta que exista el sistema de dí
 Bordes de las zonas exteriores: cerrados con paredes, rejas o edificios como cajas (capa 1 `mundo`) y niebla del `WorldEnvironment` para que no se vea el final. Nada de paredes invisibles en el medio del recorrido.
 
 ## Torres por dentro
+Basadas en las torres reales de Leandro N. Alem 1900-2200: bloque de ladrillo con fajas de hormigón y una torre aparte para el ascensor y la escalera, unida por pasarelas.
+
 | Nivel | Altura del piso | Contenido |
 |---|---|---|
-| PB | 0 m | Hall, salida a la vereda |
-| 1° | 3 m | Pasillo, depto de Pablo (puerta cerrada por ahora) |
-| 2° | 6 m | Pasillo con puertas de vecinos |
-| 3° | 9 m | Pasillo y **tu depto** (el que ya existe, con `Spawns/Cama`) |
+| PB | 0 m | Hall desde la plaza, pasillo, pasarela de abajo al núcleo |
+| 1° | 3 m | Pasarela, pasillo, depto de Pablo (puerta cerrada), Pablo frente a su puerta |
+| 2° | 6 m | Pasarela, pasillo con puertas de vecinos |
+| 3° | 9 m | Pasarela, pasillo y **tu depto** (living con balcón, cocina, lavadero, 2 dormitorios, baño) |
 
-- Los pisos 1°-3° comparten una subescena `piso.tscn` (pasillo + puertas); el depto del jugador es su propia subescena `depto_jugador.tscn`.
-- Ascensor con botonera (PB, 1, 2, 3) adentro y botón de llamada en cada piso. Cada piso tiene una puerta de hueco que solo se abre con la cabina ahí, para no caerse.
-- Supuesto: tu depto en el 3° (Pablo en el 1°, así te cruza en el ascensor). Se cambia moviendo la subescena.
+- Escenas en `src/levels/torres/`: `fachada` (cáscara y decoración), `planta_baja`, `piso` (mitad oeste de 1°-3°), `depto_vecino` / `depto_jugador` (mitad este), `nucleo` (ascensor + escalera), `escalera_tramo`, `pasarela`, `plaza`, `exterior`.
+- Recorrido: plaza → hall → pasillo → pasarela → núcleo → ascensor o escalera → pasarela del piso → pasillo. El núcleo también tiene entrada directa desde la plaza.
+- Ascensor con botonera (PB, 1, 2, 3) y botón de llamada en cada palier del núcleo; puertas de hueco que solo se abren con la cabina ahí.
+- Escalera de tramos con descanso; los escalones son visuales y se camina sobre una rampa invisible.
 
 ## Reglas de blockout (igual que las torres)
 - Interiores: `CSGCombiner3D` sustractivo (bloque sólido menos ambientes y aberturas).

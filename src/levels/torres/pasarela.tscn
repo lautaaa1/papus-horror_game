@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_hormigon"]
+albedo_color = Color(0.42, 0.41, 0.39, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_piso"]
+albedo_color = Color(0.33, 0.32, 0.3, 1)
+roughness = 1
+
+[node name="Pasarela" type="Node3D"]
+
+[node name="Estructura" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Losa" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.1, 0)
+size = Vector3(5, 0.2, 1.6)
+material = SubResource("Mat_piso")
+
+[node name="BaranIzq" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.5, -0.75)
+size = Vector3(5, 1, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="BaranDer" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.5, 0.75)
+size = Vector3(5, 1, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="Techo" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.5, 0)
+size = Vector3(5, 0.2, 1.7)
+material = SubResource("Mat_hormigon")
+
+[node name="PosteIzq0" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.7, -0.75)
+size = Vector3(0.1, 1.4, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="PosteDer0" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.7, 0.75)
+size = Vector3(0.1, 1.4, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="PosteIzq1" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.7, -0.75)
+size = Vector3(0.1, 1.4, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="PosteDer1" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.7, 0.75)
+size = Vector3(0.1, 1.4, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="PosteIzq2" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 1.7, -0.75)
+size = Vector3(0.1, 1.4, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="PosteDer2" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 1.7, 0.75)
+size = Vector3(0.1, 1.4, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="Luz" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.2, 0)
+light_color = Color(0.9, 0.95, 1, 1)
+light_energy = 0.3
+shadow_enabled = true
+omni_range = 3.5

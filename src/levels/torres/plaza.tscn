@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/juegos.tscn" id="1_juegos"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/banco.tscn" id="2_banco"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/arbol.tscn" id="3_arbol"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/farol.tscn" id="4_farol"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_pasto"]
+albedo_color = Color(0.09, 0.16, 0.07, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_camino"]
+albedo_color = Color(0.45, 0.44, 0.41, 1)
+roughness = 0.9
+
+[node name="Plaza" type="Node3D"]
+
+[node name="Suelo" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Pasto" type="CSGBox3D" parent="Suelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.12, -1)
+size = Vector3(40, 0.2, 30)
+material = SubResource("Mat_pasto")
+
+[node name="SenderoEntrada" type="CSGBox3D" parent="Suelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.1, 7.1)
+size = Vector3(1.6, 0.2, 13.8)
+material = SubResource("Mat_camino")
+
+[node name="SenderoNucleo" type="CSGBox3D" parent="Suelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.4, -0.1, 5.25)
+size = Vector3(1.6, 0.2, 17.5)
+material = SubResource("Mat_camino")
+
+[node name="SenderoCruce" type="CSGBox3D" parent="Suelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7, -0.1, 9.7)
+size = Vector3(9.8, 0.2, 1.4)
+material = SubResource("Mat_camino")
+
+[node name="Juegos" parent="." instance=ExtResource("1_juegos")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8.2, 0, 7.2)
+
+[node name="Bancos" type="Node3D" parent="."]
+
+[node name="Banco0" parent="Bancos" instance=ExtResource("2_banco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, 8.4)
+
+[node name="Banco1" parent="Bancos" instance=ExtResource("2_banco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 8.4)
+
+[node name="Arboles" type="Node3D" parent="."]
+
+[node name="Arbol0" parent="Arboles" instance=ExtResource("3_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 3)
+
+[node name="Arbol1" parent="Arboles" instance=ExtResource("3_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 11)
+
+[node name="Arbol2" parent="Arboles" instance=ExtResource("3_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 3.5)
+
+[node name="Arbol3" parent="Arboles" instance=ExtResource("3_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 3.5)
+
+[node name="Arbol4" parent="Arboles" instance=ExtResource("3_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -12)
+
+[node name="Arbol5" parent="Arboles" instance=ExtResource("3_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -14)
+
+[node name="Arbol6" parent="Arboles" instance=ExtResource("3_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -14)
+
+[node name="Faroles" type="Node3D" parent="."]
+
+[node name="Farol0" parent="Faroles" instance=ExtResource("4_farol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 3)
+
+[node name="Farol1" parent="Faroles" instance=ExtResource("4_farol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 11)
+
+[node name="Farol2" parent="Faroles" instance=ExtResource("4_farol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 0, 0)
+
+[node name="Farol3" parent="Faroles" instance=ExtResource("4_farol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 0, 8)

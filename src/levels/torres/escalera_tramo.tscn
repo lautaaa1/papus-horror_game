@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_hormigon"]
+albedo_color = Color(0.42, 0.41, 0.39, 1)
+roughness = 1
+
+[sub_resource type="BoxShape3D" id="Shape_rampa"]
+size = Vector3(2.9155, 0.1, 1.2)
+
+[node name="EscaleraTramo" type="Node3D"]
+
+[node name="Escalones" type="CSGCombiner3D" parent="."]
+
+[node name="Escalon0" type="CSGBox3D" parent="Escalones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1389, 0.0833, 0)
+size = Vector3(0.2778, 0.1667, 1.2)
+material = SubResource("Mat_hormigon")
+
+[node name="Escalon1" type="CSGBox3D" parent="Escalones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4167, 0.2083, 0)
+size = Vector3(0.2778, 0.25, 1.2)
+material = SubResource("Mat_hormigon")
+
+[node name="Escalon2" type="CSGBox3D" parent="Escalones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6944, 0.375, 0)
+size = Vector3(0.2778, 0.25, 1.2)
+material = SubResource("Mat_hormigon")
+
+[node name="Escalon3" type="CSGBox3D" parent="Escalones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9722, 0.5417, 0)
+size = Vector3(0.2778, 0.25, 1.2)
+material = SubResource("Mat_hormigon")
+
+[node name="Escalon4" type="CSGBox3D" parent="Escalones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.7083, 0)
+size = Vector3(0.2778, 0.25, 1.2)
+material = SubResource("Mat_hormigon")
+
+[node name="Escalon5" type="CSGBox3D" parent="Escalones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5278, 0.875, 0)
+size = Vector3(0.2778, 0.25, 1.2)
+material = SubResource("Mat_hormigon")
+
+[node name="Escalon6" type="CSGBox3D" parent="Escalones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8056, 1.0417, 0)
+size = Vector3(0.2778, 0.25, 1.2)
+material = SubResource("Mat_hormigon")
+
+[node name="Escalon7" type="CSGBox3D" parent="Escalones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0833, 1.2083, 0)
+size = Vector3(0.2778, 0.25, 1.2)
+material = SubResource("Mat_hormigon")
+
+[node name="Escalon8" type="CSGBox3D" parent="Escalones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3611, 1.375, 0)
+size = Vector3(0.2778, 0.25, 1.2)
+material = SubResource("Mat_hormigon")
+
+[node name="Rampa" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Colision" type="CollisionShape3D" parent="Rampa"]
+transform = Transform3D(0.8575, -0.5145, 0, 0.5145, 0.8575, 0, 0, 0, 1, 1.2757, 0.7071, 0)
+shape = SubResource("Shape_rampa")

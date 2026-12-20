@@ -4,13 +4,38 @@
 albedo_color = Color(0.35, 0.33, 0.3, 1)
 
 [sub_resource type="StandardMaterial3D" id="Mat_depto"]
-albedo_color = Color(0.8, 0.77, 0.7, 1)
+albedo_color = Color(0.62, 0.7, 0.55, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_cocina"]
+albedo_color = Color(0.85, 0.83, 0.75, 1)
 
 [sub_resource type="StandardMaterial3D" id="Mat_bano"]
 albedo_color = Color(0.75, 0.82, 0.85, 1)
 
-[sub_resource type="StandardMaterial3D" id="Mat_mueble"]
+[sub_resource type="StandardMaterial3D" id="Mat_cuarto"]
+albedo_color = Color(0.8, 0.77, 0.7, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_madera"]
 albedo_color = Color(0.45, 0.32, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_mantel"]
+albedo_color = Color(0.85, 0.8, 0.7, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_blanco"]
+albedo_color = Color(0.9, 0.9, 0.88, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_negro"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_tela"]
+albedo_color = Color(0.35, 0.4, 0.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_hierro"]
+albedo_color = Color(0.12, 0.13, 0.13, 1)
+metallic = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_losa"]
+albedo_color = Color(0.4, 0.39, 0.37, 1)
 
 [node name="DeptoJugador" type="Node3D"]
 
@@ -18,79 +43,332 @@ albedo_color = Color(0.45, 0.32, 0.2, 1)
 use_collision = true
 
 [node name="Bloque" type="CSGBox3D" parent="Estructura"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.975, 1.3, -5.7)
-size = Vector3(6.25, 3, 11.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.3, -6)
+size = Vector3(7, 3, 12)
 material = SubResource("Mat_estructura")
 
 [node name="Living" type="CSGBox3D" parent="Estructura"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.85, 1.3, -3.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.3, -2.2)
 operation = 2
-size = Vector3(6.1, 2.6, 5)
+size = Vector3(6.8, 2.6, 4.2)
 material = SubResource("Mat_depto")
 
-[node name="Dormitorio" type="CSGBox3D" parent="Estructura"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 1.3, -7.95)
+[node name="Paso" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 1.3, -5.5)
 operation = 2
-size = Vector3(3.5, 2.6, 3.5)
+size = Vector3(1.1, 2.6, 2.6)
 material = SubResource("Mat_depto")
 
-[node name="AberturaDormitorio" type="CSGBox3D" parent="Estructura"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.45, 1.05, -6.1)
+[node name="Hall" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.3, -7.3)
 operation = 2
-size = Vector3(0.9, 2.1, 0.4)
+size = Vector3(6.8, 2.6, 1.2)
 material = SubResource("Mat_depto")
+
+[node name="Cocina" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 1.3, -5.5)
+operation = 2
+size = Vector3(2.8, 2.6, 2.2)
+material = SubResource("Mat_cocina")
+
+[node name="Lavadero" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.55, 1.3, -5.5)
+operation = 2
+size = Vector3(2.7, 2.6, 2.2)
+material = SubResource("Mat_cocina")
+
+[node name="Dormitorio1" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.3, -9.95)
+operation = 2
+size = Vector3(2.6, 2.6, 3.9)
+material = SubResource("Mat_cuarto")
 
 [node name="Bano" type="CSGBox3D" parent="Estructura"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 1.3, -7.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.3, -9)
 operation = 2
-size = Vector3(2.3, 2.6, 2)
+size = Vector3(1.4, 2.6, 2)
 material = SubResource("Mat_bano")
+
+[node name="Dormitorio2" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 1.3, -9.95)
+operation = 2
+size = Vector3(2.6, 2.6, 3.9)
+material = SubResource("Mat_cuarto")
+
+[node name="AberturaEntrada" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.05, -7.2)
+operation = 2
+size = Vector3(0.3, 2.1, 0.9)
+material = SubResource("Mat_depto")
+
+[node name="AberturaCocina" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 1.05, -5)
+operation = 2
+size = Vector3(0.3, 2.1, 0.8)
+material = SubResource("Mat_cocina")
+
+[node name="AberturaLavadero" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.15, 1.05, -5)
+operation = 2
+size = Vector3(0.3, 2.1, 0.8)
+material = SubResource("Mat_cocina")
+
+[node name="AberturaDormitorio1" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.05, -7.95)
+operation = 2
+size = Vector3(0.9, 2.1, 0.3)
+material = SubResource("Mat_cuarto")
 
 [node name="AberturaBano" type="CSGBox3D" parent="Estructura"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 1.05, -6.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.05, -7.95)
 operation = 2
-size = Vector3(0.9, 2.1, 0.4)
+size = Vector3(0.7, 2.1, 0.3)
 material = SubResource("Mat_bano")
 
-[node name="Muebles" type="Node3D" parent="."]
+[node name="AberturaDormitorio2" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 1.05, -7.95)
+operation = 2
+size = Vector3(0.9, 2.1, 0.3)
+material = SubResource("Mat_cuarto")
 
-[node name="Mesa" type="CSGBox3D" parent="Muebles"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.375, -2.5)
+[node name="PuertaBalcon" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 1.1, -0.05)
+operation = 2
+size = Vector3(1.6, 2.2, 0.3)
+material = SubResource("Mat_depto")
+
+[node name="Ventana" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1.6, -0.05)
+operation = 2
+size = Vector3(1.8, 1.2, 0.3)
+material = SubResource("Mat_depto")
+
+[node name="Balcon" type="CSGCombiner3D" parent="."]
 use_collision = true
-size = Vector3(1.2, 0.75, 0.8)
-material = SubResource("Mat_mueble")
+
+[node name="Losa" type="CSGBox3D" parent="Balcon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, -0.1, 0.7)
+size = Vector3(2.6, 0.2, 1.4)
+material = SubResource("Mat_losa")
+
+[node name="BarandaFrente" type="CSGBox3D" parent="Balcon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.5, 1.38)
+size = Vector3(2.6, 1, 0.04)
+material = SubResource("Mat_hierro")
+
+[node name="BarandaIzq" type="CSGBox3D" parent="Balcon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.92, 0.5, 0.8)
+size = Vector3(0.04, 1, 1.2)
+material = SubResource("Mat_hierro")
+
+[node name="BarandaDer" type="CSGBox3D" parent="Balcon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.48, 0.5, 0.8)
+size = Vector3(0.04, 1, 1.2)
+material = SubResource("Mat_hierro")
+
+[node name="Muebles" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="MesaComedor" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.725, -2.6)
+use_collision = true
+size = Vector3(1.6, 0.05, 0.9)
+material = SubResource("Mat_mantel")
+
+[node name="MesaPata" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.35, -2.6)
+use_collision = true
+size = Vector3(0.4, 0.7, 0.4)
+material = SubResource("Mat_madera")
+
+[node name="Silla0" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.225, -2.6)
+use_collision = true
+size = Vector3(0.42, 0.45, 0.42)
+material = SubResource("Mat_madera")
+
+[node name="Respaldo0" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.21, 0.7, -2.6)
+size = Vector3(0.04, 0.5, 0.42)
+material = SubResource("Mat_madera")
+
+[node name="Silla1" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.225, -2.6)
+use_collision = true
+size = Vector3(0.42, 0.45, 0.42)
+material = SubResource("Mat_madera")
+
+[node name="Respaldo1" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.79, 0.7, -2.6)
+size = Vector3(0.04, 0.5, 0.42)
+material = SubResource("Mat_madera")
+
+[node name="Silla2" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.225, -3.45)
+use_collision = true
+size = Vector3(0.42, 0.45, 0.42)
+material = SubResource("Mat_madera")
+
+[node name="Respaldo2" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.7, -3.64)
+size = Vector3(0.42, 0.5, 0.04)
+material = SubResource("Mat_madera")
+
+[node name="Silla3" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.225, -1.75)
+use_collision = true
+size = Vector3(0.42, 0.45, 0.42)
+material = SubResource("Mat_madera")
+
+[node name="Respaldo3" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.7, -1.56)
+size = Vector3(0.42, 0.5, 0.04)
+material = SubResource("Mat_madera")
+
+[node name="Biblioteca" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.9, -4.1)
+use_collision = true
+size = Vector3(1.8, 1.8, 0.4)
+material = SubResource("Mat_madera")
+
+[node name="Sillon" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.375, 0.4, -2.5)
+use_collision = true
+size = Vector3(0.95, 0.8, 1.8)
+material = SubResource("Mat_tela")
+
+[node name="Calefactor" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.35, -1.15)
+use_collision = true
+size = Vector3(0.2, 0.7, 0.9)
+material = SubResource("Mat_negro")
+
+[node name="AireSplit" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 2.25, -2.45)
+size = Vector3(0.2, 0.3, 0.9)
+material = SubResource("Mat_blanco")
+
+[node name="Lampara" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.275, -2.6)
+size = Vector3(0.3, 0.15, 0.3)
+material = SubResource("Mat_blanco")
 
 [node name="Mesada" type="CSGBox3D" parent="Muebles"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0.45, -2.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 0.45, -6.3)
 use_collision = true
-size = Vector3(0.6, 0.9, 2)
-material = SubResource("Mat_mueble")
+size = Vector3(2.6, 0.9, 0.6)
+material = SubResource("Mat_blanco")
+
+[node name="Alacena" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.95, -6.425)
+size = Vector3(2, 0.7, 0.35)
+material = SubResource("Mat_madera")
+
+[node name="Heladera" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 0.85, -4.8)
+use_collision = true
+size = Vector3(0.6, 1.7, 0.6)
+material = SubResource("Mat_blanco")
+
+[node name="Pileta" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.45, -6.35)
+use_collision = true
+size = Vector3(0.8, 0.9, 0.5)
+material = SubResource("Mat_blanco")
+
+[node name="Lavarropas" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0.45, -6.3)
+use_collision = true
+size = Vector3(0.6, 0.9, 0.6)
+material = SubResource("Mat_blanco")
 
 [node name="Cama" type="CSGBox3D" parent="Muebles"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0.25, -8.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.25, -10.85)
 use_collision = true
 size = Vector3(1.4, 0.5, 2)
-material = SubResource("Mat_mueble")
+material = SubResource("Mat_madera")
+
+[node name="Almohada" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.56, -11.6)
+size = Vector3(1, 0.12, 0.4)
+material = SubResource("Mat_blanco")
+
+[node name="Mesita" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 0.3, -11.65)
+use_collision = true
+size = Vector3(0.4, 0.6, 0.4)
+material = SubResource("Mat_madera")
+
+[node name="Ropero" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.39, 1, -9.2)
+use_collision = true
+size = Vector3(0.58, 2, 1.2)
+material = SubResource("Mat_madera")
+
+[node name="Inodoro" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.95, 0.21, -9.65)
+use_collision = true
+size = Vector3(0.4, 0.42, 0.6)
+material = SubResource("Mat_blanco")
+
+[node name="Lavatorio" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.05, 0.825, -9.75)
+use_collision = true
+size = Vector3(0.4, 0.15, 0.4)
+material = SubResource("Mat_blanco")
+
+[node name="CamaChica" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.425, 0.25, -10.85)
+use_collision = true
+size = Vector3(0.85, 0.5, 2)
+material = SubResource("Mat_tela")
+
+[node name="Escritorio" type="CSGBox3D" parent="Muebles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.85, 0.375, -11.55)
+use_collision = true
+size = Vector3(1, 0.75, 0.6)
+material = SubResource("Mat_madera")
 
 [node name="Luces" type="Node3D" parent="."]
 
 [node name="LuzLiving" type="OmniLight3D" parent="Luces"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 2.45, -3.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.1, -2.6)
 light_color = Color(1, 0.85, 0.6, 1)
 light_energy = 0.7
 shadow_enabled = true
-omni_range = 5.0
+omni_range = 5
 
-[node name="LuzDormitorio" type="OmniLight3D" parent="Luces"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 2.45, -7.95)
+[node name="LuzCocina" type="OmniLight3D" parent="Luces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7, 2.45, -5.5)
+light_color = Color(0.95, 0.97, 1, 1)
+light_energy = 0.5
+shadow_enabled = true
+omni_range = 3
+
+[node name="LuzHall" type="OmniLight3D" parent="Luces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.45, -7.3)
+light_color = Color(1, 0.85, 0.6, 1)
+light_energy = 0.35
+shadow_enabled = true
+omni_range = 3.5
+
+[node name="LuzDormitorio1" type="OmniLight3D" parent="Luces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.45, -10)
 light_color = Color(1, 0.85, 0.6, 1)
 light_energy = 0.5
 shadow_enabled = true
-omni_range = 4.0
+omni_range = 4
 
 [node name="LuzBano" type="OmniLight3D" parent="Luces"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 2.45, -7.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 2.45, -9)
 light_color = Color(0.9, 0.95, 1, 1)
-light_energy = 0.5
+light_energy = 0.4
 shadow_enabled = true
 omni_range = 2.5
+
+[node name="LuzDormitorio2" type="OmniLight3D" parent="Luces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 2.45, -10)
+light_color = Color(1, 0.85, 0.6, 1)
+light_energy = 0.4
+shadow_enabled = true
+omni_range = 4

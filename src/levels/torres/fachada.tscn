@@ -1,0 +1,1136 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ladrillo"]
+albedo_color = Color(0.42, 0.27, 0.19, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_hormigon"]
+albedo_color = Color(0.45, 0.44, 0.41, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_vidrio"]
+albedo_color = Color(0.05, 0.06, 0.08, 1)
+metallic = 0.3
+roughness = 0.15
+
+[sub_resource type="StandardMaterial3D" id="Mat_luz"]
+albedo_color = Color(0.9, 0.7, 0.4, 1)
+emission_enabled = true
+emission = Color(1, 0.75, 0.4, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_blanco"]
+albedo_color = Color(0.85, 0.85, 0.82, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_hierro"]
+albedo_color = Color(0.12, 0.13, 0.13, 1)
+metallic = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_ropa0"]
+albedo_color = Color(0.7, 0.15, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ropa1"]
+albedo_color = Color(0.15, 0.3, 0.65, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ropa2"]
+albedo_color = Color(0.85, 0.8, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ropa3"]
+albedo_color = Color(0.9, 0.9, 0.9, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ropa4"]
+albedo_color = Color(0.2, 0.5, 0.3, 1)
+
+[node name="Fachada" type="Node3D"]
+
+[node name="Estructura" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Bloque" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 17.9, -6)
+size = Vector3(17.4, 36.2, 12.4)
+material = SubResource("Mat_ladrillo")
+
+[node name="HuecoInterior" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 5.8, -6)
+operation = 2
+size = Vector3(17, 12, 12)
+material = SubResource("Mat_ladrillo")
+
+[node name="AberturaPasarela0" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.15, 1.1, -7.2)
+operation = 2
+size = Vector3(0.5, 2.2, 1.4)
+material = SubResource("Mat_ladrillo")
+
+[node name="AberturaPasarela1" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.15, 4.1, -7.2)
+operation = 2
+size = Vector3(0.5, 2.2, 1.4)
+material = SubResource("Mat_ladrillo")
+
+[node name="AberturaPasarela2" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.15, 7.1, -7.2)
+operation = 2
+size = Vector3(0.5, 2.2, 1.4)
+material = SubResource("Mat_ladrillo")
+
+[node name="AberturaPasarela3" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.15, 10.1, -7.2)
+operation = 2
+size = Vector3(0.5, 2.2, 1.4)
+material = SubResource("Mat_ladrillo")
+
+[node name="Entrada" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.1, 0.15)
+operation = 2
+size = Vector3(1.6, 2.2, 0.5)
+material = SubResource("Mat_ladrillo")
+
+[node name="PuertaBalcon" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 10.1, 0.15)
+operation = 2
+size = Vector3(1.6, 2.2, 0.5)
+material = SubResource("Mat_ladrillo")
+
+[node name="VentanaLiving" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 10.6, 0.15)
+operation = 2
+size = Vector3(1.8, 1.2, 0.5)
+material = SubResource("Mat_ladrillo")
+
+[node name="Decoracion" type="CSGCombiner3D" parent="."]
+
+[node name="FajaFrente1" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2.925, 0.25)
+size = Vector3(17.6, 0.25, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaLado1" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 2.925, -6)
+size = Vector3(0.1, 0.25, 12.6)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaFrente2" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 5.925, 0.25)
+size = Vector3(17.6, 0.25, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaLado2" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 5.925, -6)
+size = Vector3(0.1, 0.25, 12.6)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaFrente3" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 8.925, 0.25)
+size = Vector3(17.6, 0.25, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaLado3" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 8.925, -6)
+size = Vector3(0.1, 0.25, 12.6)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaFrente4" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 11.925, 0.25)
+size = Vector3(17.6, 0.25, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaLado4" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 11.925, -6)
+size = Vector3(0.1, 0.25, 12.6)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaFrente5" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 14.925, 0.25)
+size = Vector3(17.6, 0.25, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaLado5" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 14.925, -6)
+size = Vector3(0.1, 0.25, 12.6)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaFrente6" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 17.925, 0.25)
+size = Vector3(17.6, 0.25, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaLado6" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 17.925, -6)
+size = Vector3(0.1, 0.25, 12.6)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaFrente7" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 20.925, 0.25)
+size = Vector3(17.6, 0.25, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaLado7" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 20.925, -6)
+size = Vector3(0.1, 0.25, 12.6)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaFrente8" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 23.925, 0.25)
+size = Vector3(17.6, 0.25, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaLado8" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 23.925, -6)
+size = Vector3(0.1, 0.25, 12.6)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaFrente9" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 26.925, 0.25)
+size = Vector3(17.6, 0.25, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaLado9" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 26.925, -6)
+size = Vector3(0.1, 0.25, 12.6)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaFrente10" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 29.925, 0.25)
+size = Vector3(17.6, 0.25, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaLado10" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 29.925, -6)
+size = Vector3(0.1, 0.25, 12.6)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaFrente11" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 32.925, 0.25)
+size = Vector3(17.6, 0.25, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaLado11" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 32.925, -6)
+size = Vector3(0.1, 0.25, 12.6)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaFrente12" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 35.925, 0.25)
+size = Vector3(17.6, 0.25, 0.1)
+material = SubResource("Mat_hormigon")
+
+[node name="FajaLado12" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 35.925, -6)
+size = Vector3(0.1, 0.25, 12.6)
+material = SubResource("Mat_hormigon")
+
+[node name="Ventana0" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 1.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana1" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana2" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana3" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 1.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="Ventana4" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 4.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana5" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 4.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="Ventana6" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 4.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana7" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 4.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="BalconLosa7" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 2.94, 0.7)
+size = Vector3(1.6, 0.12, 1)
+material = SubResource("Mat_hormigon")
+
+[node name="BalconBaranda7" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 3.5, 1.18)
+size = Vector3(1.6, 1, 0.04)
+material = SubResource("Mat_hierro")
+
+[node name="Ropa7_0" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 3.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa0")
+
+[node name="Ropa7_1" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 3.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa4")
+
+[node name="Ropa7_2" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 3.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa3")
+
+[node name="Ventana8" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 4.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="BalconLosa8" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.94, 0.7)
+size = Vector3(1.6, 0.12, 1)
+material = SubResource("Mat_hormigon")
+
+[node name="BalconBaranda8" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 3.5, 1.18)
+size = Vector3(1.6, 1, 0.04)
+material = SubResource("Mat_hierro")
+
+[node name="Ropa8_0" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 3.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa4")
+
+[node name="Ropa8_1" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 3.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa4")
+
+[node name="Ventana9" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 4.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Aire9" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 3.7, 0.35)
+size = Vector3(0.8, 0.5, 0.3)
+material = SubResource("Mat_blanco")
+
+[node name="Ventana10" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 7.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="Aire10" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 6.7, 0.35)
+size = Vector3(0.8, 0.5, 0.3)
+material = SubResource("Mat_blanco")
+
+[node name="Ventana11" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 7.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="BalconLosa11" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 5.94, 0.7)
+size = Vector3(1.6, 0.12, 1)
+material = SubResource("Mat_hormigon")
+
+[node name="BalconBaranda11" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.5, 1.18)
+size = Vector3(1.6, 1, 0.04)
+material = SubResource("Mat_hierro")
+
+[node name="Ropa11_0" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55, 6.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa2")
+
+[node name="Ropa11_1" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 6.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa1")
+
+[node name="Ventana12" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 7.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana13" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 7.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Aire13" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 6.7, 0.35)
+size = Vector3(0.8, 0.5, 0.3)
+material = SubResource("Mat_blanco")
+
+[node name="Ventana14" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 7.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana15" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 7.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="Ventana16" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 10.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana17" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 10.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="Ventana18" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 10.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Aire18" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 9.7, 0.35)
+size = Vector3(0.8, 0.5, 0.3)
+material = SubResource("Mat_blanco")
+
+[node name="Ventana19" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 10.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Aire19" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 9.7, 0.35)
+size = Vector3(0.8, 0.5, 0.3)
+material = SubResource("Mat_blanco")
+
+[node name="Ventana20" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 13.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana21" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 13.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana22" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 13.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Aire22" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 12.7, 0.35)
+size = Vector3(0.8, 0.5, 0.3)
+material = SubResource("Mat_blanco")
+
+[node name="Ventana23" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 13.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana24" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 13.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="BalconLosa24" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 11.94, 0.7)
+size = Vector3(1.6, 0.12, 1)
+material = SubResource("Mat_hormigon")
+
+[node name="BalconBaranda24" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 12.5, 1.18)
+size = Vector3(1.6, 1, 0.04)
+material = SubResource("Mat_hierro")
+
+[node name="Ropa24_0" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 12.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa0")
+
+[node name="Ropa24_1" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 12.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa1")
+
+[node name="Ventana25" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 13.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana26" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 16.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana27" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 16.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="Ventana28" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 16.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana29" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 16.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana30" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 16.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="Aire30" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 15.7, 0.35)
+size = Vector3(0.8, 0.5, 0.3)
+material = SubResource("Mat_blanco")
+
+[node name="Ventana31" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 16.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana32" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 19.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="Ventana33" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 19.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana34" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 19.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Aire34" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 18.7, 0.35)
+size = Vector3(0.8, 0.5, 0.3)
+material = SubResource("Mat_blanco")
+
+[node name="Ventana35" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 19.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana36" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 19.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="BalconLosa36" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 17.94, 0.7)
+size = Vector3(1.6, 0.12, 1)
+material = SubResource("Mat_hormigon")
+
+[node name="BalconBaranda36" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 18.5, 1.18)
+size = Vector3(1.6, 1, 0.04)
+material = SubResource("Mat_hierro")
+
+[node name="Ropa36_0" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 18.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa0")
+
+[node name="Ropa36_1" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 18.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa4")
+
+[node name="Ropa36_2" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.85, 18.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa2")
+
+[node name="Ventana37" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 19.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="BalconLosa37" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 17.94, 0.7)
+size = Vector3(1.6, 0.12, 1)
+material = SubResource("Mat_hormigon")
+
+[node name="BalconBaranda37" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 18.5, 1.18)
+size = Vector3(1.6, 1, 0.04)
+material = SubResource("Mat_hierro")
+
+[node name="Ropa37_0" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.65, 18.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa1")
+
+[node name="Ropa37_1" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 18.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa1")
+
+[node name="Ropa37_2" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.55, 18.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa4")
+
+[node name="Ventana38" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 22.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana39" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 22.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="Aire39" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.7, 0.35)
+size = Vector3(0.8, 0.5, 0.3)
+material = SubResource("Mat_blanco")
+
+[node name="Ventana40" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 22.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana41" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 22.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="BalconLosa41" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 20.94, 0.7)
+size = Vector3(1.6, 0.12, 1)
+material = SubResource("Mat_hormigon")
+
+[node name="BalconBaranda41" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 21.5, 1.18)
+size = Vector3(1.6, 1, 0.04)
+material = SubResource("Mat_hierro")
+
+[node name="Ropa41_0" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 21.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa2")
+
+[node name="Ropa41_1" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 21.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa2")
+
+[node name="Ropa41_2" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 21.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa0")
+
+[node name="Ventana42" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 22.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="Ventana43" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 22.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="BalconLosa43" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 20.94, 0.7)
+size = Vector3(1.6, 0.12, 1)
+material = SubResource("Mat_hormigon")
+
+[node name="BalconBaranda43" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 21.5, 1.18)
+size = Vector3(1.6, 1, 0.04)
+material = SubResource("Mat_hierro")
+
+[node name="Ropa43_0" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.65, 21.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa0")
+
+[node name="Ventana44" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 25.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana45" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 25.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Aire45" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 24.7, 0.35)
+size = Vector3(0.8, 0.5, 0.3)
+material = SubResource("Mat_blanco")
+
+[node name="Ventana46" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 25.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana47" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 25.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana48" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 25.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana49" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 25.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana50" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 28.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana51" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 28.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="BalconLosa51" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.94, 0.7)
+size = Vector3(1.6, 0.12, 1)
+material = SubResource("Mat_hormigon")
+
+[node name="BalconBaranda51" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 27.5, 1.18)
+size = Vector3(1.6, 1, 0.04)
+material = SubResource("Mat_hierro")
+
+[node name="Ropa51_0" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55, 27.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa2")
+
+[node name="Ventana52" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 28.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana53" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 28.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Aire53" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 27.7, 0.35)
+size = Vector3(0.8, 0.5, 0.3)
+material = SubResource("Mat_blanco")
+
+[node name="Ventana54" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 28.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Aire54" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 27.7, 0.35)
+size = Vector3(0.8, 0.5, 0.3)
+material = SubResource("Mat_blanco")
+
+[node name="Ventana55" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 28.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana56" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 31.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Aire56" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 30.7, 0.35)
+size = Vector3(0.8, 0.5, 0.3)
+material = SubResource("Mat_blanco")
+
+[node name="Ventana57" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 31.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana58" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 31.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="Ventana59" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 31.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana60" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 31.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="BalconLosa60" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 29.94, 0.7)
+size = Vector3(1.6, 0.12, 1)
+material = SubResource("Mat_hormigon")
+
+[node name="BalconBaranda60" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 30.5, 1.18)
+size = Vector3(1.6, 1, 0.04)
+material = SubResource("Mat_hierro")
+
+[node name="Ropa60_0" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.95, 30.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa1")
+
+[node name="Ventana61" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 31.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Aire61" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 30.7, 0.35)
+size = Vector3(0.8, 0.5, 0.3)
+material = SubResource("Mat_blanco")
+
+[node name="Ventana62" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 34.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana63" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 34.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="BalconLosa63" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 32.94, 0.7)
+size = Vector3(1.6, 0.12, 1)
+material = SubResource("Mat_hormigon")
+
+[node name="BalconBaranda63" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 33.5, 1.18)
+size = Vector3(1.6, 1, 0.04)
+material = SubResource("Mat_hierro")
+
+[node name="Ropa63_0" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55, 33.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa0")
+
+[node name="Ropa63_1" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 33.7, 1.21)
+size = Vector3(0.3, 0.5, 0.02)
+material = SubResource("Mat_ropa4")
+
+[node name="Ventana64" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 34.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="Ventana65" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 34.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="Ventana66" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 34.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_luz")
+
+[node name="Aire66" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 33.7, 0.35)
+size = Vector3(0.8, 0.5, 0.3)
+material = SubResource("Mat_blanco")
+
+[node name="Ventana67" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 34.65, 0.22)
+size = Vector3(1.2, 1.3, 0.04)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado68" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 1.65, -1.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado69" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 1.65, -4.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado70" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 1.65, -8.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado71" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 1.65, -11)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado72" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 4.65, -1.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado73" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 4.65, -4.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_luz")
+
+[node name="VentanaLado74" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 4.65, -8.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado75" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 4.65, -11)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado76" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 7.65, -1.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_luz")
+
+[node name="VentanaLado77" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 7.65, -4.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado78" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 7.65, -8.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado79" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 7.65, -11)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado80" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 10.65, -1.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado81" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 10.65, -4.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_luz")
+
+[node name="VentanaLado82" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 10.65, -8.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado83" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 10.65, -11)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado84" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 13.65, -1.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado85" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 13.65, -4.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado86" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 13.65, -8.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado87" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 13.65, -11)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado88" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 16.65, -1.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado89" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 16.65, -4.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado90" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 16.65, -8.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado91" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 16.65, -11)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_luz")
+
+[node name="VentanaLado92" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 19.65, -1.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado93" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 19.65, -4.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado94" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 19.65, -8.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado95" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 19.65, -11)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado96" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 22.65, -1.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado97" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 22.65, -4.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado98" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 22.65, -8.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado99" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 22.65, -11)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado100" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 25.65, -1.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado101" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 25.65, -4.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado102" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 25.65, -8.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_luz")
+
+[node name="VentanaLado103" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 25.65, -11)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado104" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 28.65, -1.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado105" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 28.65, -4.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado106" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 28.65, -8.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado107" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 28.65, -11)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado108" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 31.65, -1.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado109" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 31.65, -4.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_luz")
+
+[node name="VentanaLado110" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 31.65, -8.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado111" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 31.65, -11)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado112" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 34.65, -1.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_luz")
+
+[node name="VentanaLado113" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 34.65, -4.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_luz")
+
+[node name="VentanaLado114" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 34.65, -8.5)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaLado115" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.22, 34.65, -11)
+size = Vector3(0.04, 1.3, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="Alero" type="CSGBox3D" parent="Decoracion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.475, 0.8)
+size = Vector3(2.4, 0.15, 1.2)
+material = SubResource("Mat_hormigon")
+
+[node name="Azotea" type="CSGCombiner3D" parent="."]
+
+[node name="Tanque1" type="CSGBox3D" parent="Azotea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 37.25, -7.25)
+size = Vector3(3.5, 2.5, 3.5)
+material = SubResource("Mat_hormigon")
+
+[node name="Tanque2" type="CSGBox3D" parent="Azotea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.75, 37.25, -7.25)
+size = Vector3(3.5, 2.5, 3.5)
+material = SubResource("Mat_hormigon")
+
+[node name="SalaMaquinas" type="CSGBox3D" parent="Azotea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 37.75, -6.5)
+size = Vector3(3, 3.5, 4)
+material = SubResource("Mat_hormigon")
+
+[node name="Antena" type="CSGBox3D" parent="Azotea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 41, -6.47)
+size = Vector3(0.06, 3, 0.06)
+material = SubResource("Mat_hierro")
+
+[node name="LuzEntrada" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2.3, 0.9)
+light_color = Color(1, 0.85, 0.6, 1)
+light_energy = 0.8
+shadow_enabled = true
+omni_range = 5
