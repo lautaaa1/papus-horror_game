@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://src/entities/npc/npc.gd" id="1_npc"]
 [ext_resource type="PackedScene" path="res://assets/models/personajes/base/maniqui.glb" id="2_modelo"]
 [ext_resource type="Script" path="res://src/systems/interaction/interactable.gd" id="3_interactable"]
+[ext_resource type="Script" path="res://src/entities/npc/npc_animator.gd" id="4_animator"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_cuerpo"]
 resource_local_to_scene = true
@@ -45,3 +46,8 @@ bones/19/rotation = Quaternion(-0.608761, 0, 0, 0.793353)
 
 [node name="Cuerpo" parent="Modelo/Esqueleto/Skeleton3D" index="0"]
 surface_material_override/0 = SubResource("Mat_cuerpo")
+
+[node name="Animador" type="Node" parent="." node_paths=PackedStringArray("skeleton", "body")]
+script = ExtResource("4_animator")
+skeleton = NodePath("../Modelo/Esqueleto/Skeleton3D")
+body = NodePath("..")

@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/avatar/avatar_detalle.png" id="5_detalle"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/peluca_rulos.tscn" id="6_peluca"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/gorra.tscn" id="7_gorra"]
+[ext_resource type="Script" path="res://src/entities/npc/npc_animator.gd" id="8_animator"]
 
 [sub_resource type="ShaderMaterial" id="Mat_avatar"]
 resource_local_to_scene = true
@@ -39,3 +40,8 @@ visible = false
 [node name="Gorra" parent="Cabeza" instance=ExtResource("7_gorra")]
 unique_name_in_owner = true
 visible = false
+
+[node name="Animador" type="Node" parent="." node_paths=PackedStringArray("skeleton")]
+script = ExtResource("8_animator")
+skeleton = NodePath("../Modelo/Esqueleto/Skeleton3D")
+look_at_player = false

@@ -3,10 +3,13 @@ extends CharacterBody3D
 
 signal talk_requested(dialogue: DialogueLine)
 signal interacted
+signal arrived
 
 const GROUP: StringName = &"npcs"
 const BASE_HEIGHT: float = 1.8
 const BASE_RADIUS: float = 0.25
+const ARRIVE_DISTANCE: float = 0.15
+const TURN_SPEED: float = 8.0
 
 @export var character_texture: Texture2D
 @export var body_mesh: MeshInstance3D
@@ -14,6 +17,11 @@ const BASE_RADIUS: float = 0.25
 @export var dialogue: DialogueLine
 ## Formas del maniquí (blend shapes de tools/maniqui/formas.py): nombre → 0 a 1.
 @export var body_shapes: Dictionary[StringName, float] = {}
+@export_range(0.5, 4.0, 0.1, "suffix:m/s") var walk_speed: float = 1.3
+
+var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+var _walk_target: Vector3 = Vector3.ZERO
+var _walking: bool = false
 
 @onready var _model: Node3D = %Modelo
 @onready var _collision: CollisionShape3D = %Colision
@@ -27,6 +35,34 @@ func _ready() -> void:
 	_apply_body_shapes()
 	add_to_group(GROUP)
 	_interactable.interacted.connect(_on_interacted)
+
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity.y -= _gravity * delta
+	var horizontal := _walk_velocity(delta)
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
+	move_and_slide()
+
+
+func walk_to(target: Vector3) -> void:
+	_walk_target = target
+	_walking = true
+
+
+func _walk_velocity(delta: float) -> Vector3:
+	if not _walking:
+		return Vector3.ZERO
+	var to_target := _walk_target - global_position
+	to_target.y = 0.0
+	if to_target.length() < ARRIVE_DISTANCE:
+		_walking = false
+		arrived.emit()
+		return Vector3.ZERO
+	var direction := to_target.normalized()
+	rotation.y = lerp_angle(rotation.y, atan2(direction.x, direction.z), 1.0 - exp(-TURN_SPEED * delta))
+	return direction * walk_speed
 
 
 func _apply_texture() -> void:
