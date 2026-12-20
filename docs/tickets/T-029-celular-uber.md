@@ -1,6 +1,6 @@
 # T-029: Celular con la app de Uber
 
-**Estado:** En revisión
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-029-celular-uber`
 
