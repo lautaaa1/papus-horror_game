@@ -1,0 +1,1302 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/levels/cueva/props/golem.tscn" id="1_golem"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/arbol.tscn" id="2_arbol"]
+[ext_resource type="PackedScene" path="res://src/entities/auto_tomi/auto_tomi.tscn" id="3_auto_tomi"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
+sky_top_color = Color(0.01, 0.012, 0.03, 1)
+sky_horizon_color = Color(0.06, 0.06, 0.08, 1)
+ground_bottom_color = Color(0.01, 0.01, 0.01, 1)
+ground_horizon_color = Color(0.06, 0.06, 0.08, 1)
+sky_energy_multiplier = 0.4
+
+[sub_resource type="Sky" id="Sky_noche"]
+sky_material = SubResource("SkyMat_noche")
+
+[sub_resource type="Environment" id="Environment_cueva"]
+background_mode = 2
+sky = SubResource("Sky_noche")
+ambient_light_source = 2
+ambient_light_color = Color(0.25, 0.27, 0.3, 1)
+ambient_light_energy = 0.12
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.03, 0.035, 0.05, 1)
+fog_depth_begin = 8.0
+fog_depth_end = 45.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_roca"]
+albedo_color = Color(0.5, 0.48, 0.44, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_roca_oscura"]
+albedo_color = Color(0.38, 0.36, 0.33, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_interior"]
+albedo_color = Color(0.62, 0.6, 0.56, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_pasto"]
+albedo_color = Color(0.2, 0.32, 0.12, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_tierra"]
+albedo_color = Color(0.55, 0.45, 0.28, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_tierra_oscura"]
+albedo_color = Color(0.32, 0.26, 0.2, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_escombro"]
+albedo_color = Color(0.55, 0.53, 0.5, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_arbusto"]
+albedo_color = Color(0.2, 0.35, 0.12, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_helecho"]
+albedo_color = Color(0.6, 0.6, 0.15, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_madera"]
+albedo_color = Color(0.45, 0.3, 0.17, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_madera_clara"]
+albedo_color = Color(0.6, 0.48, 0.32, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_negro"]
+albedo_color = Color(0.05, 0.05, 0.06, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_pantalla"]
+albedo_color = Color(0.85, 0.85, 0.9, 1)
+emission_enabled = true
+emission = Color(0.75, 0.8, 1, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_pantalla_fondo"]
+albedo_color = Color(0.1, 0.2, 0.5, 1)
+emission_enabled = true
+emission = Color(0.1, 0.2, 0.55, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_botella"]
+albedo_color = Color(0.08, 0.05, 0.04, 1)
+metallic = 0.2
+roughness = 0.1
+
+[sub_resource type="StandardMaterial3D" id="Mat_tapa"]
+albedo_color = Color(0.8, 0.1, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_lata"]
+albedo_color = Color(0.7, 0.1, 0.1, 1)
+metallic = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_bombita"]
+albedo_color = Color(1, 0.9, 0.7, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.6, 1)
+emission_energy_multiplier = 2
+
+[node name="Cueva" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_cueva")
+
+[node name="Luna" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866, -0.3214, 0.383, 0, 0.766, 0.6428, -0.5, 0.5567, -0.6634, 0, 0, 0)
+light_color = Color(0.55, 0.6, 0.8, 1)
+light_energy = 0.2
+shadow_enabled = true
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 13.5)
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="Parada" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 13.5)
+
+[node name="Suelo" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Pasto" type="CSGBox3D" parent="Suelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0.5)
+size = Vector3(52, 0.2, 45)
+material = SubResource("Mat_pasto")
+
+[node name="Camino" type="CSGBox3D" parent="Suelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 17.25)
+size = Vector3(52, 0.2, 5.5)
+material = SubResource("Mat_tierra_oscura")
+
+[node name="Manchas" type="CSGCombiner3D" parent="."]
+
+[node name="TierraEntrada" type="CSGSphere3D" parent="Manchas"]
+transform = Transform3D(1.3, 0, 0, 0, 0.006, 0, 0, 0, 1, 0, -0.02, 1.8)
+radius = 3.6
+radial_segments = 20
+rings = 4
+material = SubResource("Mat_tierra")
+
+[node name="TierraInterior" type="CSGSphere3D" parent="Manchas"]
+transform = Transform3D(1.05, 0, 0, 0, 0.004, 0, 0, 0, 1, 0, -0.015, -7)
+radius = 4.3
+radial_segments = 20
+rings = 4
+material = SubResource("Mat_tierra_oscura")
+
+[node name="Huella0" type="CSGBox3D" parent="Manchas"]
+transform = Transform3D(-0.3162, 0, -0.9487, 0, 1, 0, 0.9487, 0, -0.3162, -0.75, -0.012, 5.25)
+size = Vector3(5.5434, 0.01, 1.4)
+material = SubResource("Mat_tierra")
+
+[node name="Huella1" type="CSGBox3D" parent="Manchas"]
+transform = Transform3D(-0.4472, 0, -0.8944, 0, 1, 0, 0.8944, 0, -0.4472, -2.5, -0.012, 9.5)
+size = Vector3(5.2721, 0.01, 1.4)
+material = SubResource("Mat_tierra")
+
+[node name="Huella2" type="CSGBox3D" parent="Manchas"]
+transform = Transform3D(-0.1644, 0, -0.9864, 0, 1, 0, 0.9864, 0, -0.1644, -3.75, -0.012, 13)
+size = Vector3(3.8414, 0.01, 1.4)
+material = SubResource("Mat_tierra")
+
+[node name="Cueva" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Monte" type="CSGSphere3D" parent="Cueva"]
+transform = Transform3D(1.15, 0, 0, 0, 0.72, 0, 0, 0, 1, 0, 0, -6.5)
+radius = 6.5
+radial_segments = 14
+rings = 8
+material = SubResource("Mat_roca")
+
+[node name="BultoIzq" type="CSGSphere3D" parent="Cueva"]
+transform = Transform3D(0.8776, 0, 0.5753, 0, 0.9, 0, -0.4794, 0, 1.0531, -4.2, 0, -4.5)
+radius = 3.4
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_roca_oscura")
+
+[node name="BultoDer" type="CSGSphere3D" parent="Cueva"]
+transform = Transform3D(0.9211, 0, -0.5062, 0, 1, 0, 0.3894, 0, 1.1974, 4.4, 0, -5)
+radius = 3.2
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_roca")
+
+[node name="Cresta" type="CSGSphere3D" parent="Cueva"]
+transform = Transform3D(1.3721, 0, 0.1987, 0, 0.45, 0, -0.2781, 0, 0.9801, 0.6, 3.6, -6.8)
+radius = 2.6
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_roca")
+
+[node name="Camara" type="CSGSphere3D" parent="Cueva"]
+transform = Transform3D(1.1, 0, 0, 0, 0.72, 0, 0, 0, 1, 0, 0.3, -7.2)
+operation = 2
+radius = 4.2
+radial_segments = 18
+rings = 10
+material = SubResource("Mat_interior")
+
+[node name="Entrada" type="CSGBox3D" parent="Cueva"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -1.75)
+operation = 2
+size = Vector3(3.2, 2.2, 5.5)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Arco" type="CSGCylinder3D" parent="Cueva"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.9, -1.7)
+operation = 2
+radius = 1.6
+height = 5.6
+sides = 14
+material = SubResource("Mat_roca_oscura")
+
+[node name="Rocas" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Punta0" type="CSGCylinder3D" parent="Rocas"]
+transform = Transform3D(0.9553, 0.0354, 0.2934, 0, 0.9928, -0.1197, -0.2955, 0.1144, 0.9485, 2.9, 1, 0.3)
+radius = 0.9
+height = 2
+sides = 5
+cone = true
+material = SubResource("Mat_roca")
+
+[node name="Punta1" type="CSGCylinder3D" parent="Rocas"]
+transform = Transform3D(0.9801, -0.0238, -0.1972, 0, 0.9928, -0.1197, 0.1987, 0.1173, 0.973, 3.9, 0.8, -0.4)
+radius = 0.7
+height = 1.6
+sides = 5
+cone = true
+material = SubResource("Mat_roca")
+
+[node name="Punta2" type="CSGCylinder3D" parent="Rocas"]
+transform = Transform3D(0.8776, 0.0574, 0.476, 0, 0.9928, -0.1197, -0.4794, 0.1051, 0.8713, -3, 0.65, 0)
+radius = 0.8
+height = 1.3
+sides = 5
+cone = true
+material = SubResource("Mat_roca")
+
+[node name="Punta3" type="CSGCylinder3D" parent="Rocas"]
+transform = Transform3D(0.995, 0.012, 0.0991, 0, 0.9928, -0.1197, -0.0998, 0.1191, 0.9878, -3.8, 0.5, -0.6)
+radius = 0.6
+height = 1
+sides = 5
+cone = true
+material = SubResource("Mat_roca")
+
+[node name="Punta4" type="CSGCylinder3D" parent="Rocas"]
+transform = Transform3D(0.6216, 0.0938, 0.7777, 0, 0.9928, -0.1197, -0.7833, 0.0744, 0.6171, 4.6, 0.45, 0.6)
+radius = 0.5
+height = 0.9
+sides = 5
+cone = true
+material = SubResource("Mat_roca")
+
+[node name="Piedras" type="CSGCombiner3D" parent="."]
+
+[node name="Piedra0" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(0.4589, 0, 0.8885, 0, 1, 0, -0.8885, 0, 0.4589, 4.1199, 0.0969, 4.4425)
+size = Vector3(0.3229, 0.226, 0.2906)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra1" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(0.8941, 0, 0.4479, 0, 1, 0, -0.4479, 0, 0.8941, -2.3258, 0.0713, 0.0199)
+size = Vector3(0.2377, 0.1664, 0.2139)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra2" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(0.9832, 0, 0.1827, 0, 1, 0, -0.1827, 0, 0.9832, 3.3165, 0.042, 3.6396)
+size = Vector3(0.1399, 0.0979, 0.1259)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra3" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(-0.1943, 0, 0.9809, 0, 1, 0, -0.9809, 0, -0.1943, 4.0661, 0.1004, 3.9026)
+size = Vector3(0.3348, 0.2343, 0.3013)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra4" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(-0.2483, 0, 0.9687, 0, 1, 0, -0.9687, 0, -0.2483, -2.2338, 0.0729, 0.633)
+size = Vector3(0.2431, 0.1702, 0.2188)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra5" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(-0.1715, 0, 0.9852, 0, 1, 0, -0.9852, 0, -0.1715, -0.9132, 0.0922, 0.8665)
+size = Vector3(0.3075, 0.2152, 0.2767)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra6" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(-0.9131, 0, 0.4077, 0, 1, 0, -0.4077, 0, -0.9131, -2.6299, 0.0555, 0.1437)
+size = Vector3(0.1851, 0.1295, 0.1666)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra7" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(0.9636, 0, 0.2675, 0, 1, 0, -0.2675, 0, 0.9636, 3.3189, 0.0957, 1.3808)
+size = Vector3(0.319, 0.2233, 0.2871)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra8" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(0.678, 0, 0.7351, 0, 1, 0, -0.7351, 0, 0.678, -0.9591, 0.045, 2.0405)
+size = Vector3(0.1501, 0.1051, 0.1351)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra9" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(-0.003, 0, 1, 0, 1, 0, -1, 0, -0.003, -5.1781, 0.0432, 1.1468)
+size = Vector3(0.144, 0.1008, 0.1296)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra10" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(-0.8971, 0, 0.4417, 0, 1, 0, -0.4417, 0, -0.8971, 5.3186, 0.0727, 1.2019)
+size = Vector3(0.2422, 0.1696, 0.218)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra11" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(-0.5904, 0, 0.8071, 0, 1, 0, -0.8071, 0, -0.5904, 1.3129, 0.0405, 4.2894)
+size = Vector3(0.135, 0.0945, 0.1215)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra12" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(0.4623, 0, 0.8867, 0, 1, 0, -0.8867, 0, 0.4623, 3.2355, 0.0596, 3.5796)
+size = Vector3(0.1986, 0.139, 0.1788)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra13" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(0.985, 0, 0.1724, 0, 1, 0, -0.1724, 0, 0.985, 1.3767, 0.0727, 0.9296)
+size = Vector3(0.2424, 0.1697, 0.2182)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra14" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(-0.6583, 0, 0.7528, 0, 1, 0, -0.7528, 0, -0.6583, 5.6721, 0.0738, 4.2199)
+size = Vector3(0.2459, 0.1722, 0.2213)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra15" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(-0.9829, 0, 0.1844, 0, 1, 0, -0.1844, 0, -0.9829, 5.9542, 0.1004, 0.347)
+size = Vector3(0.3345, 0.2342, 0.3011)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra16" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(-0.2091, 0, 0.9779, 0, 1, 0, -0.9779, 0, -0.2091, 5.8635, 0.0681, 0.3128)
+size = Vector3(0.2269, 0.1588, 0.2042)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra17" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(-0.5914, 0, 0.8064, 0, 1, 0, -0.8064, 0, -0.5914, 3.0218, 0.0952, 3.3719)
+size = Vector3(0.3173, 0.2221, 0.2856)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra18" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(0.182, 0, 0.9833, 0, 1, 0, -0.9833, 0, 0.182, 0.5187, 0.0641, 2.0395)
+size = Vector3(0.2136, 0.1495, 0.1922)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra19" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(0.6072, 0, 0.7945, 0, 1, 0, -0.7945, 0, 0.6072, -4.2591, 0.1012, 1.6873)
+size = Vector3(0.3374, 0.2362, 0.3036)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra20" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(-0.962, 0, 0.2729, 0, 1, 0, -0.2729, 0, -0.962, -0.5584, 0.0967, 0.6985)
+size = Vector3(0.3222, 0.2255, 0.29)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra21" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(0.7601, 0, 0.6498, 0, 1, 0, -0.6498, 0, 0.7601, 3.0429, 0.0443, 2.9152)
+size = Vector3(0.1477, 0.1034, 0.1329)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra22" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(-0.6881, 0, 0.7256, 0, 1, 0, -0.7256, 0, -0.6881, 2.0593, 0.0967, 1.0442)
+size = Vector3(0.3223, 0.2256, 0.2901)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra23" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(-0.9721, 0, 0.2346, 0, 1, 0, -0.2346, 0, -0.9721, -2.3758, 0.0719, 2.4322)
+size = Vector3(0.2397, 0.1678, 0.2157)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra24" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(-0.8931, 0, 0.4498, 0, 1, 0, -0.4498, 0, -0.8931, 3.3653, 0.0969, 1.1361)
+size = Vector3(0.3231, 0.2262, 0.2908)
+material = SubResource("Mat_escombro")
+
+[node name="Piedra25" type="CSGBox3D" parent="Piedras"]
+transform = Transform3D(0.9939, 0, 0.1099, 0, 1, 0, -0.1099, 0, 0.9939, -2.3371, 0.0708, 0.4414)
+size = Vector3(0.236, 0.1652, 0.2124)
+material = SubResource("Mat_escombro")
+
+[node name="Vegetacion" type="CSGCombiner3D" parent="."]
+
+[node name="Arbusto0" type="CSGSphere3D" parent="Vegetacion"]
+transform = Transform3D(1, 0, 0, 0, 0.75, 0, 0, 0, 1, -6.5, 0.8, -6)
+radius = 1.4
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_arbusto")
+
+[node name="Arbusto1" type="CSGSphere3D" parent="Vegetacion"]
+transform = Transform3D(1, 0, 0, 0, 0.75, 0, 0, 0, 1, -5.2, 3.2, -7.5)
+radius = 1.2
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_arbusto")
+
+[node name="Arbusto2" type="CSGSphere3D" parent="Vegetacion"]
+transform = Transform3D(1, 0, 0, 0, 0.75, 0, 0, 0, 1, -2.5, 4.4, -9)
+radius = 1.1
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_arbusto")
+
+[node name="Arbusto3" type="CSGSphere3D" parent="Vegetacion"]
+transform = Transform3D(1, 0, 0, 0, 0.75, 0, 0, 0, 1, 3, 4.2, -9.5)
+radius = 1.3
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_arbusto")
+
+[node name="Arbusto4" type="CSGSphere3D" parent="Vegetacion"]
+transform = Transform3D(1, 0, 0, 0, 0.75, 0, 0, 0, 1, 6.4, 2.6, -7.8)
+radius = 1.2
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_arbusto")
+
+[node name="Arbusto5" type="CSGSphere3D" parent="Vegetacion"]
+transform = Transform3D(1, 0, 0, 0, 0.75, 0, 0, 0, 1, 7.2, 0.7, -4)
+radius = 1.1
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_arbusto")
+
+[node name="Arbusto6" type="CSGSphere3D" parent="Vegetacion"]
+transform = Transform3D(1, 0, 0, 0, 0.75, 0, 0, 0, 1, -6, 0.6, -2.6)
+radius = 0.9
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_helecho")
+
+[node name="Arbusto7" type="CSGSphere3D" parent="Vegetacion"]
+transform = Transform3D(1, 0, 0, 0, 0.75, 0, 0, 0, 1, -5.4, 0.5, -1.6)
+radius = 0.7
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_helecho")
+
+[node name="Arbusto8" type="CSGSphere3D" parent="Vegetacion"]
+transform = Transform3D(1, 0, 0, 0, 0.75, 0, 0, 0, 1, 6.8, 0.6, -2.2)
+radius = 0.8
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_helecho")
+
+[node name="Arbusto9" type="CSGSphere3D" parent="Vegetacion"]
+transform = Transform3D(1, 0, 0, 0, 0.75, 0, 0, 0, 1, 0.5, 4.7, -7)
+radius = 0.9
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_arbusto")
+
+[node name="Setup" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Mueble" type="CSGBox3D" parent="Setup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.375, -10.2)
+size = Vector3(0.9, 0.75, 0.5)
+material = SubResource("Mat_madera_clara")
+
+[node name="Tablero" type="CSGBox3D" parent="Setup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.77, -10.2)
+size = Vector3(1.2, 0.04, 0.64)
+material = SubResource("Mat_madera_clara")
+
+[node name="Estante" type="CSGBox3D" parent="Setup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.375, -10.16)
+size = Vector3(0.84, 0.03, 0.52)
+material = SubResource("Mat_madera")
+
+[node name="PieMonitor" type="CSGBox3D" parent="Setup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.885, -10.28)
+size = Vector3(0.16, 0.19, 0.08)
+material = SubResource("Mat_negro")
+
+[node name="Monitor" type="CSGBox3D" parent="Setup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.19, -10.29)
+size = Vector3(0.68, 0.42, 0.06)
+material = SubResource("Mat_negro")
+
+[node name="PantallaFondo" type="CSGBox3D" parent="Setup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.19, -10.2575)
+size = Vector3(0.62, 0.38, 0.005)
+material = SubResource("Mat_pantalla_fondo")
+
+[node name="PantallaVentana" type="CSGBox3D" parent="Setup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.18, -10.2525)
+size = Vector3(0.3, 0.2, 0.005)
+material = SubResource("Mat_pantalla")
+
+[node name="Teclado" type="CSGBox3D" parent="Setup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.525, 0.8, -10.075)
+size = Vector3(0.45, 0.02, 0.15)
+material = SubResource("Mat_negro")
+
+[node name="Mouse" type="CSGBox3D" parent="Setup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 0.8, -10.08)
+size = Vector3(0.06, 0.02, 0.08)
+material = SubResource("Mat_negro")
+
+[node name="Gaseosa" type="CSGCylinder3D" parent="Setup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.52, -10.08)
+radius = 0.05
+height = 0.28
+material = SubResource("Mat_botella")
+
+[node name="Tapa" type="CSGCylinder3D" parent="Setup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.68, -10.08)
+radius = 0.025
+height = 0.04
+material = SubResource("Mat_tapa")
+
+[node name="Lata" type="CSGCylinder3D" parent="Setup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.45, -10.05)
+radius = 0.035
+height = 0.12
+material = SubResource("Mat_lata")
+
+[node name="Gabinete" type="CSGBox3D" parent="Setup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 0.225, -10.175)
+size = Vector3(0.22, 0.45, 0.45)
+material = SubResource("Mat_negro")
+
+[node name="Router" type="CSGBox3D" parent="Setup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.475, -10.25)
+size = Vector3(0.3, 0.05, 0.2)
+material = SubResource("Mat_negro")
+
+[node name="Cable" type="CSGBox3D" parent="Setup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.925, -10.51)
+size = Vector3(0.04, 1.75, 0.04)
+material = SubResource("Mat_negro")
+
+[node name="Silla" type="CSGCombiner3D" parent="."]
+transform = Transform3D(0.9394, 0, 0.3429, 0, 1, 0, -0.3429, 0, 0.9394, 0.55, 0, -9.2)
+use_collision = true
+
+[node name="Asiento" type="CSGBox3D" parent="Silla"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+size = Vector3(0.44, 0.05, 0.44)
+material = SubResource("Mat_madera")
+
+[node name="Respaldo" type="CSGBox3D" parent="Silla"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.22)
+size = Vector3(0.44, 0.5, 0.04)
+material = SubResource("Mat_madera")
+
+[node name="Pata0" type="CSGBox3D" parent="Silla"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 0.225, -0.19)
+size = Vector3(0.04, 0.45, 0.04)
+material = SubResource("Mat_madera")
+
+[node name="Pata1" type="CSGBox3D" parent="Silla"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0.225, -0.19)
+size = Vector3(0.04, 0.45, 0.04)
+material = SubResource("Mat_madera")
+
+[node name="Pata2" type="CSGBox3D" parent="Silla"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 0.225, 0.19)
+size = Vector3(0.04, 0.45, 0.04)
+material = SubResource("Mat_madera")
+
+[node name="Pata3" type="CSGBox3D" parent="Silla"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19, 0.225, 0.19)
+size = Vector3(0.04, 0.45, 0.04)
+material = SubResource("Mat_madera")
+
+[node name="Escombros" type="CSGCombiner3D" parent="."]
+
+[node name="Escombro0" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.2322, 0, 0.9727, 0, 1, 0, -0.9727, 0, -0.2322, 1.1006, 0.0496, -6.764)
+size = Vector3(0.1984, 0.119, 0.1587)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro1" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.8244, 0, 0.566, 0, 1, 0, -0.566, 0, -0.8244, 2.4533, 0.0377, -9.801)
+size = Vector3(0.151, 0.0906, 0.1208)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro2" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.2322, 0, 0.9727, 0, 1, 0, -0.9727, 0, 0.2322, -2.7053, 0.0217, -6.0802)
+size = Vector3(0.0867, 0.052, 0.0694)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro3" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.9863, 0, 0.165, 0, 1, 0, -0.165, 0, -0.9863, 2.1131, 0.0535, -5.8085)
+size = Vector3(0.214, 0.1284, 0.1712)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro4" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.0225, 0, 0.9997, 0, 1, 0, -0.9997, 0, -0.0225, -0.0003, 0.0546, -7.9604)
+size = Vector3(0.2183, 0.131, 0.1746)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro5" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.5877, 0, 0.8091, 0, 1, 0, -0.8091, 0, 0.5877, -1.0917, 0.046, -9.2482)
+size = Vector3(0.184, 0.1104, 0.1472)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro6" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.782, 0, 0.6233, 0, 1, 0, -0.6233, 0, 0.782, 1.9753, 0.0225, -5.6472)
+size = Vector3(0.09, 0.054, 0.072)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro7" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.7879, 0, 0.6158, 0, 1, 0, -0.6158, 0, 0.7879, 1.0233, 0.0422, -4.3454)
+size = Vector3(0.169, 0.1014, 0.1352)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro8" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.7633, 0, 0.646, 0, 1, 0, -0.646, 0, 0.7633, -0.2452, 0.0528, -7.7567)
+size = Vector3(0.2111, 0.1267, 0.1689)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro9" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.249, 0, 0.9685, 0, 1, 0, -0.9685, 0, 0.249, -2.2937, 0.0492, -7.3594)
+size = Vector3(0.1967, 0.118, 0.1574)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro10" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.6979, 0, 0.7162, 0, 1, 0, -0.7162, 0, 0.6979, 1.7341, 0.0383, -4.2975)
+size = Vector3(0.1532, 0.0919, 0.1225)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro13" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.8994, 0, 0.437, 0, 1, 0, -0.437, 0, -0.8994, -1.1052, 0.0172, -5.807)
+size = Vector3(0.0688, 0.0413, 0.055)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro14" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.9439, 0, 0.3302, 0, 1, 0, -0.3302, 0, 0.9439, 0.2492, 0.0471, -5.0273)
+size = Vector3(0.1885, 0.1131, 0.1508)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro15" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.7586, 0, 0.6515, 0, 1, 0, -0.6515, 0, -0.7586, 2.5514, 0.0218, -8.3705)
+size = Vector3(0.0873, 0.0524, 0.0698)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro16" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.531, 0, 0.8474, 0, 1, 0, -0.8474, 0, -0.531, -0.4608, 0.0345, -7.9939)
+size = Vector3(0.138, 0.0828, 0.1104)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro17" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.9118, 0, 0.4106, 0, 1, 0, -0.4106, 0, 0.9118, -0.3084, 0.0493, -5.1361)
+size = Vector3(0.197, 0.1182, 0.1576)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro18" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.2335, 0, 0.9723, 0, 1, 0, -0.9723, 0, 0.2335, -0.0148, 0.0345, -5.9341)
+size = Vector3(0.1381, 0.0828, 0.1105)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro19" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.6408, 0, 0.7677, 0, 1, 0, -0.7677, 0, -0.6408, -0.176, 0.02, -6.1115)
+size = Vector3(0.0799, 0.0479, 0.0639)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro20" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.9598, 0, 0.2808, 0, 1, 0, -0.2808, 0, -0.9598, -2.9581, 0.0195, -8.7688)
+size = Vector3(0.078, 0.0468, 0.0624)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro22" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.6138, 0, 0.7895, 0, 1, 0, -0.7895, 0, 0.6138, 0.4787, 0.0393, -8.0618)
+size = Vector3(0.1574, 0.0944, 0.1259)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro23" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.5892, 0, 0.808, 0, 1, 0, -0.808, 0, -0.5892, 3.2243, 0.0162, -6.5914)
+size = Vector3(0.0647, 0.0388, 0.0518)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro24" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.1273, 0, 0.9919, 0, 1, 0, -0.9919, 0, 0.1273, -0.5648, 0.0174, -3.933)
+size = Vector3(0.0695, 0.0417, 0.0556)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro25" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.02, 0, 0.9998, 0, 1, 0, -0.9998, 0, 0.02, 2.7384, 0.0398, -7.5335)
+size = Vector3(0.1594, 0.0956, 0.1275)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro26" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.6294, 0, 0.7771, 0, 1, 0, -0.7771, 0, 0.6294, -2.0014, 0.0256, -8.4381)
+size = Vector3(0.1022, 0.0613, 0.0818)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro27" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.9467, 0, 0.3223, 0, 1, 0, -0.3223, 0, -0.9467, 1.1365, 0.0429, -8.9396)
+size = Vector3(0.1718, 0.1031, 0.1374)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro28" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.3654, 0, 0.9308, 0, 1, 0, -0.9308, 0, -0.3654, 3.143, 0.0509, -8.6227)
+size = Vector3(0.2038, 0.1223, 0.163)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro29" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.6218, 0, 0.7831, 0, 1, 0, -0.7831, 0, 0.6218, -1.1901, 0.0179, -7.4858)
+size = Vector3(0.0718, 0.0431, 0.0574)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro30" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.1795, 0, 0.9838, 0, 1, 0, -0.9838, 0, -0.1795, -2.6319, 0.0155, -6.943)
+size = Vector3(0.0622, 0.0373, 0.0498)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro31" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.69, 0, 0.7238, 0, 1, 0, -0.7238, 0, -0.69, -1.4427, 0.0185, -5.4078)
+size = Vector3(0.0741, 0.0445, 0.0593)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro32" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.9981, 0, 0.0615, 0, 1, 0, -0.0615, 0, 0.9981, 1.0518, 0.0195, -10.1459)
+size = Vector3(0.0781, 0.0468, 0.0625)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro33" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.3399, 0, 0.9405, 0, 1, 0, -0.9405, 0, 0.3399, 2.8548, 0.0528, -7.9827)
+size = Vector3(0.2113, 0.1268, 0.169)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro34" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.4622, 0, 0.8868, 0, 1, 0, -0.8868, 0, -0.4622, 0.371, 0.0182, -8.3743)
+size = Vector3(0.0729, 0.0438, 0.0583)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro35" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.3059, 0, 0.9521, 0, 1, 0, -0.9521, 0, -0.3059, -1.0741, 0.0364, -9.0915)
+size = Vector3(0.1455, 0.0873, 0.1164)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro36" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.6907, 0, 0.7232, 0, 1, 0, -0.7232, 0, 0.6907, 0.029, 0.0336, -6.9616)
+size = Vector3(0.1343, 0.0806, 0.1075)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro37" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.7861, 0, 0.6181, 0, 1, 0, -0.6181, 0, 0.7861, 1.5824, 0.0362, -7.5765)
+size = Vector3(0.1448, 0.0869, 0.1159)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro38" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.6119, 0, 0.7909, 0, 1, 0, -0.7909, 0, -0.6119, -1.5059, 0.024, -6.4585)
+size = Vector3(0.096, 0.0576, 0.0768)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro40" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.8734, 0, 0.4871, 0, 1, 0, -0.4871, 0, -0.8734, 3.6976, 0.036, -7.2989)
+size = Vector3(0.144, 0.0864, 0.1152)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro41" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.9429, 0, 0.3332, 0, 1, 0, -0.3332, 0, -0.9429, -1.4553, 0.0249, -10.0549)
+size = Vector3(0.0997, 0.0598, 0.0798)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro42" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.4572, 0, 0.8894, 0, 1, 0, -0.8894, 0, 0.4572, -0.4596, 0.015, -8.3799)
+size = Vector3(0.0602, 0.0361, 0.0482)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro43" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.6364, 0, 0.7714, 0, 1, 0, -0.7714, 0, -0.6364, -1.2313, 0.0301, -8.9053)
+size = Vector3(0.1203, 0.0722, 0.0962)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro44" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.4927, 0, 0.8702, 0, 1, 0, -0.8702, 0, 0.4927, 0.0035, 0.032, -6.4856)
+size = Vector3(0.1281, 0.0768, 0.1025)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro45" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.9821, 0, 0.1885, 0, 1, 0, -0.1885, 0, -0.9821, -0.7079, 0.0491, -8.1403)
+size = Vector3(0.1962, 0.1177, 0.157)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro47" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.9516, 0, 0.3072, 0, 1, 0, -0.3072, 0, -0.9516, 0.2147, 0.0421, -6.4438)
+size = Vector3(0.1682, 0.1009, 0.1346)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro48" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.7769, 0, 0.6296, 0, 1, 0, -0.6296, 0, -0.7769, -1.2435, 0.0535, -4.1569)
+size = Vector3(0.2139, 0.1283, 0.1711)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro49" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.093, 0, 0.9957, 0, 1, 0, -0.9957, 0, 0.093, -3.1607, 0.028, -7.5652)
+size = Vector3(0.1121, 0.0673, 0.0897)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro50" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.8075, 0, 0.5899, 0, 1, 0, -0.5899, 0, -0.8075, 0.759, 0.0251, -4.0764)
+size = Vector3(0.1005, 0.0603, 0.0804)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro51" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.4491, 0, 0.8935, 0, 1, 0, -0.8935, 0, -0.4491, -0.2296, 0.0188, -8.884)
+size = Vector3(0.075, 0.045, 0.06)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro52" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.6499, 0, 0.76, 0, 1, 0, -0.76, 0, 0.6499, -1.6849, 0.0498, -4.8781)
+size = Vector3(0.1994, 0.1196, 0.1595)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro53" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.0877, 0, 0.9961, 0, 1, 0, -0.9961, 0, -0.0877, 1.7226, 0.0429, -5.0113)
+size = Vector3(0.1718, 0.1031, 0.1374)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro54" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.9252, 0, 0.3794, 0, 1, 0, -0.3794, 0, -0.9252, 2.534, 0.0401, -6.8591)
+size = Vector3(0.1604, 0.0963, 0.1283)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro55" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.5586, 0, 0.8295, 0, 1, 0, -0.8295, 0, -0.5586, -0.3478, 0.0296, -5.142)
+size = Vector3(0.1185, 0.0711, 0.0948)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro56" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.2771, 0, 0.9608, 0, 1, 0, -0.9608, 0, -0.2771, -0.8239, 0.0369, -4.1257)
+size = Vector3(0.1478, 0.0887, 0.1182)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro57" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.2236, 0, 0.9747, 0, 1, 0, -0.9747, 0, 0.2236, 2.8304, 0.0339, -5.1969)
+size = Vector3(0.1355, 0.0813, 0.1084)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro58" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.7052, 0, 0.7091, 0, 1, 0, -0.7091, 0, -0.7052, -2.8116, 0.0524, -4.9937)
+size = Vector3(0.2094, 0.1256, 0.1675)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro59" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.6241, 0, 0.7813, 0, 1, 0, -0.7813, 0, -0.6241, 2.2441, 0.0544, -7.5424)
+size = Vector3(0.2175, 0.1305, 0.174)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro60" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.9959, 0, 0.09, 0, 1, 0, -0.09, 0, 0.9959, 0.4774, 0.0223, -10.5515)
+size = Vector3(0.0892, 0.0535, 0.0714)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro61" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(1, 0, 0.0049, 0, 1, 0, -0.0049, 0, 1, 2.3435, 0.0352, -4.5094)
+size = Vector3(0.1408, 0.0845, 0.1127)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro62" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.0742, 0, 0.9972, 0, 1, 0, -0.9972, 0, 0.0742, -1.8655, 0.0243, -9.8918)
+size = Vector3(0.097, 0.0582, 0.0776)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro63" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.5466, 0, 0.8374, 0, 1, 0, -0.8374, 0, 0.5466, 0.0008, 0.0268, -4.6176)
+size = Vector3(0.1073, 0.0644, 0.0859)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro64" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.7111, 0, 0.7031, 0, 1, 0, -0.7031, 0, 0.7111, -2.236, 0.055, -9.4337)
+size = Vector3(0.2198, 0.1319, 0.1759)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro65" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.2948, 0, 0.9556, 0, 1, 0, -0.9556, 0, 0.2948, 2.2402, 0.0321, -7.4932)
+size = Vector3(0.1283, 0.077, 0.1026)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro66" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(-0.9165, 0, 0.4, 0, 1, 0, -0.4, 0, -0.9165, -1.0048, 0.0479, -4.8525)
+size = Vector3(0.1917, 0.115, 0.1534)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro67" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.8604, 0, 0.5097, 0, 1, 0, -0.5097, 0, 0.8604, 2.3306, 0.0277, -7.6473)
+size = Vector3(0.1109, 0.0665, 0.0887)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro68" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.6285, 0, 0.7778, 0, 1, 0, -0.7778, 0, 0.6285, -1.8768, 0.0179, -8.2939)
+size = Vector3(0.0715, 0.0429, 0.0572)
+material = SubResource("Mat_escombro")
+
+[node name="Escombro69" type="CSGBox3D" parent="Escombros"]
+transform = Transform3D(0.5971, 0, 0.8021, 0, 1, 0, -0.8021, 0, 0.5971, 0.8763, 0.0396, -10.0763)
+size = Vector3(0.1586, 0.0952, 0.1269)
+material = SubResource("Mat_escombro")
+
+[node name="Monton0" type="CSGSphere3D" parent="Escombros"]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, 2.4, 0, -8.6)
+radius = 0.9
+radial_segments = 8
+rings = 4
+material = SubResource("Mat_escombro")
+
+[node name="Monton1" type="CSGSphere3D" parent="Escombros"]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, -2.6, 0, -6)
+radius = 0.7
+radial_segments = 8
+rings = 4
+material = SubResource("Mat_escombro")
+
+[node name="Monton2" type="CSGSphere3D" parent="Escombros"]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, 1.8, 0, -4.9)
+radius = 0.6
+radial_segments = 8
+rings = 4
+material = SubResource("Mat_escombro")
+
+[node name="Monton3" type="CSGSphere3D" parent="Escombros"]
+transform = Transform3D(1, 0, 0, 0, 0.3, 0, 0, 0, 1, -2.2, 0, -9.4)
+radius = 0.8
+radial_segments = 8
+rings = 4
+material = SubResource("Mat_escombro")
+
+[node name="Golem" parent="." instance=ExtResource("1_golem")]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 5.6, 0, 4.2)
+
+[node name="Paredon" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Roca0" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9929, 0.0464, -0.1096, -0.0467, 0.9989, 0, 0.1095, 0.0051, 0.994, -26.0712, 3.1842, -21)
+size = Vector3(4.6, 7.3684, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca1" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9948, 0.0099, -0.1009, -0.01, 1, 0, 0.1009, 0.001, 0.9949, -26.177, 2.2849, 22.5)
+size = Vector3(4.6, 5.5699, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca2" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9829, 0.0454, -0.1784, -0.0461, 0.9989, 0, 0.1782, 0.0082, 0.984, -22.2844, 2.4055, -21)
+size = Vector3(4.6, 5.8111, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca3" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9531, -0.0896, -0.2892, 0.0936, 0.9956, 0, 0.2879, -0.0271, 0.9573, -21.0191, 2.3687, 22.5)
+size = Vector3(4.6, 5.7373, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca4" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9982, 0.0446, -0.0397, -0.0446, 0.999, 0, 0.0397, 0.0018, 0.9992, -18.9708, 2.4912, -21)
+size = Vector3(4.6, 5.9823, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca5" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9885, -0.0949, 0.1175, 0.0956, 0.9954, 0, -0.117, 0.0112, 0.9931, -17.3654, 1.5089, 22.5)
+size = Vector3(4.6, 4.0177, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca6" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9657, -0.0213, 0.259, 0.0221, 0.9998, 0, -0.2589, 0.0057, 0.9659, -13.0838, 2.2205, -21)
+size = Vector3(4.6, 5.441, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca7" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9921, -0.0027, 0.1253, 0.0027, 1, 0, -0.1253, 0.0003, 0.9921, -14.533, 2.6239, 22.5)
+size = Vector3(4.6, 6.2478, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca8" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9545, 0.0628, -0.2915, -0.0656, 0.9978, 0, 0.2908, 0.0191, 0.9566, -10.5653, 2.9107, -21)
+size = Vector3(4.6, 6.8213, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca9" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9981, -0.0164, -0.0592, 0.0164, 0.9999, 0, 0.0592, -0.001, 0.9982, -9.7757, 1.8794, 22.5)
+size = Vector3(4.6, 4.7587, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca10" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9989, -0.0473, -0.0015, 0.0473, 0.9989, 0, 0.0015, -0.0001, 1, -6.4237, 3.3514, -21)
+size = Vector3(4.6, 7.7028, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca11" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9987, 0.0109, 0.0502, -0.0109, 0.9999, 0, -0.0502, -0.0005, 0.9987, -5.2785, 1.6257, 22.5)
+size = Vector3(4.6, 4.2515, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca12" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9897, -0.0811, 0.1178, 0.0817, 0.9967, 0, -0.1174, 0.0096, 0.993, -1.6926, 3.353, -21)
+size = Vector3(4.6, 7.706, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca13" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9944, -0.0379, 0.0982, 0.0381, 0.9993, 0, -0.0982, 0.0037, 0.9952, -2.7829, 2.3492, 22.5)
+size = Vector3(4.6, 5.6984, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca14" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9809, 0.0934, 0.1704, -0.0947, 0.9955, 0, -0.1696, -0.0161, 0.9854, 1.251, 1.7747, -21)
+size = Vector3(4.6, 4.5494, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca15" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9615, -0.0469, 0.2709, 0.0487, 0.9988, 0, -0.2706, 0.0132, 0.9626, 2.4374, 1.7956, 22.5)
+size = Vector3(4.6, 4.5911, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca16" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9944, 0.0664, -0.0825, -0.0666, 0.9978, 0, 0.0823, 0.0055, 0.9966, 6.6534, 2.7526, -21)
+size = Vector3(4.6, 6.5052, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca17" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9964, 0.0029, 0.0851, -0.0029, 1, 0, -0.0851, -0.0002, 0.9964, 5.644, 3.1616, 22.5)
+size = Vector3(4.6, 7.3232, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca18" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9868, 0.0183, -0.1612, -0.0185, 0.9998, 0, 0.1612, 0.003, 0.9869, 9.4422, 2.5337, -21)
+size = Vector3(4.6, 6.0675, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca19" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9981, 0.0617, -0.0077, -0.0617, 0.9981, 0, 0.0077, 0.0005, 1, 9.0389, 3.2998, 22.5)
+size = Vector3(4.6, 7.5995, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca20" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9961, 0.062, -0.0621, -0.0621, 0.9981, 0, 0.062, 0.0039, 0.9981, 14.6448, 2.0068, -21)
+size = Vector3(4.6, 5.0136, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca21" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9947, -0.0271, 0.0993, 0.0272, 0.9996, 0, -0.0993, 0.0027, 0.9951, 14.4832, 2.4059, 22.5)
+size = Vector3(4.6, 5.8118, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca22" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9878, 0.0787, 0.1342, -0.0794, 0.9968, 0, -0.1338, -0.0107, 0.991, 18.8391, 2.7948, -21)
+size = Vector3(4.6, 6.5895, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca23" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9901, 0.0276, 0.1374, -0.0278, 0.9996, 0, -0.1373, -0.0038, 0.9905, 18.1883, 2.7173, 22.5)
+size = Vector3(4.6, 6.4345, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca24" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.997, -0.0775, -0.0016, 0.0775, 0.997, 0, 0.0016, -0.0001, 1, 22.8409, 2.3183, -21)
+size = Vector3(4.6, 5.6365, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca25" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9998, 0.0213, 0.0065, -0.0213, 0.9998, 0, -0.0065, -0.0001, 1, 21.4347, 3.0716, 22.5)
+size = Vector3(4.6, 7.1432, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca26" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9589, -0.0659, -0.2761, 0.0686, 0.9976, 0, 0.2755, -0.0189, 0.9611, 25.4774, 3.3595, -21)
+size = Vector3(4.6, 7.719, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca27" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.996, -0.0436, 0.0779, 0.0438, 0.999, 0, -0.0778, 0.0034, 0.997, 25.8098, 2.2327, 22.5)
+size = Vector3(4.6, 5.4654, 3)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca28" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9996, -0.002, -0.0283, 0, 0.9976, -0.0692, 0.0284, 0.0692, 0.9972, -25.5, 1.6491, -19.1114)
+size = Vector3(3, 4.2983, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca29" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9801, -0.0084, -0.1982, 0, 0.9991, -0.0425, 0.1984, 0.0416, 0.9792, 25.5, 1.6863, -19.362)
+size = Vector3(3, 4.3726, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca30" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9999, 0.0005, -0.0129, 0, 0.9994, 0.0359, 0.0129, -0.0359, 0.9993, -25.5, 1.5201, -15.2421)
+size = Vector3(3, 4.0401, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca31" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(1, 0.0001, 0.004, 0, 0.9997, -0.0236, -0.004, 0.0236, 0.9997, 25.5, 1.6667, -16.2167)
+size = Vector3(3, 4.3334, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca32" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.994, -0.0105, -0.1092, 0, 0.9954, -0.0957, 0.1097, 0.0951, 0.9894, -25.5, 3.3515, -11.2916)
+size = Vector3(3, 7.7029, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca33" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9739, 0.0195, 0.226, 0, 0.9963, -0.086, -0.2269, 0.0837, 0.9703, 25.5, 2.6409, -11.7883)
+size = Vector3(3, 6.2819, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca34" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9982, -0.0005, 0.0597, 0, 1, 0.0089, -0.0597, -0.0089, 0.9982, -25.5, 2.8263, -7.1701)
+size = Vector3(3, 6.6527, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca35" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9697, 0.009, 0.2443, 0, 0.9993, -0.037, -0.2445, 0.0359, 0.969, 25.5, 1.9971, -7.7224)
+size = Vector3(3, 4.9942, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca36" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9993, 0.0021, 0.0366, 0, 0.9984, -0.056, -0.0366, 0.0559, 0.9978, -25.5, 1.5807, -4.7924)
+size = Vector3(3, 4.1614, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca37" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9711, -0.0043, 0.2386, 0, 0.9998, 0.018, -0.2386, -0.0175, 0.971, 25.5, 3.0119, -3.6132)
+size = Vector3(3, 7.0238, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca38" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(1, -0.0006, -0.0067, 0, 0.9965, -0.083, 0.0067, 0.083, 0.9965, -25.5, 2.1331, 0.4254)
+size = Vector3(3, 5.2663, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca39" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9705, 0.0082, -0.2411, 0, 0.9994, 0.0338, 0.2413, -0.0328, 0.9699, 25.5, 2.5164, -0.5171)
+size = Vector3(3, 6.0329, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca40" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9796, -0.0064, 0.2009, 0, 0.9995, 0.0317, -0.201, -0.031, 0.9791, -25.5, 2.7629, 4.5202)
+size = Vector3(3, 6.5257, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca41" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9673, 0.024, -0.2525, 0, 0.9955, 0.0948, 0.2537, -0.0917, 0.9629, 25.5, 2.6763, 4.3126)
+size = Vector3(3, 6.3527, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca42" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9989, 0.0036, 0.0459, 0, 0.9969, -0.079, -0.0461, 0.0789, 0.9958, -25.5, 1.9081, 7.5676)
+size = Vector3(3, 4.8163, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca43" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9922, -0.0042, 0.1247, 0, 0.9994, 0.0338, -0.1248, -0.0335, 0.9916, 25.5, 3.238, 7.816)
+size = Vector3(3, 7.476, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca44" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9818, 0.017, 0.189, 0, 0.996, -0.0897, -0.1898, 0.0881, 0.9779, -25.5, 3.4684, 11.0905)
+size = Vector3(3, 7.9368, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca45" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9901, 0.0091, 0.1398, 0, 0.9979, -0.0649, -0.1401, 0.0642, 0.9881, 25.5, 3.431, 11.246)
+size = Vector3(3, 7.862, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca46" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9947, 0.0059, 0.1022, 0, 0.9984, -0.0574, -0.1023, 0.0571, 0.9931, -25.5, 2.667, 16.1244)
+size = Vector3(3, 6.3341, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca47" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9954, -0.0007, 0.0959, 0, 1, 0.0076, -0.096, -0.0076, 0.9954, 25.5, 3.3829, 15.1876)
+size = Vector3(3, 7.7657, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca48" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.9639, -0.0087, 0.266, 0, 0.9995, 0.0329, -0.2661, -0.0317, 0.9634, -25.5, 3.0997, 19.4552)
+size = Vector3(3, 7.1994, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Roca49" type="CSGBox3D" parent="Paredon"]
+transform = Transform3D(0.973, 0.0214, -0.2299, 0, 0.9957, 0.0927, 0.2309, -0.0902, 0.9688, 25.5, 2.0173, 19.51)
+size = Vector3(3, 5.0346, 4.6)
+material = SubResource("Mat_roca_oscura")
+
+[node name="Arboles" type="Node3D" parent="."]
+
+[node name="Arbol0" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(-0.9842, 0, 0.1768, 0, 1, 0, -0.1768, 0, -0.9842, -20.7521, 0, 0.6435)
+
+[node name="Arbol1" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(0.5262, 0, 0.8504, 0, 1, 0, -0.8504, 0, 0.5262, -13.8249, 0, -7.1285)
+
+[node name="Arbol2" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(0.8037, 0, 0.595, 0, 1, 0, -0.595, 0, 0.8037, 9.7873, 0, -6.3129)
+
+[node name="Arbol3" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(0.4013, 0, 0.916, 0, 1, 0, -0.916, 0, 0.4013, 14.1925, 0, -2.9006)
+
+[node name="Arbol4" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(-0.3129, 0, 0.9498, 0, 1, 0, -0.9498, 0, -0.3129, 11.6466, 0, -17.1225)
+
+[node name="Arbol5" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(0.7764, 0, -0.6303, 0, 1, 0, 0.6303, 0, 0.7764, 21.4931, 0, -17.0797)
+
+[node name="Arbol6" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(-0.9788, 0, 0.2049, 0, 1, 0, -0.2049, 0, -0.9788, 22.3945, 0, -9.4877)
+
+[node name="Arbol7" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(-0.606, 0, 0.7954, 0, 1, 0, -0.7954, 0, -0.606, -20.7777, 0, 8.1925)
+
+[node name="Arbol8" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(0.0517, 0, -0.9987, 0, 1, 0, 0.9987, 0, 0.0517, -11.7075, 0, 12.1047)
+
+[node name="Arbol9" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(-0.2426, 0, -0.9701, 0, 1, 0, 0.9701, 0, -0.2426, 12.5186, 0, 4.9417)
+
+[node name="Arbol10" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(-0.6464, 0, 0.763, 0, 1, 0, -0.763, 0, -0.6464, -19.3361, 0, 2.2112)
+
+[node name="Arbol11" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(0.1826, 0, 0.9832, 0, 1, 0, -0.9832, 0, 0.1826, 22.4386, 0, -11.775)
+
+[node name="Arbol12" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(0.9542, 0, -0.299, 0, 1, 0, 0.299, 0, 0.9542, -16.3272, 0, -10.3493)
+
+[node name="Arbol13" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(-0.7977, 0, 0.6031, 0, 1, 0, -0.6031, 0, -0.7977, -22.1265, 0, 1.6352)
+
+[node name="Arbol14" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(-0.2564, 0, 0.9666, 0, 1, 0, -0.9666, 0, -0.2564, 6.4395, 0, -18.8934)
+
+[node name="Arbol15" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(0.6438, 0, -0.7652, 0, 1, 0, 0.7652, 0, 0.6438, 18.3978, 0, 5.4291)
+
+[node name="Arbol16" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(0.8907, 0, 0.4545, 0, 1, 0, -0.4545, 0, 0.8907, -9.0225, 0, -6.2553)
+
+[node name="Arbol17" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(0.9657, 0, -0.2596, 0, 1, 0, 0.2596, 0, 0.9657, 14.94, 0, 3.7631)
+
+[node name="Arbol18" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(0.5219, 0, -0.853, 0, 1, 0, 0.853, 0, 0.5219, 11.1553, 0, 4.8305)
+
+[node name="Arbol19" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(-0.6453, 0, 0.764, 0, 1, 0, -0.764, 0, -0.6453, -14.2221, 0, 6.3233)
+
+[node name="Arbol20" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(-0.9614, 0, -0.275, 0, 1, 0, 0.275, 0, -0.9614, 17.7898, 0, -10.9375)
+
+[node name="Arbol21" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(-0.3335, 0, -0.9428, 0, 1, 0, 0.9428, 0, -0.3335, -18.9623, 0, -10.5961)
+
+[node name="Arbol22" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(-0.9203, 0, -0.3913, 0, 1, 0, 0.3913, 0, -0.9203, 10.6741, 0, -6.3821)
+
+[node name="Arbol23" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(-0.9976, 0, -0.0687, 0, 1, 0, 0.0687, 0, -0.9976, -10.9043, 0, 4.1599)
+
+[node name="Arbol24" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(-0.3497, 0, -0.9369, 0, 1, 0, 0.9369, 0, -0.3497, -5.7667, 0, 7.5007)
+
+[node name="Arbol25" parent="Arboles" instance=ExtResource("2_arbol")]
+transform = Transform3D(0.5695, 0, -0.822, 0, 1, 0, 0.822, 0, 0.5695, 9.2525, 0, -4.8016)
+
+[node name="AutoTomi" parent="." instance=ExtResource("3_auto_tomi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 17)
+
+[node name="Luces" type="Node3D" parent="."]
+
+[node name="CableBombita" type="CSGBox3D" parent="Luces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2.3, -9.4)
+size = Vector3(0.04, 0.8, 0.04)
+material = SubResource("Mat_negro")
+
+[node name="Bombita" type="CSGSphere3D" parent="Luces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.85, -9.4)
+radius = 0.07
+radial_segments = 8
+rings = 4
+material = SubResource("Mat_bombita")
+
+[node name="LuzBombita" type="OmniLight3D" parent="Luces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.75, -9.4)
+light_color = Color(1, 0.82, 0.55, 1)
+light_energy = 0.9
+shadow_enabled = true
+omni_range = 6.5
+
+[node name="BrilloPantalla" type="OmniLight3D" parent="Luces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.2, -9.9)
+light_color = Color(0.6, 0.7, 1, 1)
+light_energy = 0.25
+omni_range = 2
