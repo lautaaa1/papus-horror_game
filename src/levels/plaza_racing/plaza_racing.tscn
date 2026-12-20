@@ -1,0 +1,451 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/reja.tscn" id="1_reja"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/farol.tscn" id="2_farol"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/banco.tscn" id="3_banco"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/arbol.tscn" id="4_arbol"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/puesto_agua.tscn" id="5_puesto_agua"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/locomotora.tscn" id="6_locomotora"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/vias.tscn" id="7_vias"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/bascula.tscn" id="8_bascula"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/galpon.tscn" id="9_galpon"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/skatepark.tscn" id="10_skatepark"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/juegos_futbol.tscn" id="11_juegos_futbol"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/juegos.tscn" id="12_juegos"]
+[ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/fondo.tscn" id="13_fondo"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
+sky_top_color = Color(0.01, 0.012, 0.03, 1)
+sky_horizon_color = Color(0.07, 0.06, 0.09, 1)
+ground_bottom_color = Color(0.01, 0.01, 0.01, 1)
+ground_horizon_color = Color(0.07, 0.06, 0.09, 1)
+sky_energy_multiplier = 0.4
+
+[sub_resource type="Sky" id="Sky_noche"]
+sky_material = SubResource("SkyMat_noche")
+
+[sub_resource type="Environment" id="Environment_plaza"]
+background_mode = 2
+sky = SubResource("Sky_noche")
+ambient_light_source = 2
+ambient_light_color = Color(0.25, 0.27, 0.33, 1)
+ambient_light_energy = 0.2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.035, 0.04, 0.06, 1)
+fog_depth_begin = 15.0
+fog_depth_end = 140.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_pasto"]
+albedo_color = Color(0.09, 0.16, 0.07, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_camino"]
+albedo_color = Color(0.45, 0.44, 0.41, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_suelo"]
+albedo_color = Color(0.1, 0.1, 0.1, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_vereda"]
+albedo_color = Color(0.38, 0.37, 0.35, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_calle"]
+albedo_color = Color(0.12, 0.12, 0.13, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_edificios"]
+albedo_color = Color(0.22, 0.21, 0.22, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_muro"]
+albedo_color = Color(0.3, 0.25, 0.22, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_hierro"]
+albedo_color = Color(0.06, 0.09, 0.07, 1)
+metallic = 0.6
+
+[node name="PlazaRacing" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_plaza")
+
+[node name="Luna" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866, -0.3214, 0.383, 0, 0.766, 0.6428, -0.5, 0.5567, -0.6634, 0, 0, 0)
+light_color = Color(0.55, 0.6, 0.85, 1)
+light_energy = 0.12
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
+unique_name_in_owner = true
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="Parada" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
+
+[node name="LugarMoto" type="Marker3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16.8, 0, -2.3)
+
+[node name="Suelo" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Afuera" type="CSGBox3D" parent="Suelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -20)
+size = Vector3(240, 0.2, 240)
+material = SubResource("Mat_suelo")
+
+[node name="Pasto" type="CSGBox3D" parent="Suelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -20)
+size = Vector3(40, 0.2, 40)
+material = SubResource("Mat_pasto")
+
+[node name="Bulevar" type="CSGBox3D" parent="Suelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, -20)
+size = Vector3(6, 0.2, 40)
+material = SubResource("Mat_camino")
+
+[node name="SenderoVias" type="CSGBox3D" parent="Suelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, -24)
+size = Vector3(40, 0.2, 4)
+material = SubResource("Mat_camino")
+
+[node name="Estacionamiento" type="CSGBox3D" parent="Suelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, -0.08, -2.3)
+size = Vector3(7, 0.2, 3.4)
+material = SubResource("Mat_camino")
+
+[node name="Vereda" type="CSGBox3D" parent="Suelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 2)
+size = Vector3(40, 0.2, 4)
+material = SubResource("Mat_vereda")
+
+[node name="Calle" type="CSGBox3D" parent="Suelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 8)
+size = Vector3(41, 0.2, 8)
+material = SubResource("Mat_calle")
+
+[node name="ViasViejas" type="Node3D" parent="."]
+
+[node name="Tramo0" parent="ViasViejas" instance=ExtResource("7_vias")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0.02, -24)
+
+[node name="Tramo1" parent="ViasViejas" instance=ExtResource("7_vias")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.02, -24)
+
+[node name="Tramo2" parent="ViasViejas" instance=ExtResource("7_vias")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -24)
+
+[node name="Tramo3" parent="ViasViejas" instance=ExtResource("7_vias")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.02, -24)
+
+[node name="Tramo4" parent="ViasViejas" instance=ExtResource("7_vias")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.02, -24)
+
+[node name="Bordes" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Enfrente" type="CSGBox3D" parent="Bordes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 16)
+size = Vector3(43, 12.4, 8)
+material = SubResource("Mat_edificios")
+
+[node name="MuroCalleIzq" type="CSGBox3D" parent="Bordes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.25, 1.6, 6)
+size = Vector3(0.5, 3.2, 12)
+material = SubResource("Mat_muro")
+
+[node name="MuroCalleDer" type="CSGBox3D" parent="Bordes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 1.6, 6)
+size = Vector3(0.5, 3.2, 12)
+material = SubResource("Mat_muro")
+
+[node name="Rejas" type="Node3D" parent="."]
+
+[node name="RejaFondo0" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -40)
+
+[node name="RejaFondo1" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -40)
+
+[node name="RejaFondo2" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -40)
+
+[node name="RejaFondo3" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -40)
+
+[node name="RejaFondo4" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -40)
+
+[node name="RejaFondo5" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -40)
+
+[node name="RejaFondo6" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -40)
+
+[node name="RejaFondo7" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -40)
+
+[node name="RejaFondo8" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -40)
+
+[node name="RejaFondo9" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -40)
+
+[node name="RejaFondo10" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
+
+[node name="RejaFondo11" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -40)
+
+[node name="RejaFondo12" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -40)
+
+[node name="RejaFondo13" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -40)
+
+[node name="RejaFondo14" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -40)
+
+[node name="RejaFondo15" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -40)
+
+[node name="RejaFondo16" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -40)
+
+[node name="RejaFondo17" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -40)
+
+[node name="RejaFondo18" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -40)
+
+[node name="RejaFondo19" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -40)
+
+[node name="RejaDer0" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, 0)
+
+[node name="RejaDer1" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -2)
+
+[node name="RejaDer2" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -4)
+
+[node name="RejaDer3" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -6)
+
+[node name="RejaDer4" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -8)
+
+[node name="RejaDer5" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -10)
+
+[node name="RejaDer6" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -12)
+
+[node name="RejaDer7" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -14)
+
+[node name="RejaDer8" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -16)
+
+[node name="RejaDer9" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -18)
+
+[node name="RejaDer10" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -20)
+
+[node name="RejaDer11" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -22)
+
+[node name="RejaDer12" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -24)
+
+[node name="RejaDer13" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -26)
+
+[node name="RejaDer14" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -28)
+
+[node name="RejaDer15" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -30)
+
+[node name="RejaDer16" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -32)
+
+[node name="RejaDer17" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -34)
+
+[node name="RejaDer18" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -36)
+
+[node name="RejaDer19" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 0, -38)
+
+[node name="RejaIzq0" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 0, -36)
+
+[node name="RejaIzq1" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 0, -38)
+
+[node name="RejaIzq2" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 0, 0)
+
+[node name="RejaIzq3" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 0, -2)
+
+[node name="RejaIzq4" parent="Rejas" instance=ExtResource("1_reja")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 0, -4)
+
+[node name="Galpon" parent="." instance=ExtResource("9_galpon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -21)
+
+[node name="JuegosFutbol" parent="." instance=ExtResource("11_juegos_futbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0, -12.5)
+
+[node name="Juegos" parent="." instance=ExtResource("12_juegos")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, -12.5)
+
+[node name="Locomotora" parent="." instance=ExtResource("6_locomotora")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.02, -33)
+
+[node name="ViasLocomotora" type="Node3D" parent="."]
+
+[node name="Tramo0" parent="ViasLocomotora" instance=ExtResource("7_vias")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.02, -33)
+
+[node name="Tramo1" parent="ViasLocomotora" instance=ExtResource("7_vias")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.02, -33)
+
+[node name="Bascula" parent="." instance=ExtResource("8_bascula")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -38.2)
+
+[node name="Skatepark" parent="." instance=ExtResource("10_skatepark")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, -33)
+
+[node name="Bicicletero" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="U0" type="CSGBox3D" parent="Bicicletero"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0.4, -3.6)
+size = Vector3(0.05, 0.8, 0.7)
+material = SubResource("Mat_hierro")
+
+[node name="U1" type="CSGBox3D" parent="Bicicletero"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.1, 0.4, -3.6)
+size = Vector3(0.05, 0.8, 0.7)
+material = SubResource("Mat_hierro")
+
+[node name="U2" type="CSGBox3D" parent="Bicicletero"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.4, -3.6)
+size = Vector3(0.05, 0.8, 0.7)
+material = SubResource("Mat_hierro")
+
+[node name="U3" type="CSGBox3D" parent="Bicicletero"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9, 0.4, -3.6)
+size = Vector3(0.05, 0.8, 0.7)
+material = SubResource("Mat_hierro")
+
+[node name="Faroles" type="Node3D" parent="."]
+
+[node name="Farol0" parent="Faroles" instance=ExtResource("2_farol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -4)
+
+[node name="Farol1" parent="Faroles" instance=ExtResource("2_farol")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.6, 0, -9)
+
+[node name="Farol2" parent="Faroles" instance=ExtResource("2_farol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -16)
+
+[node name="Farol3" parent="Faroles" instance=ExtResource("2_farol")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.6, 0, -21)
+
+[node name="Farol4" parent="Faroles" instance=ExtResource("2_farol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, -31)
+
+[node name="Farol5" parent="Faroles" instance=ExtResource("2_farol")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 3.6, 0, -37)
+
+[node name="Farol6" parent="Faroles" instance=ExtResource("2_farol")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -14, 0, -26.4)
+
+[node name="Farol7" parent="Faroles" instance=ExtResource("2_farol")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 14, 0, -26.4)
+
+[node name="Bancos" type="Node3D" parent="."]
+
+[node name="Banco0" parent="Bancos" instance=ExtResource("3_banco")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 0, -7)
+
+[node name="Banco1" parent="Bancos" instance=ExtResource("3_banco")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 0, -13)
+
+[node name="Banco2" parent="Bancos" instance=ExtResource("3_banco")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4, 0, -6)
+
+[node name="Banco3" parent="Bancos" instance=ExtResource("3_banco")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4, 0, -15)
+
+[node name="Banco4" parent="Bancos" instance=ExtResource("3_banco")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4, 0, -34)
+
+[node name="Banco5" parent="Bancos" instance=ExtResource("3_banco")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4, 0, -30)
+
+[node name="Banco6" parent="Bancos" instance=ExtResource("3_banco")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -8, 0, -21.6)
+
+[node name="Banco7" parent="Bancos" instance=ExtResource("3_banco")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 0, -21.6)
+
+[node name="Banco8" parent="Bancos" instance=ExtResource("3_banco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -26.6)
+
+[node name="Banco9" parent="Bancos" instance=ExtResource("3_banco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -26.6)
+
+[node name="Arboles" type="Node3D" parent="."]
+
+[node name="Arbol0" parent="Arboles" instance=ExtResource("4_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -2)
+
+[node name="Arbol1" parent="Arboles" instance=ExtResource("4_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -2)
+
+[node name="Arbol2" parent="Arboles" instance=ExtResource("4_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -2)
+
+[node name="Arbol3" parent="Arboles" instance=ExtResource("4_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -21)
+
+[node name="Arbol4" parent="Arboles" instance=ExtResource("4_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0, -20)
+
+[node name="Arbol5" parent="Arboles" instance=ExtResource("4_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, -27.5)
+
+[node name="Arbol6" parent="Arboles" instance=ExtResource("4_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -29)
+
+[node name="Arbol7" parent="Arboles" instance=ExtResource("4_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, -38.5)
+
+[node name="Arbol8" parent="Arboles" instance=ExtResource("4_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0, -38.5)
+
+[node name="Arbol9" parent="Arboles" instance=ExtResource("4_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 0, -39)
+
+[node name="Arbol10" parent="Arboles" instance=ExtResource("4_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -20.6)
+
+[node name="Arbol11" parent="Arboles" instance=ExtResource("4_arbol")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -1.6)
+
+[node name="PuestoAgua0" parent="." instance=ExtResource("5_puesto_agua")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -11)
+
+[node name="PuestoAgua1" parent="." instance=ExtResource("5_puesto_agua")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -28.5)
+
+[node name="Fondo" parent="." instance=ExtResource("13_fondo")]

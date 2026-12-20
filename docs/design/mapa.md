@@ -36,7 +36,7 @@ La app de Uber se desbloquea en el día 2 (historia). Hasta que exista el sistem
 | Zona | Personaje | Tipo | Tamaño aprox. | Elementos del blockout |
 |---|---|---|---|---|
 | Torres de Dock Sud | Pablo (1°), Tomi (vereda) | Interior + vereda | Torre 8 × 12 m, 4 niveles | PB con hall, pisos 1°-3°, tu depto en el 3°, vereda con la parada y el auto de Tomi |
-| Plaza Racing | Moya | Exterior, noche | 40 × 40 m | Caminos en cruz, bancos, faroles, juegos, rejas en el borde; lugar para estacionar la 110 negra |
+| Plaza Racing | Moya | Exterior, noche | 40 × 40 m | Basada en el Parque del Fútbol (Avellaneda): bulevar desde Colón y sendero de vías viejas en cruz, juegos a los dos lados de la entrada, locomotora, galpón de ladrillo, báscula, skatepark, bancos, faroles LED, rejas; estacionamiento con `LugarMoto` para la 110; el Cilindro de fondo |
 | Cuartel de bomberos | Tavo | Exterior + interior | Galpón 20 × 15 m + vereda | Portón grande abierto, autobomba (caja), sala de guardia con mesa |
 | Fábrica de Nelson | Mauri | Interior industrial | Nave 30 × 20 m, 8 m de alto | Columnas, máquinas (cajas), oficina de Nelson, pared larga con el mural del Che (`assets/textures/murales/che.png`) |
 | Cueva | Sosa | Interior oscuro + exterior | Cueva 8 × 6 m + terreno 15 × 15 m | Una sola luz, mesa con la compu; afuera el Golem (Gol sin una rueda, cartel "EL GOLEM") |

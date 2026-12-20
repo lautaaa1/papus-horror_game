@@ -1,6 +1,6 @@
 # T-031: Blockout de Plaza Racing
 
-**Estado:** Pendiente
+**Estado:** En revisión
 **Tipo:** feature
 **Rama:** `feature/T-031-plaza-racing`
 
@@ -18,12 +18,15 @@ Zona de Moya; día 3 (noche en Racing, Moya se va solo en la 110).
 - `src/systems/travel/zonas/plaza_racing.tres` apuntando al nivel.
 - Reglas de blockout de `docs/design/mapa.md` (capa 1, sin texturas salvo que se indique).
 
+## Referencia
+Basada en el **Parque del Fútbol** de Avellaneda (Colón 950, entre las canchas de Racing e Independiente): bulevar de entrada desde Colón con juegos a los dos lados, vías viejas, locomotora, galpones de ladrillo, caseta de la báscula, skatepark y puestos de agua solares. De fondo, el Cilindro y el Roca.
+
 ## Criterios de aceptación
-- [ ] Con `start_zone` en esta zona, F5 arranca en su `Parada`.
-- [ ] Se recorre toda la plaza sin trabarse.
-- [ ] No se puede salir del área.
-- [ ] Se lee como plaza de noche con faroles.
-- [ ] Aparece como destino en el celular.
+- [x] Con `start_zone` en esta zona, F5 arranca en su `Parada`.
+- [x] Se recorre toda la plaza sin trabarse.
+- [x] No se puede salir del área.
+- [x] Se lee como plaza de noche con faroles.
+- [x] Aparece como destino en el celular.
 
 ## Fuera de alcance
 - La moto como modelo, eventos del día 3.

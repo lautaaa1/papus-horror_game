@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_goma"]
+albedo_color = Color(0.12, 0.3, 0.45, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_arco"]
+albedo_color = Color(0.9, 0.9, 0.9, 1)
+metallic = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_red"]
+albedo_color = Color(0.8, 0.8, 0.8, 0.25)
+transparency = 1
+
+[node name="JuegosFutbol" type="Node3D"]
+
+[node name="Piso" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+size = Vector3(12, 0.2, 15)
+material = SubResource("Mat_goma")
+use_collision = true
+
+[node name="ArcoNorte" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.8)
+use_collision = true
+
+[node name="PaloIzq" type="CSGCylinder3D" parent="ArcoNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1, 0)
+radius = 0.05
+height = 2
+material = SubResource("Mat_arco")
+sides = 8
+
+[node name="PaloDer" type="CSGCylinder3D" parent="ArcoNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1, 0)
+radius = 0.05
+height = 2
+material = SubResource("Mat_arco")
+sides = 8
+
+[node name="Travesano" type="CSGCylinder3D" parent="ArcoNorte"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 2, 0)
+radius = 0.05
+height = 3.1
+material = SubResource("Mat_arco")
+sides = 8
+
+[node name="Red" type="CSGBox3D" parent="ArcoNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.6)
+size = Vector3(3, 2, 0.02)
+material = SubResource("Mat_red")
+
+[node name="RedArriba" type="CSGBox3D" parent="ArcoNorte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -0.3)
+size = Vector3(3, 0.02, 0.6)
+material = SubResource("Mat_red")
+
+[node name="ArcoSur" type="CSGCombiner3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 6.8)
+use_collision = true
+
+[node name="PaloIzq" type="CSGCylinder3D" parent="ArcoSur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1, 0)
+radius = 0.05
+height = 2
+material = SubResource("Mat_arco")
+sides = 8
+
+[node name="PaloDer" type="CSGCylinder3D" parent="ArcoSur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1, 0)
+radius = 0.05
+height = 2
+material = SubResource("Mat_arco")
+sides = 8
+
+[node name="Travesano" type="CSGCylinder3D" parent="ArcoSur"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 2, 0)
+radius = 0.05
+height = 3.1
+material = SubResource("Mat_arco")
+sides = 8
+
+[node name="Red" type="CSGBox3D" parent="ArcoSur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.6)
+size = Vector3(3, 2, 0.02)
+material = SubResource("Mat_red")
+
+[node name="RedArriba" type="CSGBox3D" parent="ArcoSur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -0.3)
+size = Vector3(3, 0.02, 0.6)
+material = SubResource("Mat_red")

@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_azul"]
+albedo_color = Color(0.12, 0.2, 0.32, 1)
+metallic = 0.4
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_gris"]
+albedo_color = Color(0.3, 0.3, 0.3, 1)
+metallic = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_franja"]
+albedo_color = Color(0.75, 0.6, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_negro"]
+albedo_color = Color(0.04, 0.04, 0.04, 1)
+metallic = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_vidrio"]
+albedo_color = Color(0.05, 0.06, 0.08, 1)
+metallic = 0.3
+roughness = 0.15
+
+[node name="Locomotora" type="CSGCombiner3D"]
+use_collision = true
+
+[node name="Chasis" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+size = Vector3(10, 0.5, 2.8)
+material = SubResource("Mat_gris")
+
+[node name="Capot" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 2.15, 0)
+size = Vector3(6.4, 1.6, 2.1)
+material = SubResource("Mat_azul")
+
+[node name="Cabina" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 2.45, 0)
+size = Vector3(2.8, 2.2, 2.8)
+material = SubResource("Mat_azul")
+
+[node name="Ventanas" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 2.95, 0)
+size = Vector3(2.85, 0.7, 2.85)
+material = SubResource("Mat_vidrio")
+
+[node name="Franja" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+size = Vector3(10.05, 0.18, 2.85)
+material = SubResource("Mat_franja")
+
+[node name="RuedaIzq0" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -3.6, 0.5, -0.75)
+radius = 0.45
+height = 0.15
+material = SubResource("Mat_negro")
+
+[node name="RuedaIzq1" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -2.4, 0.5, -0.75)
+radius = 0.45
+height = 0.15
+material = SubResource("Mat_negro")
+
+[node name="RuedaIzq2" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 2.4, 0.5, -0.75)
+radius = 0.45
+height = 0.15
+material = SubResource("Mat_negro")
+
+[node name="RuedaIzq3" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 3.6, 0.5, -0.75)
+radius = 0.45
+height = 0.15
+material = SubResource("Mat_negro")
+
+[node name="RuedaDer0" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -3.6, 0.5, 0.75)
+radius = 0.45
+height = 0.15
+material = SubResource("Mat_negro")
+
+[node name="RuedaDer1" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -2.4, 0.5, 0.75)
+radius = 0.45
+height = 0.15
+material = SubResource("Mat_negro")
+
+[node name="RuedaDer2" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 2.4, 0.5, 0.75)
+radius = 0.45
+height = 0.15
+material = SubResource("Mat_negro")
+
+[node name="RuedaDer3" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 3.6, 0.5, 0.75)
+radius = 0.45
+height = 0.15
+material = SubResource("Mat_negro")
+
+[node name="Escalon" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0.6, 1.1)
+size = Vector3(0.3, 0.05, 0.5)
+material = SubResource("Mat_gris")

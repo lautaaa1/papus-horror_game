@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://src/core/main.gd" id="0_main"]
 [ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="2_player"]
@@ -14,11 +14,12 @@
 [ext_resource type="Script" path="res://src/systems/travel/zone_data.gd" id="12_zone_data"]
 [ext_resource type="Resource" path="res://src/systems/travel/zonas/prueba.tres" id="13_zona_prueba"]
 [ext_resource type="PackedScene" path="res://src/ui/transicion/transicion.tscn" id="14_transicion"]
+[ext_resource type="Resource" path="res://src/systems/travel/zonas/plaza_racing.tres" id="15_zona_plaza_racing"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("0_main")
 start_zone = ExtResource("10_start_zone")
-zones = Array[ExtResource("12_zone_data")]([ExtResource("10_start_zone"), ExtResource("13_zona_prueba")])
+zones = Array[ExtResource("12_zone_data")]([ExtResource("10_start_zone"), ExtResource("13_zona_prueba"), ExtResource("15_zona_plaza_racing")])
 
 [node name="LevelLoader" type="Node3D" parent="."]
 script = ExtResource("9_level_loader")

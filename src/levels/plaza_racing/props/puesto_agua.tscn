@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_cuerpo"]
+albedo_color = Color(0.75, 0.75, 0.72, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_panel"]
+albedo_color = Color(0.04, 0.06, 0.15, 1)
+metallic = 0.5
+roughness = 0.2
+
+[node name="PuestoAgua" type="CSGCombiner3D"]
+use_collision = true
+
+[node name="Cuerpo" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+size = Vector3(0.4, 1.2, 0.35)
+material = SubResource("Mat_cuerpo")
+
+[node name="Mastil" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+size = Vector3(0.06, 1, 0.06)
+material = SubResource("Mat_cuerpo")
+
+[node name="Panel" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9063, -0.4226, 0, 0.4226, 0.9063, 0, 2.25, 0)
+size = Vector3(0.7, 0.03, 0.5)
+material = SubResource("Mat_panel")

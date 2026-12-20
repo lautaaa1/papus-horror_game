@@ -1,0 +1,136 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_goma"]
+albedo_color = Color(0.45, 0.14, 0.1, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_rojo"]
+albedo_color = Color(0.7, 0.12, 0.1, 1)
+metallic = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_celeste"]
+albedo_color = Color(0.35, 0.65, 0.85, 1)
+metallic = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_amarillo"]
+albedo_color = Color(0.85, 0.7, 0.15, 1)
+
+[node name="Juegos" type="Node3D"]
+
+[node name="Piso" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+size = Vector3(12, 0.2, 15)
+material = SubResource("Mat_goma")
+use_collision = true
+
+[node name="Hamaca" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -4)
+use_collision = true
+
+[node name="PataA0" type="CSGBox3D" parent="Hamaca"]
+transform = Transform3D(1, 0, 0, 0, 0.9781, 0.2079, 0, -0.2079, 0.9781, -1.6, 1.15, -0.5)
+size = Vector3(0.08, 2.4, 0.08)
+material = SubResource("Mat_rojo")
+
+[node name="PataB0" type="CSGBox3D" parent="Hamaca"]
+transform = Transform3D(1, 0, 0, 0, 0.9781, -0.2079, 0, 0.2079, 0.9781, -1.6, 1.15, 0.5)
+size = Vector3(0.08, 2.4, 0.08)
+material = SubResource("Mat_rojo")
+
+[node name="PataA1" type="CSGBox3D" parent="Hamaca"]
+transform = Transform3D(1, 0, 0, 0, 0.9781, 0.2079, 0, -0.2079, 0.9781, 1.6, 1.15, -0.5)
+size = Vector3(0.08, 2.4, 0.08)
+material = SubResource("Mat_rojo")
+
+[node name="PataB1" type="CSGBox3D" parent="Hamaca"]
+transform = Transform3D(1, 0, 0, 0, 0.9781, -0.2079, 0, 0.2079, 0.9781, 1.6, 1.15, 0.5)
+size = Vector3(0.08, 2.4, 0.08)
+material = SubResource("Mat_rojo")
+
+[node name="Barra" type="CSGBox3D" parent="Hamaca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.32, 0)
+size = Vector3(3.4, 0.08, 0.08)
+material = SubResource("Mat_rojo")
+
+[node name="Asiento0" type="CSGBox3D" parent="Hamaca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.45, 0)
+size = Vector3(0.5, 0.05, 0.25)
+material = SubResource("Mat_celeste")
+
+[node name="CadenaA0" type="CSGBox3D" parent="Hamaca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 1.38, 0)
+size = Vector3(0.02, 1.88, 0.02)
+material = SubResource("Mat_celeste")
+
+[node name="CadenaB0" type="CSGBox3D" parent="Hamaca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 1.38, 0)
+size = Vector3(0.02, 1.88, 0.02)
+material = SubResource("Mat_celeste")
+
+[node name="Asiento1" type="CSGBox3D" parent="Hamaca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.45, 0)
+size = Vector3(0.5, 0.05, 0.25)
+material = SubResource("Mat_celeste")
+
+[node name="CadenaA1" type="CSGBox3D" parent="Hamaca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 1.38, 0)
+size = Vector3(0.02, 1.88, 0.02)
+material = SubResource("Mat_celeste")
+
+[node name="CadenaB1" type="CSGBox3D" parent="Hamaca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 1.38, 0)
+size = Vector3(0.02, 1.88, 0.02)
+material = SubResource("Mat_celeste")
+
+[node name="Tobogan" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2)
+use_collision = true
+
+[node name="Plataforma" type="CSGBox3D" parent="Tobogan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+size = Vector3(1, 0.08, 1)
+material = SubResource("Mat_amarillo")
+
+[node name="Pata0" type="CSGBox3D" parent="Tobogan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.75, -0.45)
+size = Vector3(0.07, 1.5, 0.07)
+material = SubResource("Mat_rojo")
+
+[node name="Pata1" type="CSGBox3D" parent="Tobogan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.75, -0.45)
+size = Vector3(0.07, 1.5, 0.07)
+material = SubResource("Mat_rojo")
+
+[node name="Pata2" type="CSGBox3D" parent="Tobogan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.75, 0.45)
+size = Vector3(0.07, 1.5, 0.07)
+material = SubResource("Mat_rojo")
+
+[node name="Pata3" type="CSGBox3D" parent="Tobogan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.75, 0.45)
+size = Vector3(0.07, 1.5, 0.07)
+material = SubResource("Mat_rojo")
+
+[node name="Escalera" type="CSGBox3D" parent="Tobogan"]
+transform = Transform3D(1, 0, 0, 0, 0.6157, 0.788, 0, -0.788, 0.6157, 0, 0.75, -1.08)
+size = Vector3(0.6, 0.06, 1.9)
+material = SubResource("Mat_rojo")
+
+[node name="Rampa" type="CSGBox3D" parent="Tobogan"]
+transform = Transform3D(1, 0, 0, 0, 0.8572, -0.515, 0, 0.515, 0.8572, 0, 0.73, 1.78)
+size = Vector3(0.6, 0.05, 3)
+material = SubResource("Mat_celeste")
+
+[node name="SubeBaja" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 3.5)
+use_collision = true
+
+[node name="Pivote" type="CSGBox3D" parent="SubeBaja"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+size = Vector3(0.25, 0.5, 0.25)
+material = SubResource("Mat_rojo")
+
+[node name="Tabla" type="CSGBox3D" parent="SubeBaja"]
+transform = Transform3D(1, 0, 0, 0, 0.9848, -0.1736, 0, 0.1736, 0.9848, 0, 0.5, 0)
+size = Vector3(0.3, 0.06, 3.2)
+material = SubResource("Mat_amarillo")

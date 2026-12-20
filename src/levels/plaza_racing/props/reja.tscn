@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_reja"]
+albedo_color = Color(0.06, 0.09, 0.07, 1)
+metallic = 0.6
+roughness = 0.5
+
+[node name="Reja" type="CSGCombiner3D"]
+use_collision = true
+
+[node name="Poste" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+size = Vector3(0.08, 1.9, 0.08)
+material = SubResource("Mat_reja")
+
+[node name="TravesanoAbajo" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.12, 0)
+size = Vector3(2, 0.05, 0.04)
+material = SubResource("Mat_reja")
+
+[node name="TravesanoArriba" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.7, 0)
+size = Vector3(2, 0.05, 0.04)
+material = SubResource("Mat_reja")
+
+[node name="Barrote1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.9, 0)
+size = Vector3(0.025, 1.8, 0.025)
+material = SubResource("Mat_reja")
+
+[node name="Barrote2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.9, 0)
+size = Vector3(0.025, 1.8, 0.025)
+material = SubResource("Mat_reja")
+
+[node name="Barrote3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.9, 0)
+size = Vector3(0.025, 1.8, 0.025)
+material = SubResource("Mat_reja")
+
+[node name="Barrote4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.9, 0)
+size = Vector3(0.025, 1.8, 0.025)
+material = SubResource("Mat_reja")
+
+[node name="Barrote5" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0.9, 0)
+size = Vector3(0.025, 1.8, 0.025)
+material = SubResource("Mat_reja")
+
+[node name="Barrote6" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.9, 0)
+size = Vector3(0.025, 1.8, 0.025)
+material = SubResource("Mat_reja")
+
+[node name="Barrote7" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.9, 0)
+size = Vector3(0.025, 1.8, 0.025)
+material = SubResource("Mat_reja")

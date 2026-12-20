@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ladrillo"]
+albedo_color = Color(0.42, 0.19, 0.12, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_chapa"]
+albedo_color = Color(0.24, 0.25, 0.26, 1)
+metallic = 0.5
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_porton"]
+albedo_color = Color(0.14, 0.2, 0.17, 1)
+metallic = 0.4
+
+[node name="Galpon" type="CSGCombiner3D"]
+use_collision = true
+
+[node name="Cuerpo" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.25, 0)
+size = Vector3(8, 6.5, 30)
+material = SubResource("Mat_ladrillo")
+
+[node name="Techo" type="CSGPolygon3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 6.5, 15.2)
+polygon = PackedVector2Array(-4.4, 0, 4.4, 0, 0, 2.2)
+depth = 30.4
+material = SubResource("Mat_chapa")
+
+[node name="Porton0" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 2, -10)
+size = Vector3(0.08, 4, 3.6)
+material = SubResource("Mat_porton")
+
+[node name="Arco0" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.03, 4, -10)
+radius = 1.8
+height = 0.08
+sides = 12
+material = SubResource("Mat_porton")
+
+[node name="Porton1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 2, 0)
+size = Vector3(0.08, 4, 3.6)
+material = SubResource("Mat_porton")
+
+[node name="Arco1" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.03, 4, 0)
+radius = 1.8
+height = 0.08
+sides = 12
+material = SubResource("Mat_porton")
+
+[node name="Porton2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 2, 10)
+size = Vector3(0.08, 4, 3.6)
+material = SubResource("Mat_porton")
+
+[node name="Arco2" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.03, 4, 10)
+radius = 1.8
+height = 0.08
+sides = 12
+material = SubResource("Mat_porton")

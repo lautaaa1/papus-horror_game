@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ladrillo"]
+albedo_color = Color(0.42, 0.19, 0.12, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_techo"]
+albedo_color = Color(0.2, 0.2, 0.21, 1)
+metallic = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_puerta"]
+albedo_color = Color(0.12, 0.1, 0.08, 1)
+
+[node name="Bascula" type="CSGCombiner3D"]
+use_collision = true
+
+[node name="Cuerpo" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+size = Vector3(3.6, 3, 3)
+material = SubResource("Mat_ladrillo")
+
+[node name="Techo" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+size = Vector3(4, 0.2, 3.4)
+material = SubResource("Mat_techo")
+
+[node name="Puerta" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 1.52)
+size = Vector3(0.9, 2.1, 0.06)
+material = SubResource("Mat_puerta")

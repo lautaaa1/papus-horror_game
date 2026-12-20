@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_hormigon"]
+albedo_color = Color(0.5, 0.5, 0.48, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_baranda"]
+albedo_color = Color(0.1, 0.1, 0.1, 1)
+metallic = 0.7
+
+[node name="Skatepark" type="CSGCombiner3D"]
+use_collision = true
+
+[node name="Base" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0)
+size = Vector3(13, 0.2, 10)
+material = SubResource("Mat_hormigon")
+
+[node name="RampaFondo" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9063, -0.4226, 0, 0.4226, 0.9063, 0, 0.5, -2.6)
+size = Vector3(6, 0.3, 3)
+material = SubResource("Mat_hormigon")
+
+[node name="DeckFondo" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.635, -4.48)
+size = Vector3(6, 1.27, 1.04)
+material = SubResource("Mat_hormigon")
+
+[node name="Funbox" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 1.5)
+size = Vector3(3, 0.5, 2)
+material = SubResource("Mat_hormigon")
+
+[node name="SubidaFunbox" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9397, -0.342, 0, 0.342, 0.9397, 0, 0.17, 3.16)
+size = Vector3(3, 0.2, 1.4)
+material = SubResource("Mat_hormigon")
+
+[node name="BajadaFunbox" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9397, 0.342, 0, -0.342, 0.9397, 0, 0.17, -0.16)
+size = Vector3(3, 0.2, 1.4)
+material = SubResource("Mat_hormigon")
+
+[node name="Kicker" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9703, 0.2419, 0, -0.2419, 0.9703, -4.5, 0.145, 2.5)
+size = Vector3(2.5, 0.2, 2)
+material = SubResource("Mat_hormigon")
+
+[node name="Baranda" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.45, 0)
+size = Vector3(0.06, 0.06, 5)
+material = SubResource("Mat_baranda")
+
+[node name="PataBaranda0" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.22, -2.2)
+size = Vector3(0.06, 0.44, 0.06)
+material = SubResource("Mat_baranda")
+
+[node name="PataBaranda1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.22, 2.2)
+size = Vector3(0.06, 0.44, 0.06)
+material = SubResource("Mat_baranda")

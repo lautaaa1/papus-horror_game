@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_madera"]
+albedo_color = Color(0.36, 0.22, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_hierro"]
+albedo_color = Color(0.08, 0.08, 0.08, 1)
+metallic = 0.6
+
+[node name="Banco" type="CSGCombiner3D"]
+use_collision = true
+
+[node name="Asiento" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+size = Vector3(1.8, 0.06, 0.45)
+material = SubResource("Mat_madera")
+
+[node name="Respaldo" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9848, 0.1736, 0, -0.1736, 0.9848, 0, 0.75, -0.22)
+size = Vector3(1.8, 0.4, 0.05)
+material = SubResource("Mat_madera")
+
+[node name="Pata0" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.42, -0.04)
+size = Vector3(0.06, 0.84, 0.5)
+material = SubResource("Mat_hierro")
+
+[node name="Pata1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.42, -0.04)
+size = Vector3(0.06, 0.84, 0.5)
+material = SubResource("Mat_hierro")
