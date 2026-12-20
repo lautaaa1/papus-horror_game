@@ -2,15 +2,19 @@ extends Node3D
 
 @export var start_zone: ZoneData
 @export var zones: Array[ZoneData] = []
-@export var show_avatar_creator: bool = true
+## Para probar zonas: arranca directo, sin menú ni creador de avatar, y no guarda.
+@export var skip_menus_for_testing: bool = false
 
 const TRAVEL_TAG_PREFIX: String = "viaje_"
 const BED_SPAWN: StringName = &"Cama"
+const BED_SLEEP_TAG: StringName = &"cama_dormir"
+const BED_SAVE_TAG: StringName = &"cama_guardar"
 
 var avatar: AvatarData = AvatarData.new()
 
 var _traveling: bool = false
-var _chosen_zone: ZoneData = null
+var _after_dialogue: Callable = Callable()
+var _bed: Cama = null
 
 @onready var _level_loader: LevelLoader = $LevelLoader
 @onready var _player: Player = $Player
@@ -22,23 +26,44 @@ var _chosen_zone: ZoneData = null
 @onready var _creador_avatar: CreadorAvatar = $CreadorAvatar
 @onready var _day_cycle: DayCycle = $DayCycle
 @onready var _cartel_dia: CartelDia = $CartelDia
+@onready var _save_system: SaveSystem = $SaveSystem
+@onready var _menu: MenuPrincipal = $MenuPrincipal
 
 
 func _ready() -> void:
 	_player.interaction_ray.prompt_shown.connect(_hud.show_prompt)
 	_player.interaction_ray.prompt_hidden.connect(_hud.hide_prompt)
 	_connect_dialogue()
+	_menu.continue_requested.connect(_on_continue_requested)
+	_menu.new_game_requested.connect(_on_new_game_requested)
+	_creador_avatar.avatar_confirmed.connect(_on_avatar_confirmed)
 	_level_loader.level_loaded.connect(_on_level_loaded)
 	_level_loader.load_zone(start_zone)
 	_start_game()
 
 
 func _start_game() -> void:
-	if not show_avatar_creator:
+	_player.set_controls_enabled(false)
+	if skip_menus_for_testing:
 		_play_day_card(false)
 		return
-	_player.set_controls_enabled(false)
-	_creador_avatar.avatar_confirmed.connect(_on_avatar_confirmed)
+	_menu.open(_save_system.has_save())
+
+
+func _on_continue_requested() -> void:
+	var data := _save_system.load_game()
+	if data == null:
+		push_error("No se pudo leer la partida guardada.")
+		return
+	avatar = data.avatar
+	_day_cycle.set_day(data.dia)
+	_pablo_meters.restore(data.resentimiento, data.apego)
+	_menu.close()
+	_play_day_card(true)
+
+
+func _on_new_game_requested() -> void:
+	_menu.close()
 	_creador_avatar.open()
 
 
@@ -48,13 +73,6 @@ func _on_avatar_confirmed(data: AvatarData) -> void:
 	_play_day_card(false)
 
 
-func _on_sleep_requested() -> void:
-	if _traveling or not _day_cycle.has_next_day():
-		return
-	_day_cycle.advance()
-	_play_day_card(true)
-
-
 func _play_day_card(wake_up_in_bed: bool) -> void:
 	_traveling = true
 	_player.set_controls_enabled(false)
@@ -62,9 +80,21 @@ func _play_day_card(wake_up_in_bed: bool) -> void:
 	await _cartel_dia.cover(day.numero, day.titulo)
 	if wake_up_in_bed:
 		_level_loader.load_zone(_level_loader.current_zone, BED_SPAWN)
+	_save_game()
 	await _cartel_dia.reveal()
 	_player.set_controls_enabled(true)
 	_traveling = false
+
+
+func _save_game() -> void:
+	if skip_menus_for_testing:
+		return
+	var data := SaveData.new()
+	data.avatar = avatar
+	data.dia = _day_cycle.current.numero
+	data.resentimiento = _pablo_meters.resentment
+	data.apego = _pablo_meters.attachment
+	_save_system.save_game(data)
 
 
 func _on_level_loaded(level: Node3D, spawn: Transform3D) -> void:
@@ -89,7 +119,7 @@ func _connect_autos(level: Node3D) -> void:
 func _connect_camas(level: Node3D) -> void:
 	for cama: Cama in get_tree().get_nodes_in_group(Cama.GROUP):
 		if level.is_ancestor_of(cama):
-			cama.sleep_requested.connect(_on_sleep_requested)
+			cama.used.connect(_on_bed_used)
 
 
 func _connect_dialogue() -> void:
@@ -118,29 +148,61 @@ func _ride_dialogue(frases: TomiFrases) -> DialogueLine:
 		return line
 	line.text = frases.saludo_al_azar()
 	for zone: ZoneData in _destinations():
-		var choice := DialogueChoice.new()
-		choice.text = zone.nombre
-		choice.tag = StringName(TRAVEL_TAG_PREFIX + zone.id)
-		line.choices.append(choice)
-	var stay := DialogueChoice.new()
-	stay.text = frases.opcion_no_viajar
-	line.choices.append(stay)
+		line.choices.append(_choice(zone.nombre, StringName(TRAVEL_TAG_PREFIX + zone.id)))
+	line.choices.append(_choice(frases.opcion_no_viajar))
 	return line
 
 
+func _on_bed_used(cama: Cama) -> void:
+	if _traveling:
+		return
+	_bed = cama
+	var line := DialogueLine.new()
+	line.text = cama.pregunta
+	if _day_cycle.has_next_day():
+		line.choices.append(_choice(cama.opcion_dormir, BED_SLEEP_TAG))
+	line.choices.append(_choice(cama.opcion_guardar, BED_SAVE_TAG))
+	line.choices.append(_choice(cama.opcion_nada))
+	_dialogue_runner.start(line)
+
+
+func _choice(text: String, tag: StringName = &"") -> DialogueChoice:
+	var choice := DialogueChoice.new()
+	choice.text = text
+	choice.tag = tag
+	return choice
+
+
 func _on_choice_made(tag: StringName) -> void:
-	for zone: ZoneData in zones:
-		if zone != null and tag == StringName(TRAVEL_TAG_PREFIX + zone.id):
-			_chosen_zone = zone
-			return
+	if tag == BED_SLEEP_TAG:
+		_after_dialogue = _sleep
+	elif tag == BED_SAVE_TAG:
+		_after_dialogue = _save_from_bed
+	else:
+		for zone: ZoneData in zones:
+			if zone != null and tag == StringName(TRAVEL_TAG_PREFIX + zone.id):
+				_after_dialogue = _travel.bind(zone)
+				return
 
 
 func _on_dialogue_finished() -> void:
-	if _chosen_zone == null:
+	if not _after_dialogue.is_valid():
 		return
-	var zone := _chosen_zone
-	_chosen_zone = null
-	_travel(zone)
+	var action := _after_dialogue
+	_after_dialogue = Callable()
+	action.call()
+
+
+func _sleep() -> void:
+	_day_cycle.advance()
+	_play_day_card(true)
+
+
+func _save_from_bed() -> void:
+	_save_game()
+	var line := DialogueLine.new()
+	line.text = _bed.aviso_guardado
+	_dialogue_runner.start(line)
 
 
 func _travel(zone: ZoneData) -> void:

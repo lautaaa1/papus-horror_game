@@ -15,7 +15,7 @@ collision_layer = 4
 collision_mask = 0
 monitoring = false
 script = ExtResource("2_interactable")
-prompt_text = "Dormir"
+prompt_text = "Cama"
 
 [node name="Zona" type="CollisionShape3D" parent="Interactable"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)

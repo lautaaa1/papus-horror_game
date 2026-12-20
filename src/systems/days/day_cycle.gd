@@ -19,6 +19,10 @@ func has_next_day() -> bool:
 	return _index < days.size() - 1
 
 
+func set_day(number: int) -> void:
+	_index = clampi(number - 1, 0, days.size() - 1)
+
+
 func advance() -> void:
 	if has_next_day():
 		_index += 1

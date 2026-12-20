@@ -62,9 +62,9 @@ Orden sugerido: T-039 → T-040 → T-041 → T-042 → T-043 → T-044.
 | Ticket | Descripción | Estado |
 |---|---|---|
 | T-039 | Creador de avatar al arrancar: nombre, piel, pelo (estilo y color), ojos, ropa de arriba y de abajo con color, zapatillas, contextura; vista previa 3D | Hecho |
-| T-040 | Sistema de días (1 a 7): qué día es y qué está habilitado (Tomi desde el día 2); se pasa de día durmiendo en la cama y aparece el cartel del día | En revisión |
+| T-040 | Sistema de días (1 a 7): qué día es y qué está habilitado (Tomi desde el día 2); se pasa de día durmiendo en la cama y aparece el cartel del día | Hecho |
 | T-045 | Tareas del día: no se puede dormir hasta terminar lo que hay que hacer ese día | Pendiente |
-| T-041 | Guardado: automático al empezar cada día y manual en la cama (incluye el avatar) | Pendiente |
+| T-041 | Guardado: una sola partida (avatar, día, medidores de Pablo), automático al empezar cada día y manual en la cama ("Dormir" / "Solo guardar"); menú principal con Continuar y Nueva partida | En revisión |
 | T-042 | Día 1, la mudanza: Pablo en el ascensor, la caja y el primer diálogo con decisiones | Pendiente |
 | T-043 | Llamada de Discord a la noche: presentación y primer moño | Pendiente |
 | T-044 | Diálogos de cada amigo en su zona, usando el nombre del avatar | Pendiente |

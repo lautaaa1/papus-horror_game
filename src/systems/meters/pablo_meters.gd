@@ -23,5 +23,11 @@ func apply_choice(tag: StringName) -> void:
 	meters_changed.emit(resentment, attachment)
 
 
+func restore(saved_resentment: int, saved_attachment: int) -> void:
+	resentment = _clamp_to_range(saved_resentment)
+	attachment = _clamp_to_range(saved_attachment)
+	meters_changed.emit(resentment, attachment)
+
+
 func _clamp_to_range(value: int) -> int:
 	return clampi(value, rules.min_value, rules.max_value)
