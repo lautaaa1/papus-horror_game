@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DayData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/systems/days/day_data.gd" id="1_day_data"]
+
+[resource]
+script = ExtResource("1_day_data")
+numero = 4
+titulo = "Moya no contesta"
+uber_habilitado = true

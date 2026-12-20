@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=30 format=3]
 
 [ext_resource type="Script" path="res://src/core/main.gd" id="0_main"]
 [ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="2_player"]
@@ -19,6 +19,16 @@
 [ext_resource type="Resource" path="res://src/systems/travel/zonas/cueva.tres" id="18_zona_cueva"]
 [ext_resource type="Resource" path="res://src/systems/travel/zonas/fabrica_nelson.tres" id="19_zona_fabrica"]
 [ext_resource type="PackedScene" path="res://src/ui/creador_avatar/creador_avatar.tscn" id="20_creador_avatar"]
+[ext_resource type="Script" path="res://src/systems/days/day_cycle.gd" id="21_day_cycle"]
+[ext_resource type="Script" path="res://src/systems/days/day_data.gd" id="22_day_data"]
+[ext_resource type="PackedScene" path="res://src/ui/cartel_dia/cartel_dia.tscn" id="23_cartel_dia"]
+[ext_resource type="Resource" path="res://src/systems/days/dias/dia_1.tres" id="24_dia_1"]
+[ext_resource type="Resource" path="res://src/systems/days/dias/dia_2.tres" id="25_dia_2"]
+[ext_resource type="Resource" path="res://src/systems/days/dias/dia_3.tres" id="26_dia_3"]
+[ext_resource type="Resource" path="res://src/systems/days/dias/dia_4.tres" id="27_dia_4"]
+[ext_resource type="Resource" path="res://src/systems/days/dias/dia_5.tres" id="28_dia_5"]
+[ext_resource type="Resource" path="res://src/systems/days/dias/dia_6.tres" id="29_dia_6"]
+[ext_resource type="Resource" path="res://src/systems/days/dias/dia_7.tres" id="30_dia_7"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("0_main")
@@ -46,3 +56,9 @@ rules = ExtResource("7_meter_rules")
 [node name="Transicion" parent="." instance=ExtResource("14_transicion")]
 
 [node name="CreadorAvatar" parent="." instance=ExtResource("20_creador_avatar")]
+
+[node name="DayCycle" type="Node" parent="."]
+script = ExtResource("21_day_cycle")
+days = Array[ExtResource("22_day_data")]([ExtResource("24_dia_1"), ExtResource("25_dia_2"), ExtResource("26_dia_3"), ExtResource("27_dia_4"), ExtResource("28_dia_5"), ExtResource("29_dia_6"), ExtResource("30_dia_7")])
+
+[node name="CartelDia" parent="." instance=ExtResource("23_cartel_dia")]

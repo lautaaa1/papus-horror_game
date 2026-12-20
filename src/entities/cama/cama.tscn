@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/entities/cama/cama.gd" id="1_cama"]
+[ext_resource type="Script" path="res://src/systems/interaction/interactable.gd" id="2_interactable"]
+
+[sub_resource type="BoxShape3D" id="Shape_cama"]
+size = Vector3(1.4, 0.6, 2)
+
+[node name="Cama" type="Node3D"]
+script = ExtResource("1_cama")
+
+[node name="Interactable" type="Area3D" parent="."]
+unique_name_in_owner = true
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_interactable")
+prompt_text = "Dormir"
+
+[node name="Zona" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("Shape_cama")
