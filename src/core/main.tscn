@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://src/core/main.gd" id="0_main"]
 [ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="2_player"]
@@ -17,11 +17,12 @@
 [ext_resource type="Resource" path="res://src/systems/travel/zonas/cuartel_bomberos.tres" id="16_zona_cuartel"]
 [ext_resource type="Resource" path="res://src/systems/travel/zonas/famaf.tres" id="17_zona_famaf"]
 [ext_resource type="Resource" path="res://src/systems/travel/zonas/cueva.tres" id="18_zona_cueva"]
+[ext_resource type="Resource" path="res://src/systems/travel/zonas/fabrica_nelson.tres" id="19_zona_fabrica"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("0_main")
 start_zone = ExtResource("10_start_zone")
-zones = Array[ExtResource("12_zone_data")]([ExtResource("10_start_zone"), ExtResource("13_zona_prueba"), ExtResource("15_zona_plaza_racing"), ExtResource("16_zona_cuartel"), ExtResource("17_zona_famaf"), ExtResource("18_zona_cueva")])
+zones = Array[ExtResource("12_zone_data")]([ExtResource("10_start_zone"), ExtResource("13_zona_prueba"), ExtResource("15_zona_plaza_racing"), ExtResource("16_zona_cuartel"), ExtResource("17_zona_famaf"), ExtResource("18_zona_cueva"), ExtResource("19_zona_fabrica")])
 
 [node name="LevelLoader" type="Node3D" parent="."]
 script = ExtResource("9_level_loader")

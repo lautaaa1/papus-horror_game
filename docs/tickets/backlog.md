@@ -48,7 +48,7 @@ Cambio del 2026-12-20: antes de seguir con las zonas, T-037 (viaje con Tomi) y d
 | T-030 | Viaje en el Uber: fundido, línea de Tomi y llegada a la `Parada` | Hecho |
 | T-031 | Blockout de Plaza Racing (basada en el Parque del Fútbol) | Hecho |
 | T-032 | Cuartel de bomberos de Dock Sud como el real (galpón, autobomba, guardia, torre de prácticas) | Hecho |
-| T-033 | Blockout de la fábrica de Nelson con el mural del Che | Pendiente |
+| T-033 | Fábrica de Nelson: la Metalúrgica Avellaneda (C. Larralde 1697) como la real, con el mural del Che en la fachada | Hecho |
 | T-034 | La cueva de Sosa: cueva de piedra con el setup adentro y el Golem (Gol rojo sin una rueda, "EL GOLEM :V") afuera | Hecho |
 | T-035 | FaMAF (UNC, Córdoba) como la real, con el banquito (antes UTN) | Hecho |
 | T-036 | Cada amigo en su zona (Pablo, Moya y Tomi ya resueltos; el resto espera en la plaza de las torres) | Pendiente |

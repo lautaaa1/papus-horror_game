@@ -1,30 +1,30 @@
-# T-033: Blockout de la fábrica de Nelson con el mural del Che
+# T-033: Fábrica de Nelson (Metalúrgica Avellaneda)
 
-**Estado:** Pendiente
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-033-fabrica-nelson`
 
 ## Qué
-Nave industrial de unos 30 × 20 m y 8 m de alto, con columnas, máquinas como cajas, la oficina de Nelson y el mural del Che en una pared larga.
+Zona de Mauri: la fábrica de su papá, Nelson, hecha como la Metalúrgica Avellaneda real (Av. Crisólogo Larralde 1697, Sarandí, Street View de agosto 2025), con el mural del Che en la fachada.
 
 ## Para qué / Cuándo
 Zona de Mauri (su padre, Nelson).
 
 ## Cómo
-- Nivel nuevo `src/levels/fabrica_nelson/fabrica_nelson.tscn` con su `WorldEnvironment` y luces.
-- Nave con `CSGCombiner3D` sustractivo; oficina como ambiente con abertura.
-- Mural: `QuadMesh` (o `Decal`) con `assets/textures/murales/che.png`, material sin brillo, apenas separado de la pared para que no parpadee.
-- Luces altas tenues tipo galpón.
-- `Spawns/Parada` en la entrada.
-- `src/systems/travel/zonas/fabrica_nelson.tres` apuntando al nivel.
-- Reglas de blockout de `docs/design/mapa.md` (capa 1, sin texturas salvo que se indique).
+- Nivel `src/levels/fabrica_nelson/fabrica_nelson.tscn` con su `WorldEnvironment`, niebla y luces de galpón (campanas colgantes).
+- Fachada de revoque gris con zócalo de cerámicos y juntas, cornisa, portón beige de chapa con rombos abierto hacia adentro, ventana con reja, portón chico gris, cámara, cartel blanco y verde ("MA METALURGICA AVELLANEDA / TRABAJOS EN INOXIDABLE / CILINDRADO DE CHAPAS") y grafitis (`Label3D`).
+- Mural del Che en la fachada: `QuadMesh` con `assets/textures/murales/che.png` en su proporción original, con recorte de transparencia y separado 2 cm de la pared.
+- Nave (24 × 30 m, 7 m): columnas, cerchas y chapa del techo, puente grúa naranja con aparejo y gancho; cilindradora de tres rodillos, guillotina, plegadora, torno, mesa de soldadura con soldadora, chapas y tubos de inoxidable, cilindros terminados, banco con morsa, manchas de aceite.
+- Oficina de Nelson en el fondo: escritorio, silla, computadora, archivero, biblioratos, calendario y ventana a la nave.
+- Esquina: avenida con línea central y doble amarilla, calle lateral con senda peatonal, cordón y rampa amarillos, postes de madera inclinados con cables, farola; enfrente el galpón de ladrillo de "Planchuelas y Tubos", vecinos a la derecha, árboles y un auto estacionado. Bordes cerrados.
+- `Spawns/Parada` en la vereda frente al portón; auto de Tomi en la avenida. `src/systems/travel/zonas/fabrica_nelson.tres` agregado a `main.zones`.
 
 ## Criterios de aceptación
-- [ ] Con `start_zone` en esta zona, F5 arranca en su `Parada`.
-- [ ] Se recorre la nave y se entra a la oficina.
-- [ ] El mural del Che se ve entero, sin estirarse ni parpadear.
-- [ ] No se atraviesan máquinas ni columnas.
-- [ ] Aparece como destino en el celular.
+- [x] Con `start_zone` en esta zona, F5 arranca en su `Parada`.
+- [x] Se recorre la nave y se entra a la oficina.
+- [x] El mural del Che se ve entero en la fachada, sin estirarse ni parpadear.
+- [x] No se atraviesan máquinas ni columnas.
+- [x] Aparece como destino al hablar con Tomi.
 
 ## Fuera de alcance
 - Máquinas que funcionen, sonido industrial.
