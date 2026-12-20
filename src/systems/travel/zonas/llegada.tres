@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ZoneData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/systems/travel/zone_data.gd" id="1_zone_data"]
+[ext_resource type="PackedScene" path="res://src/levels/llegada/llegada.tscn" id="2_escena"]
+
+[resource]
+script = ExtResource("1_zone_data")
+id = &"llegada"
+nombre = "Llegada"
+escena = ExtResource("2_escena")

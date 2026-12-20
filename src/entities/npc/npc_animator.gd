@@ -24,6 +24,8 @@ const WALK_BLEND_SPEED: float = 4.0
 ## Si tiene cuerpo, camina según su velocidad. Sin cuerpo (vista previa del avatar) solo respira.
 @export var body: CharacterBody3D
 @export var look_at_player: bool = true
+## Sentado manejando: piernas dobladas y brazos al volante.
+@export var sitting: bool = false
 
 @export_group("Respiración")
 @export var breath_speed: float = 1.7
@@ -36,6 +38,8 @@ const WALK_BLEND_SPEED: float = 4.0
 @export_range(0.0, 90.0, 1.0, "suffix:°") var max_yaw: float = 70.0
 @export_range(0.0, 60.0, 1.0, "suffix:°") var max_pitch: float = 25.0
 @export var look_speed: float = 5.0
+## Hasta cuántos grados más allá de max_yaw se da cuenta de que lo estás mirando.
+@export_range(0.0, 90.0, 1.0, "suffix:°") var look_margin: float = 30.0
 
 @export_group("Caminar")
 @export_range(0.05, 1.0, 0.01, "suffix:m/s") var min_walk_speed: float = 0.1
@@ -43,6 +47,13 @@ const WALK_BLEND_SPEED: float = 4.0
 @export_range(0.0, 60.0, 1.0, "suffix:°") var leg_angle: float = 26.0
 @export_range(0.0, 80.0, 1.0, "suffix:°") var knee_angle: float = 38.0
 @export_range(0.0, 60.0, 1.0, "suffix:°") var arm_angle: float = 20.0
+
+@export_group("Sentado")
+@export_range(0.0, 120.0, 1.0, "suffix:°") var sit_thigh_angle: float = 90.0
+@export_range(0.0, 120.0, 1.0, "suffix:°") var sit_knee_angle: float = 80.0
+@export_range(0.0, 120.0, 1.0, "suffix:°") var sit_arm_angle: float = 75.0
+@export_range(0.0, 45.0, 1.0, "suffix:°") var sit_arm_inward: float = 8.0
+@export_range(0.0, 30.0, 1.0, "suffix:°") var sit_lean_back: float = 10.0
 
 var _bone: Dictionary[StringName, int] = {}
 var _base: Dictionary[StringName, Quaternion] = {}
@@ -93,7 +104,7 @@ func _update_look(delta: float) -> void:
 		if to_camera.length() < look_distance:
 			var local := skeleton.global_basis.inverse() * to_camera
 			var yaw := atan2(local.x, local.z)
-			if absf(yaw) < deg_to_rad(max_yaw + 30.0):
+			if absf(yaw) < deg_to_rad(max_yaw + look_margin):
 				target_yaw = clampf(yaw, -deg_to_rad(max_yaw), deg_to_rad(max_yaw))
 				target_pitch = clampf(atan2(local.y, Vector2(local.x, local.z).length()), -deg_to_rad(max_pitch), deg_to_rad(max_pitch))
 	var weight := 1.0 - exp(-look_speed * delta)
@@ -107,16 +118,21 @@ func _apply_pose() -> void:
 	var step := sin(_phase) * _walk_blend
 	var knee_left := maxf(0.0, -cos(_phase)) * _walk_blend
 	var knee_right := maxf(0.0, cos(_phase)) * _walk_blend
-	_rotate(SPINE, Quaternion(Vector3.FORWARD, sway))
+	var sit := 1.0 if sitting else 0.0
+	var thigh := -deg_to_rad(sit_thigh_angle) * sit
+	var knee := deg_to_rad(sit_knee_angle) * sit
+	var arm := Quaternion(Vector3.RIGHT, -deg_to_rad(sit_arm_angle) * sit)
+	var inward := deg_to_rad(sit_arm_inward) * sit
+	_rotate(SPINE, Quaternion(Vector3.RIGHT, -deg_to_rad(sit_lean_back) * sit) * Quaternion(Vector3.FORWARD, sway))
 	_rotate(CHEST, Quaternion(Vector3.RIGHT, breath))
 	_rotate(NECK, _look_rotation(NECK_SHARE))
 	_rotate(HEAD, _look_rotation(1.0 - NECK_SHARE) * Quaternion(Vector3.RIGHT, -breath * 0.5))
-	_rotate(LEFT_UPPER_LEG, Quaternion(Vector3.RIGHT, -step * deg_to_rad(leg_angle)))
-	_rotate(RIGHT_UPPER_LEG, Quaternion(Vector3.RIGHT, step * deg_to_rad(leg_angle)))
-	_rotate(LEFT_LOWER_LEG, Quaternion(Vector3.RIGHT, knee_left * deg_to_rad(knee_angle)))
-	_rotate(RIGHT_LOWER_LEG, Quaternion(Vector3.RIGHT, knee_right * deg_to_rad(knee_angle)))
-	_rotate(LEFT_UPPER_ARM, Quaternion(Vector3.RIGHT, step * deg_to_rad(arm_angle)))
-	_rotate(RIGHT_UPPER_ARM, Quaternion(Vector3.RIGHT, -step * deg_to_rad(arm_angle)))
+	_rotate(LEFT_UPPER_LEG, Quaternion(Vector3.RIGHT, thigh - step * deg_to_rad(leg_angle)))
+	_rotate(RIGHT_UPPER_LEG, Quaternion(Vector3.RIGHT, thigh + step * deg_to_rad(leg_angle)))
+	_rotate(LEFT_LOWER_LEG, Quaternion(Vector3.RIGHT, knee + knee_left * deg_to_rad(knee_angle)))
+	_rotate(RIGHT_LOWER_LEG, Quaternion(Vector3.RIGHT, knee + knee_right * deg_to_rad(knee_angle)))
+	_rotate(LEFT_UPPER_ARM, Quaternion(Vector3.UP, -inward) * arm * Quaternion(Vector3.RIGHT, step * deg_to_rad(arm_angle)))
+	_rotate(RIGHT_UPPER_ARM, Quaternion(Vector3.UP, inward) * arm * Quaternion(Vector3.RIGHT, -step * deg_to_rad(arm_angle)))
 
 
 func _look_rotation(share: float) -> Quaternion:

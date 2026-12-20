@@ -11,6 +11,7 @@ var _controls_enabled: bool = true
 
 @onready var interaction_ray: InteractionRay = %InteractionRay
 @onready var _head: Node3D = %Head
+@onready var _camera: Camera3D = $Head/Camera3D
 
 
 func _ready() -> void:
@@ -46,6 +47,11 @@ func set_controls_enabled(enabled: bool) -> void:
 	_controls_enabled = enabled
 	interaction_ray.set_active(enabled)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if enabled else Input.MOUSE_MODE_VISIBLE
+
+
+
+func make_camera_current() -> void:
+	_camera.make_current()
 
 
 func _look(relative: Vector2) -> void:

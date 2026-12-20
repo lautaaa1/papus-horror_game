@@ -31,10 +31,12 @@
 [ext_resource type="Resource" path="res://src/systems/days/dias/dia_7.tres" id="30_dia_7"]
 [ext_resource type="Script" path="res://src/systems/save/save_system.gd" id="31_save_system"]
 [ext_resource type="PackedScene" path="res://src/ui/menu_principal/menu_principal.tscn" id="32_menu_principal"]
+[ext_resource type="Resource" path="res://src/systems/travel/zonas/llegada.tres" id="33_zona_llegada"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("0_main")
 start_zone = ExtResource("10_start_zone")
+arrival_zone = ExtResource("33_zona_llegada")
 zones = Array[ExtResource("12_zone_data")]([ExtResource("10_start_zone"), ExtResource("13_zona_prueba"), ExtResource("15_zona_plaza_racing"), ExtResource("16_zona_cuartel"), ExtResource("17_zona_famaf"), ExtResource("18_zona_cueva"), ExtResource("19_zona_fabrica")])
 
 [node name="LevelLoader" type="Node3D" parent="."]

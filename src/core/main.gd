@@ -2,6 +2,8 @@ extends Node3D
 
 @export var start_zone: ZoneData
 @export var zones: Array[ZoneData] = []
+## Cinemática de la partida nueva: Tomi te trae en el auto.
+@export var arrival_zone: ZoneData
 ## Para probar zonas: arranca directo, sin menú ni creador de avatar, y no guarda.
 @export var skip_menus_for_testing: bool = false
 
@@ -9,12 +11,16 @@ const TRAVEL_TAG_PREFIX: String = "viaje_"
 const BED_SPAWN: StringName = &"Cama"
 const BED_SLEEP_TAG: StringName = &"cama_dormir"
 const BED_SAVE_TAG: StringName = &"cama_guardar"
+const ARRIVAL_SPAWN: StringName = &"Parada"
+const NAME_TOKEN: String = "{nombre}"
 
 var avatar: AvatarData = AvatarData.new()
 
 var _traveling: bool = false
 var _after_dialogue: Callable = Callable()
 var _bed: Cama = null
+var _level: Node3D = null
+var _in_arrival: bool = false
 
 @onready var _level_loader: LevelLoader = $LevelLoader
 @onready var _player: Player = $Player
@@ -70,7 +76,39 @@ func _on_new_game_requested() -> void:
 func _on_avatar_confirmed(data: AvatarData) -> void:
 	avatar = data
 	_creador_avatar.close()
-	_play_day_card(false)
+	_play_arrival()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _in_arrival and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_dialogue_runner.stop()
+
+
+func _play_arrival() -> void:
+	_traveling = true
+	_player.set_controls_enabled(false)
+	var day := _day_cycle.current
+	await _cartel_dia.cover(day.numero, day.titulo)
+	_level_loader.load_zone(arrival_zone)
+	var llegada := _level as Llegada
+	llegada.start()
+	await _cartel_dia.reveal()
+	_in_arrival = true
+	_after_dialogue = _finish_arrival
+	_dialogue_runner.start(llegada.dialogue)
+
+
+func _finish_arrival() -> void:
+	_in_arrival = false
+	_player.set_controls_enabled(false)
+	await _transicion.cover(start_zone.nombre)
+	_level_loader.load_zone(start_zone, ARRIVAL_SPAWN)
+	_player.make_camera_current()
+	_save_game()
+	await _transicion.reveal()
+	_player.set_controls_enabled(true)
+	_traveling = false
 
 
 func _play_day_card(wake_up_in_bed: bool) -> void:
@@ -98,6 +136,7 @@ func _save_game() -> void:
 
 
 func _on_level_loaded(level: Node3D, spawn: Transform3D) -> void:
+	_level = level
 	_player.global_transform = spawn
 	_connect_npcs(level)
 	_connect_autos(level)
@@ -125,13 +164,25 @@ func _connect_camas(level: Node3D) -> void:
 func _connect_dialogue() -> void:
 	_dialogue_runner.dialogue_started.connect(_player.set_controls_enabled.bind(false))
 	_dialogue_runner.dialogue_finished.connect(_player.set_controls_enabled.bind(true))
-	_dialogue_runner.line_shown.connect(_dialogue_box.show_line)
+	_dialogue_runner.line_shown.connect(_show_line)
 	_dialogue_runner.dialogue_finished.connect(_dialogue_box.close)
 	_dialogue_box.advance_requested.connect(_dialogue_runner.advance)
 	_dialogue_box.choice_selected.connect(_dialogue_runner.choose)
 	_dialogue_runner.choice_made.connect(_pablo_meters.apply_choice)
 	_dialogue_runner.choice_made.connect(_on_choice_made)
 	_dialogue_runner.dialogue_finished.connect(_on_dialogue_finished)
+
+
+func _show_line(line: DialogueLine) -> void:
+	if _in_arrival:
+		(_level as Llegada).look_at_driver(line.speaker == "Tomi")
+	if not (NAME_TOKEN in line.speaker or NAME_TOKEN in line.text):
+		_dialogue_box.show_line(line)
+		return
+	var shown := line.duplicate() as DialogueLine
+	shown.speaker = line.speaker.replace(NAME_TOKEN, avatar.nombre)
+	shown.text = line.text.replace(NAME_TOKEN, avatar.nombre)
+	_dialogue_box.show_line(shown)
 
 
 func _on_ride_requested(frases: TomiFrases) -> void:

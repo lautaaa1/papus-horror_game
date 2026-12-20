@@ -1,0 +1,126 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="Despues8"]
+script = ExtResource("1_line")
+speaker = "Tomi"
+text = "Llegamos. Las torres."
+
+[sub_resource type="Resource" id="Despues7"]
+script = ExtResource("1_line")
+speaker = "Tomi"
+text = "Ya vas a conocer. En las torres hay unos pibes medio... bueno. Ya vas a ver."
+next = SubResource("Despues8")
+
+[sub_resource type="Resource" id="Despues6"]
+script = ExtResource("1_line")
+speaker = "{nombre}"
+text = "Jaja, tranqui. Si no conozco a nadie acá todavía."
+next = SubResource("Despues7")
+
+[sub_resource type="Resource" id="Despues5"]
+script = ExtResource("1_line")
+speaker = "Tomi"
+text = "No le digas nada, ¿eh, papu?"
+next = SubResource("Despues6")
+
+[sub_resource type="Resource" id="Despues4"]
+script = ExtResource("1_line")
+speaker = "Tomi"
+text = "Se lo saqué. Si se entera que lo uso para Uber me mata."
+next = SubResource("Despues5")
+
+[sub_resource type="Resource" id="Despues3"]
+script = ExtResource("1_line")
+speaker = "Tomi"
+text = "...Es de mi vieja. La Celia."
+next = SubResource("Despues4")
+
+[sub_resource type="Resource" id="Despues2"]
+script = ExtResource("1_line")
+speaker = "{nombre}"
+text = "¿El auto es tuyo?"
+next = SubResource("Despues3")
+
+[sub_resource type="Resource" id="Despues1"]
+script = ExtResource("1_line")
+speaker = "Tomi"
+text = "Un par de meses. Acá en Buenos Aires hay más viajes... y se paga mejor."
+next = SubResource("Despues2")
+
+[sub_resource type="Resource" id="Despues0"]
+script = ExtResource("1_line")
+speaker = "{nombre}"
+text = "¿Y vos hace mucho que hacés Uber?"
+next = SubResource("Despues1")
+
+[sub_resource type="Resource" id="Respuesta0"]
+script = ExtResource("1_line")
+speaker = "Tomi"
+text = "Está bien. Kiosco es tranqui... ves pasar a todo el barrio."
+next = SubResource("Despues0")
+
+[sub_resource type="Resource" id="Opcion0"]
+script = ExtResource("2_choice")
+text = "Algo tranqui. Un kiosco o algo así."
+next = SubResource("Respuesta0")
+
+[sub_resource type="Resource" id="Respuesta1"]
+script = ExtResource("1_line")
+speaker = "Tomi"
+text = "Ah, mirá. Tranqui eso... nadie se muere vendiendo jeans."
+next = SubResource("Despues0")
+
+[sub_resource type="Resource" id="Opcion1"]
+script = ExtResource("2_choice")
+text = "Vender jeans en algún local, qué sé yo."
+next = SubResource("Respuesta1")
+
+[sub_resource type="Resource" id="Pregunta"]
+script = ExtResource("1_line")
+speaker = "Tomi"
+text = "¿Y acá qué vas a hacer?"
+choices = Array[ExtResource("2_choice")]([SubResource("Opcion0"), SubResource("Opcion1")])
+
+[sub_resource type="Resource" id="Antes6"]
+script = ExtResource("1_line")
+speaker = "Tomi"
+text = "Ah... qué garrón."
+next = SubResource("Pregunta")
+
+[sub_resource type="Resource" id="Antes5"]
+script = ExtResource("1_line")
+speaker = "{nombre}"
+text = "De Córdoba. Allá no había laburo, nada. Mandaba currículums y ni me contestaban."
+next = SubResource("Antes6")
+
+[sub_resource type="Resource" id="Antes4"]
+script = ExtResource("1_line")
+speaker = "Tomi"
+text = "¿Y vos... de dónde venís?"
+next = SubResource("Antes5")
+
+[sub_resource type="Resource" id="Antes3"]
+script = ExtResource("1_line")
+speaker = "Tomi"
+text = "Nah, tranqui. Es laburo."
+next = SubResource("Antes4")
+
+[sub_resource type="Resource" id="Antes2"]
+script = ExtResource("1_line")
+speaker = "{nombre}"
+text = "Gracias por traerme, en serio. Con todas las cajas no sabía cómo hacer."
+next = SubResource("Antes3")
+
+[sub_resource type="Resource" id="Antes1"]
+script = ExtResource("1_line")
+speaker = "Tomi"
+text = "Bueno... ya casi estamos. Dock Sud."
+next = SubResource("Antes2")
+
+[resource]
+script = ExtResource("1_line")
+speaker = "Tomi"
+text = "..."
+next = SubResource("Antes1")

@@ -1,0 +1,4877 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/levels/llegada/llegada.gd" id="1_llegada"]
+[ext_resource type="Resource" path="res://assets/dialogos/tomi/llegada.tres" id="2_dialogo"]
+[ext_resource type="PackedScene" path="res://src/entities/npc/npc.tscn" id="3_npc"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/tomi.png" id="4_textura_tomi"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
+sky_top_color = Color(0.01, 0.012, 0.03, 1)
+sky_horizon_color = Color(0.08, 0.06, 0.08, 1)
+ground_bottom_color = Color(0.01, 0.01, 0.01, 1)
+ground_horizon_color = Color(0.08, 0.06, 0.08, 1)
+sky_energy_multiplier = 0.4
+
+[sub_resource type="Sky" id="Sky_noche"]
+sky_material = SubResource("SkyMat_noche")
+
+[sub_resource type="Environment" id="Environment_llegada"]
+background_mode = 2
+sky = SubResource("Sky_noche")
+ambient_light_source = 2
+ambient_light_color = Color(0.25, 0.25, 0.3, 1)
+ambient_light_energy = 0.2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.04, 0.035, 0.05, 1)
+fog_depth_begin = 15.0
+fog_depth_end = 90.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_calle"]
+albedo_color = Color(0.12, 0.12, 0.13, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_vereda"]
+albedo_color = Color(0.38, 0.37, 0.35, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_linea"]
+albedo_color = Color(0.85, 0.85, 0.8, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_amarilla"]
+albedo_color = Color(0.8, 0.65, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_edificio_a"]
+albedo_color = Color(0.4, 0.38, 0.36, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_edificio_b"]
+albedo_color = Color(0.45, 0.3, 0.22, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_edificio_c"]
+albedo_color = Color(0.55, 0.53, 0.48, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_ventana"]
+albedo_color = Color(0.05, 0.06, 0.08, 1)
+metallic = 0.3
+roughness = 0.15
+
+[sub_resource type="StandardMaterial3D" id="Mat_ventana_luz"]
+albedo_color = Color(0.9, 0.75, 0.45, 1)
+emission_enabled = true
+emission = Color(1, 0.8, 0.45, 1)
+emission_energy_multiplier = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_poste"]
+albedo_color = Color(0.4, 0.41, 0.42, 1)
+metallic = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_lampara"]
+albedo_color = Color(1, 0.8, 0.5, 1)
+emission_enabled = true
+emission = Color(1, 0.75, 0.4, 1)
+emission_energy_multiplier = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_rojo"]
+albedo_color = Color(0.75, 0.06, 0.05, 1)
+metallic = 0.4
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_tablero"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_tapizado"]
+albedo_color = Color(0.18, 0.18, 0.2, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_techo"]
+albedo_color = Color(0.55, 0.54, 0.5, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_cromado"]
+albedo_color = Color(0.6, 0.62, 0.65, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_tablero_luz"]
+albedo_color = Color(0.3, 0.8, 1, 1)
+emission_enabled = true
+emission = Color(0.2, 0.6, 1, 1)
+emission_energy_multiplier = 1.2
+
+[node name="Llegada" type="Node3D"]
+script = ExtResource("1_llegada")
+dialogue = ExtResource("2_dialogo")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_llegada")
+
+[node name="Luna" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866, -0.3214, 0.383, 0, 0.766, 0.6428, -0.5, 0.5567, -0.6634, 0, 0, 0)
+light_color = Color(0.55, 0.6, 0.8, 1)
+light_energy = 0.15
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 40)
+
+[node name="Avenida" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Asfalto" type="CSGBox3D" parent="Avenida"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, -470)
+size = Vector3(12, 0.2, 1060)
+material = SubResource("Mat_calle")
+
+[node name="VeredaIzq" type="CSGBox3D" parent="Avenida"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -0.04, -470)
+size = Vector3(4, 0.32, 1060)
+material = SubResource("Mat_vereda")
+
+[node name="VeredaDer" type="CSGBox3D" parent="Avenida"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.04, -470)
+size = Vector3(4, 0.32, 1060)
+material = SubResource("Mat_vereda")
+
+[node name="Marcas" type="CSGCombiner3D" parent="."]
+
+[node name="DobleAmarilla" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0075, -470)
+size = Vector3(0.3, 0.005, 1060)
+material = SubResource("Mat_amarilla")
+
+[node name="Linea0_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, 58.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea0_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, 58.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea1_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, 49.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea1_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, 49.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea2_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, 40.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea2_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, 40.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea3_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, 31.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea3_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, 31.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea4_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, 22.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea4_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, 22.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea5_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, 13.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea5_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, 13.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea6_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, 4.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea6_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, 4.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea7_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -4.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea7_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -4.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea8_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -13.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea8_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -13.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea9_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -22.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea9_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -22.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea10_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -31.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea10_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -31.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea11_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -40.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea11_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -40.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea12_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -49.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea12_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -49.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea13_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -58.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea13_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -58.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea14_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -67.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea14_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -67.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea15_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -76.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea15_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -76.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea16_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -85.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea16_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -85.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea17_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -94.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea17_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -94.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea18_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -103.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea18_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -103.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea19_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -112.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea19_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -112.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea20_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -121.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea20_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -121.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea21_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -130.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea21_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -130.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea22_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -139.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea22_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -139.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea23_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -148.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea23_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -148.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea24_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -157.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea24_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -157.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea25_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -166.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea25_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -166.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea26_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -175.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea26_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -175.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea27_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -184.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea27_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -184.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea28_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -193.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea28_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -193.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea29_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -202.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea29_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -202.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea30_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -211.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea30_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -211.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea31_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -220.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea31_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -220.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea32_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -229.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea32_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -229.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea33_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -238.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea33_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -238.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea34_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -247.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea34_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -247.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea35_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -256.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea35_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -256.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea36_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -265.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea36_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -265.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea37_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -274.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea37_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -274.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea38_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -283.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea38_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -283.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea39_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -292.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea39_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -292.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea40_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -301.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea40_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -301.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea41_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -310.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea41_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -310.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea42_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -319.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea42_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -319.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea43_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -328.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea43_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -328.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea44_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -337.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea44_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -337.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea45_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -346.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea45_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -346.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea46_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -355.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea46_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -355.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea47_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -364.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea47_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -364.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea48_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -373.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea48_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -373.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea49_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -382.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea49_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -382.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea50_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -391.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea50_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -391.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea51_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -400.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea51_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -400.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea52_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -409.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea52_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -409.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea53_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -418.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea53_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -418.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea54_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -427.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea54_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -427.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea55_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -436.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea55_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -436.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea56_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -445.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea56_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -445.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea57_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -454.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea57_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -454.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea58_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -463.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea58_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -463.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea59_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -472.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea59_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -472.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea60_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -481.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea60_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -481.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea61_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -490.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea61_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -490.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea62_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -499.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea62_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -499.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea63_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -508.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea63_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -508.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea64_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -517.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea64_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -517.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea65_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -526.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea65_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -526.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea66_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -535.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea66_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -535.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea67_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -544.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea67_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -544.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea68_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -553.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea68_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -553.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea69_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -562.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea69_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -562.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea70_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -571.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea70_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -571.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea71_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -580.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea71_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -580.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea72_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -589.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea72_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -589.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea73_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -598.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea73_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -598.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea74_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -607.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea74_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -607.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea75_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -616.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea75_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -616.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea76_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -625.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea76_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -625.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea77_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -634.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea77_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -634.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea78_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -643.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea78_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -643.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea79_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -652.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea79_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -652.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea80_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -661.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea80_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -661.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea81_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -670.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea81_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -670.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea82_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -679.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea82_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -679.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea83_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -688.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea83_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -688.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea84_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -697.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea84_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -697.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea85_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -706.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea85_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -706.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea86_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -715.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea86_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -715.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea87_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -724.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea87_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -724.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea88_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -733.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea88_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -733.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea89_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -742.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea89_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -742.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea90_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -751.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea90_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -751.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea91_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -760.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea91_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -760.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea92_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -769.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea92_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -769.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea93_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -778.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea93_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -778.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea94_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -787.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea94_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -787.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea95_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -796.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea95_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -796.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea96_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -805.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea96_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -805.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea97_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -814.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea97_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -814.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea98_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -823.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea98_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -823.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea99_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -832.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea99_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -832.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea100_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -841.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea100_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -841.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea101_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -850.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea101_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -850.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea102_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -859.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea102_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -859.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea103_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -868.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea103_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -868.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea104_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -877.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea104_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -877.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea105_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -886.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea105_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -886.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea106_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -895.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea106_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -895.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea107_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -904.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea107_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -904.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea108_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -913.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea108_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -913.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea109_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -922.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea109_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -922.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea110_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -931.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea110_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -931.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea111_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -940.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea111_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -940.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea112_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -949.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea112_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -949.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea113_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -958.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea113_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -958.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea114_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -967.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea114_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -967.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea115_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -976.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea115_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -976.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea116_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -985.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea116_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -985.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea117_-3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.0075, -994.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Linea117_3" type="CSGBox3D" parent="Marcas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.0075, -994.5)
+size = Vector3(0.12, 0.005, 3)
+material = SubResource("Mat_linea")
+
+[node name="Edificios" type="CSGCombiner3D" parent="."]
+
+[node name="Ventanas" type="CSGCombiner3D" parent="."]
+
+[node name="Edificio0" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.6609, 3.5, 55.5926)
+size = Vector3(11.3218, 7, 8.8148)
+material = SubResource("Mat_edificio_c")
+
+[node name="V0_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, 54.75)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio1" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.0019, 1.75, 47.4628)
+size = Vector3(8.0038, 3.5, 6.1893)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio2" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.7027, 3.25, 38.0916)
+size = Vector3(11.4054, 6.5, 12.5257)
+material = SubResource("Mat_edificio_a")
+
+[node name="V2_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, 42.6044)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V2_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, 42.6044)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio3" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2857, 4.75, 26.9309)
+size = Vector3(12.5714, 9.5, 8.7353)
+material = SubResource("Mat_edificio_a")
+
+[node name="V3_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, 26.0486)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V3_2_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 7.6, 29.5486)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio4" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9464, 1.75, 15.5489)
+size = Vector3(11.8929, 3.5, 12.5039)
+material = SubResource("Mat_edificio_a")
+
+[node name="V4_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, 13.0508)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio5" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.0591, 4.75, 2.0884)
+size = Vector3(10.1183, 9.5, 12.1846)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio6" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.819, 2.25, -10.4985)
+size = Vector3(11.6381, 4.5, 10.1552)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio7" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.4476, 4.75, -21.3699)
+size = Vector3(8.8952, 9.5, 10.8282)
+material = SubResource("Mat_edificio_a")
+
+[node name="V7_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -17.7058)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio8" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.6976, 3.25, -31.2944)
+size = Vector3(13.3952, 6.5, 6.2655)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio9" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4886, 3.25, -40.9676)
+size = Vector3(12.9772, 6.5, 11.6655)
+material = SubResource("Mat_edificio_c")
+
+[node name="V9_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -36.8848)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V9_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -43.8848)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio10" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1913, 2.25, -51.6933)
+size = Vector3(12.3825, 4.5, 7.023)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio11" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.2422, 1.75, -58.6069)
+size = Vector3(10.4844, 3.5, 6.0036)
+material = SubResource("Mat_edificio_b")
+
+[node name="V11_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -57.3551)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio12" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5067, 4.75, -65.396)
+size = Vector3(13.0134, 9.5, 7.4494)
+material = SubResource("Mat_edificio_a")
+
+[node name="V12_2_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 7.6, -63.4213)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V12_2_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 7.6, -66.9213)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio13" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9066, 3.25, -77.0618)
+size = Vector3(11.8131, 6.5, 13.3749)
+material = SubResource("Mat_edificio_a")
+
+[node name="V13_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -75.6243)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V13_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -79.1243)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V13_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -72.1243)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V13_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -75.6243)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V13_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -79.1243)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio14" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.6047, 6.25, -88.5275)
+size = Vector3(11.2093, 12.5, 7.9129)
+material = SubResource("Mat_edificio_c")
+
+[node name="V14_3_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 10.6, -86.321)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V14_3_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 10.6, -89.821)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio15" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5329, 4.75, -99.7368)
+size = Vector3(13.0658, 9.5, 13.2529)
+material = SubResource("Mat_edificio_b")
+
+[node name="V15_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -98.3604)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V15_2_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 7.6, -94.8604)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio16" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.3512, 3.25, -113.9392)
+size = Vector3(12.7025, 6.5, 12.2529)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio17" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9141, 3.25, -127.8309)
+size = Vector3(11.8282, 6.5, 13.5176)
+material = SubResource("Mat_edificio_c")
+
+[node name="V17_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -122.8221)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V17_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -129.8221)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio18" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1673, 1.75, -139.9153)
+size = Vector3(12.3345, 3.5, 9.8615)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio19" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.7354, 3.25, -150.893)
+size = Vector3(11.4708, 6.5, 10.2973)
+material = SubResource("Mat_edificio_b")
+
+[node name="V19_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -147.4944)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio20" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.2152, 3.25, -160.918)
+size = Vector3(10.4305, 6.5, 6.8214)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio21" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2319, 4.75, -171.2245)
+size = Vector3(12.4639, 9.5, 13.465)
+material = SubResource("Mat_edificio_b")
+
+[node name="V21_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -166.242)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V21_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -173.242)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio22" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.9524, 3.5, -183.3816)
+size = Vector3(9.9047, 7, 8.3961)
+material = SubResource("Mat_edificio_c")
+
+[node name="V22_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -180.9336)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V22_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -180.9336)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio23" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8819, 3.25, -193.0173)
+size = Vector3(9.7638, 6.5, 9.503)
+material = SubResource("Mat_edificio_b")
+
+[node name="V23_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -190.0158)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V23_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -193.5158)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio24" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.939, 3.25, -203.4017)
+size = Vector3(9.8779, 6.5, 10.5621)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio25" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.6749, 4.75, -216.3875)
+size = Vector3(11.3499, 9.5, 13.3399)
+material = SubResource("Mat_edificio_c")
+
+[node name="V25_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -218.4675)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V25_2_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 7.6, -211.4675)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio26" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2184, 6.25, -229.1521)
+size = Vector3(8.4367, 12.5, 10.9956)
+material = SubResource("Mat_edificio_b")
+
+[node name="V26_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -225.4043)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V26_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -228.9043)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V26_2_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 7.6, -225.4043)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V26_3_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 10.6, -232.4043)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio27" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.486, 4.75, -240.5507)
+size = Vector3(12.9719, 9.5, 9.8064)
+material = SubResource("Mat_edificio_b")
+
+[node name="V27_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -240.8975)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V27_2_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 7.6, -240.8975)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio28" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9498, 3.25, -253.7632)
+size = Vector3(11.8996, 6.5, 13.7732)
+material = SubResource("Mat_edificio_a")
+
+[node name="V28_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -255.6266)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio29" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5234, 2.25, -266.6153)
+size = Vector3(11.0468, 4.5, 10.1264)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio30" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.1873, 4.75, -275.8836)
+size = Vector3(8.3747, 9.5, 6.9099)
+material = SubResource("Mat_edificio_c")
+
+[node name="V30_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -274.1786)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio31" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.8272, 3.5, -285.4061)
+size = Vector3(11.6543, 7, 10.7129)
+material = SubResource("Mat_edificio_c")
+
+[node name="V31_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -285.2996)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V31_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -288.7996)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio32" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5449, 2.25, -295.7623)
+size = Vector3(11.0899, 4.5, 7.4658)
+material = SubResource("Mat_edificio_c")
+
+[node name="V32_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -293.7794)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V32_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -297.2794)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio33" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.8853, 1.75, -306.8279)
+size = Vector3(13.7707, 3.5, 12.8981)
+material = SubResource("Mat_edificio_b")
+
+[node name="V33_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -305.6288)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio34" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.1074, 1.75, -319.9956)
+size = Vector3(8.2147, 3.5, 11.1314)
+material = SubResource("Mat_edificio_c")
+
+[node name="V34_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -316.1799)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio35" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.8156, 6.25, -332.8869)
+size = Vector3(13.6311, 12.5, 12.1499)
+material = SubResource("Mat_edificio_b")
+
+[node name="V35_3_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 10.6, -332.0619)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio36" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.3173, 1.75, -344.5754)
+size = Vector3(10.6346, 3.5, 9.4282)
+material = SubResource("Mat_edificio_c")
+
+[node name="V36_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -341.6113)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio37" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.9261, 3.25, -356.5903)
+size = Vector3(13.8523, 6.5, 13.29)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio38" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.8821, 2.25, -370.1037)
+size = Vector3(11.7641, 4.5, 13.3782)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio39" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5131, 6.25, -381.2443)
+size = Vector3(13.0262, 12.5, 6.5807)
+material = SubResource("Mat_edificio_c")
+
+[node name="V39_3_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 10.6, -379.704)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio40" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.1081, 2.25, -388.8206)
+size = Vector3(10.2163, 4.5, 7.5378)
+material = SubResource("Mat_edificio_b")
+
+[node name="V40_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -386.8017)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio41" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.8079, 3.25, -399.6996)
+size = Vector3(11.6158, 6.5, 12.3716)
+material = SubResource("Mat_edificio_b")
+
+[node name="V41_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -402.2638)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio42" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6892, 3.5, -412.4906)
+size = Vector3(9.3784, 7, 11.5156)
+material = SubResource("Mat_edificio_b")
+
+[node name="V42_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -408.4828)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V42_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -411.9828)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V42_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -415.4828)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio43" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.017, 6.25, -426.1699)
+size = Vector3(10.034, 12.5, 12.9391)
+material = SubResource("Mat_edificio_a")
+
+[node name="V43_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -424.9504)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V43_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -421.4504)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V43_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -424.9504)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V43_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -428.4504)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V43_3_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 10.6, -421.4504)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V43_3_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 10.6, -428.4504)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio44" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.7494, 3.5, -438.5688)
+size = Vector3(13.4987, 7, 10.2584)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio45" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.0342, 4.75, -450.43)
+size = Vector3(10.0683, 9.5, 12.4875)
+material = SubResource("Mat_edificio_a")
+
+[node name="V45_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -445.9362)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V45_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -452.9362)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V45_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -445.9362)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V45_2_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 7.6, -449.4362)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio46" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5729, 3.5, -463.3199)
+size = Vector3(9.1458, 7, 13.1445)
+material = SubResource("Mat_edificio_b")
+
+[node name="V46_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -461.9976)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V46_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -465.4976)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio47" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.7504, 4.75, -475.039)
+size = Vector3(13.5008, 9.5, 8.4895)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio48" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5293, 3.5, -486.5244)
+size = Vector3(9.0585, 7, 11.6664)
+material = SubResource("Mat_edificio_a")
+
+[node name="V48_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -482.4412)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V48_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -485.9412)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio49" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1213, 3.5, -497.1789)
+size = Vector3(12.2425, 7, 9.3835)
+material = SubResource("Mat_edificio_c")
+
+[node name="V49_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -497.7371)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio50" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.7879, 3.5, -508.3044)
+size = Vector3(9.5758, 7, 10.3111)
+material = SubResource("Mat_edificio_c")
+
+[node name="V50_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -504.8988)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V50_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -508.3988)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V50_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -504.8988)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio51" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.3679, 2.25, -520.2832)
+size = Vector3(8.7358, 4.5, 13.2617)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio52" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.8909, 6.25, -532.4914)
+size = Vector3(13.7819, 12.5, 9.3465)
+material = SubResource("Mat_edificio_c")
+
+[node name="V52_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -529.5681)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio53" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.8502, 3.25, -542.0436)
+size = Vector3(11.7004, 6.5, 7.2121)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio54" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.0384, 2.25, -551.8374)
+size = Vector3(8.0768, 4.5, 9.5977)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio55" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.1834, 3.25, -561.4062)
+size = Vector3(10.3668, 6.5, 8.4151)
+material = SubResource("Mat_edificio_b")
+
+[node name="V55_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -558.9486)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio56" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.3229, 6.25, -572.2937)
+size = Vector3(8.6459, 12.5, 13.056)
+material = SubResource("Mat_edificio_a")
+
+[node name="V56_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -574.5157)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V56_2_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 7.6, -571.0157)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio57" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.2262, 3.25, -585.8153)
+size = Vector3(10.4525, 6.5, 13.5446)
+material = SubResource("Mat_edificio_a")
+
+[node name="V57_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -580.793)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V57_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -580.793)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio58" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2981, 6.25, -597.5668)
+size = Vector3(12.5962, 12.5, 7.9656)
+material = SubResource("Mat_edificio_b")
+
+[node name="V58_3_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 10.6, -595.334)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio59" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9166, 3.25, -609.0508)
+size = Vector3(11.8332, 6.5, 12.652)
+material = SubResource("Mat_edificio_c")
+
+[node name="V59_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -611.4748)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V59_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -604.4748)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio60" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.7034, 6.25, -621.0699)
+size = Vector3(13.4069, 12.5, 10.8703)
+material = SubResource("Mat_edificio_a")
+
+[node name="V60_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -620.8847)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V60_2_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 7.6, -624.3847)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio61" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.1685, 4.75, -631.34)
+size = Vector3(10.337, 9.5, 7.6661)
+material = SubResource("Mat_edificio_a")
+
+[node name="V61_2_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 7.6, -629.257)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio62" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.709, 3.25, -641.8821)
+size = Vector3(11.418, 6.5, 11.5923)
+material = SubResource("Mat_edificio_c")
+
+[node name="V62_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -637.8359)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V62_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -641.3359)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio63" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.822, 3.25, -655.6385)
+size = Vector3(9.6439, 6.5, 13.2745)
+material = SubResource("Mat_edificio_b")
+
+[node name="V63_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -650.7512)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V63_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -654.2512)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio64" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9632, 1.75, -667.5455)
+size = Vector3(11.9264, 3.5, 9.054)
+material = SubResource("Mat_edificio_c")
+
+[node name="V64_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -664.7685)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio65" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2533, 3.5, -676.4053)
+size = Vector3(12.5066, 7, 7.7626)
+material = SubResource("Mat_edificio_a")
+
+[node name="V65_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -674.274)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio66" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.1217, 3.25, -685.7971)
+size = Vector3(10.2434, 6.5, 9.3543)
+material = SubResource("Mat_edificio_a")
+
+[node name="V66_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -682.87)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V66_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -682.87)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V66_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -686.37)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio67" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.0669, 4.75, -696.2614)
+size = Vector3(12.1337, 9.5, 11.3145)
+material = SubResource("Mat_edificio_b")
+
+[node name="V67_2_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 7.6, -699.3542)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio68" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.456, 4.75, -706.4856)
+size = Vector3(10.9121, 9.5, 7.7621)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio69" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5682, 2.25, -717.8008)
+size = Vector3(9.1364, 4.5, 12.9662)
+material = SubResource("Mat_edificio_a")
+
+[node name="V69_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -713.0677)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio70" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.8272, 6.25, -731.0553)
+size = Vector3(11.6544, 12.5, 10.8456)
+material = SubResource("Mat_edificio_a")
+
+[node name="V70_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -734.3825)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V70_2_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 7.6, -734.3825)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V70_3_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 10.6, -734.3825)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio71" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8828, 3.5, -744.6624)
+size = Vector3(9.7656, 7, 13.4376)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio72" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5503, 6.25, -758.0107)
+size = Vector3(13.1006, 12.5, 12.608)
+material = SubResource("Mat_edificio_b")
+
+[node name="V72_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -753.4566)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V72_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -756.9566)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V72_2_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 7.6, -756.9566)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio73" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.7667, 4.75, -769.3886)
+size = Vector3(13.5334, 9.5, 9.3264)
+material = SubResource("Mat_edificio_b")
+
+[node name="V73_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -766.4754)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V73_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -769.9754)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio74" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5965, 3.5, -779.0305)
+size = Vector3(11.193, 7, 9.2138)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio75" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8268, 2.25, -791.4286)
+size = Vector3(9.6537, 4.5, 13.8156)
+material = SubResource("Mat_edificio_b")
+
+[node name="V75_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -786.2708)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio76" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.7661, 3.5, -805.0697)
+size = Vector3(9.5323, 7, 11.9406)
+material = SubResource("Mat_edificio_c")
+
+[node name="V76_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -800.8494)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V76_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -804.3494)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V76_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -804.3494)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio77" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.8055, 6.25, -817.3544)
+size = Vector3(13.611, 12.5, 11.8954)
+material = SubResource("Mat_edificio_c")
+
+[node name="V77_2_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 7.6, -813.1568)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio78" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.6153, 1.75, -830.7934)
+size = Vector3(13.2306, 3.5, 11.988)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio79" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.8415, 4.75, -844.403)
+size = Vector3(11.6831, 9.5, 12.4816)
+material = SubResource("Mat_edificio_b")
+
+[node name="V79_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -839.9122)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V79_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -846.9122)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio80" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1351, 2.25, -858.2587)
+size = Vector3(12.2702, 4.5, 12.9151)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio81" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.7477, 3.25, -872.4048)
+size = Vector3(13.4955, 6.5, 12.4797)
+material = SubResource("Mat_edificio_c")
+
+[node name="V81_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -871.415)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V81_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -874.915)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio82" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.9767, 2.25, -884.2045)
+size = Vector3(13.9533, 4.5, 9.2115)
+material = SubResource("Mat_edificio_a")
+
+[node name="V82_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -881.3488)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V82_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -884.8488)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio83" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.1984, 3.25, -893.8933)
+size = Vector3(12.3968, 6.5, 9.2207)
+material = SubResource("Mat_edificio_c")
+
+[node name="V83_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -891.0329)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V83_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -894.5329)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V83_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -891.0329)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio84" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4997, 3.25, -904.0773)
+size = Vector3(12.9995, 6.5, 8.4483)
+material = SubResource("Mat_edificio_a")
+
+[node name="V84_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -901.6031)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio85" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.9779, 1.75, -915.7535)
+size = Vector3(11.9557, 3.5, 12.6801)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio86" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6726, 4.75, -926.8514)
+size = Vector3(9.3452, 9.5, 9.0766)
+material = SubResource("Mat_edificio_c")
+
+[node name="V86_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -927.5631)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio87" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2693, 2.25, -937.2508)
+size = Vector3(8.5387, 4.5, 9.0247)
+material = SubResource("Mat_edificio_b")
+
+[node name="V87_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -934.4885)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V87_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -937.9885)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio88" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.1899, 3.25, -945.6778)
+size = Vector3(10.3797, 6.5, 6.2031)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio89" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.7287, 1.75, -952.4304)
+size = Vector3(9.4574, 3.5, 6.5414)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio90" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.3066, 3.25, -960.8232)
+size = Vector3(12.6131, 6.5, 9.9935)
+material = SubResource("Mat_edificio_b")
+
+[node name="V90_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -957.5765)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V90_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -961.0765)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio91" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5537, 3.25, -971.9293)
+size = Vector3(9.1075, 6.5, 10.2252)
+material = SubResource("Mat_edificio_b")
+
+[node name="V91_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -968.5667)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio92" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4462, 3.25, -981.563)
+size = Vector3(10.8925, 6.5, 8.5608)
+material = SubResource("Mat_edificio_b")
+
+[node name="V92_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -982.5325)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V92_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -982.5325)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio93" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5505, 3.25, -990.6854)
+size = Vector3(11.101, 6.5, 7.4249)
+material = SubResource("Mat_edificio_b")
+
+[node name="V93_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -992.223)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V93_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 4.6, -988.723)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio94" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4982, 2.25, -999.6708)
+size = Vector3(10.9964, 4.5, 7.6586)
+material = SubResource("Mat_edificio_b")
+
+[node name="V94_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 1.6, -1001.0915)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio95" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2638, 1.75, 53.0365)
+size = Vector3(8.5277, 3.5, 13.9271)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio96" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.9508, 2.25, 39.3239)
+size = Vector3(13.9016, 4.5, 11.755)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio97" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5031, 6.25, 26.4101)
+size = Vector3(9.0063, 12.5, 12.1761)
+material = SubResource("Mat_edificio_c")
+
+[node name="V97_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, 27.2481)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V97_2_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, 23.7481)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V97_3_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 10.6, 23.7481)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio98" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.7406, 3.5, 12.9842)
+size = Vector3(13.4812, 7, 13.4556)
+material = SubResource("Mat_edificio_a")
+
+[node name="V98_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, 10.962)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V98_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, 17.962)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V98_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, 14.462)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V98_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, 10.962)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio99" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8101, 4.75, 2.4711)
+size = Vector3(13.6201, 9.5, 6.0939)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio100" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.1266, 4.75, -7.6217)
+size = Vector3(10.2532, 9.5, 11.9634)
+material = SubResource("Mat_edificio_a")
+
+[node name="V100_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -6.89)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V100_2_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -10.39)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio101" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2964, 1.75, -19.5726)
+size = Vector3(12.5927, 3.5, 10.3659)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio102" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6453, 1.75, -28.7602)
+size = Vector3(9.2907, 3.5, 7.2232)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio103" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.7115, 2.25, -38.3869)
+size = Vector3(11.423, 4.5, 10.9075)
+material = SubResource("Mat_edificio_c")
+
+[node name="V103_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -41.6832)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio104" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4354, 1.75, -49.6094)
+size = Vector3(8.8707, 3.5, 8.8757)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio105" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.1886, 4.75, -62.0507)
+size = Vector3(8.3772, 9.5, 13.9266)
+material = SubResource("Mat_edificio_c")
+
+[node name="V105_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -60.3374)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V105_2_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -60.3374)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio106" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8029, 4.75, -74.2407)
+size = Vector3(9.6057, 9.5, 10.425)
+material = SubResource("Mat_edificio_c")
+
+[node name="V106_2_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -70.7782)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V106_2_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -74.2782)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio107" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5865, 6.25, -83.854)
+size = Vector3(11.173, 12.5, 7.6483)
+material = SubResource("Mat_edificio_c")
+
+[node name="V107_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -81.7798)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V107_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -81.7798)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V107_2_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -85.2798)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio108" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.6144, 6.25, -92.7521)
+size = Vector3(13.2288, 12.5, 9.977)
+material = SubResource("Mat_edificio_a")
+
+[node name="V108_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -89.5136)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V108_2_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -89.5136)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V108_2_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -93.0136)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio109" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6453, 2.25, -102.8368)
+size = Vector3(11.2906, 4.5, 10.1867)
+material = SubResource("Mat_edificio_b")
+
+[node name="V109_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -99.4934)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio110" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5894, 3.5, -113.4712)
+size = Vector3(13.1789, 7, 9.7788)
+material = SubResource("Mat_edificio_a")
+
+[node name="V110_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -110.3318)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V110_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -113.8318)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio111" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6226, 1.75, -123.8583)
+size = Vector3(9.2453, 3.5, 10.8472)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio112" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9953, 1.75, -136.1611)
+size = Vector3(9.9906, 3.5, 12.1573)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio113" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.7143, 3.25, -147.3484)
+size = Vector3(11.4287, 6.5, 9.8664)
+material = SubResource("Mat_edificio_b")
+
+[node name="V113_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -144.1652)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio114" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9246, 3.5, -159.5485)
+size = Vector3(11.8492, 7, 11.5381)
+material = SubResource("Mat_edificio_c")
+
+[node name="V114_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -155.5295)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V114_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -162.5295)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio115" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3114, 3.25, -172.0396)
+size = Vector3(12.6229, 6.5, 11.9576)
+material = SubResource("Mat_edificio_c")
+
+[node name="V115_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -174.8108)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio116" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8415, 2.25, -185.1473)
+size = Vector3(9.683, 4.5, 12.0489)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio117" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.7136, 2.25, -197.5514)
+size = Vector3(13.4271, 4.5, 10.2546)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio118" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.0568, 3.5, -209.1157)
+size = Vector3(8.1137, 7, 10.8393)
+material = SubResource("Mat_edificio_a")
+
+[node name="V118_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -208.946)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V118_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -205.446)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V118_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -208.946)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio119" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4648, 2.25, -219.6119)
+size = Vector3(12.9296, 4.5, 7.7437)
+material = SubResource("Mat_edificio_a")
+
+[node name="V119_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -217.4901)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio120" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5185, 1.75, -230.739)
+size = Vector3(9.037, 3.5, 13.0659)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio121" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4226, 3.5, -242.0314)
+size = Vector3(12.8451, 7, 9.1028)
+material = SubResource("Mat_edificio_a")
+
+[node name="V121_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -239.23)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio122" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7284, 3.25, -252.7409)
+size = Vector3(9.4568, 6.5, 10.7913)
+material = SubResource("Mat_edificio_b")
+
+[node name="V122_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -252.5953)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V122_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -249.0953)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio123" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.6423, 3.25, -264.4678)
+size = Vector3(13.2845, 6.5, 11.7391)
+material = SubResource("Mat_edificio_a")
+
+[node name="V123_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -263.8482)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio124" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5975, 1.75, -275.0408)
+size = Vector3(11.1951, 3.5, 7.5241)
+material = SubResource("Mat_edificio_b")
+
+[node name="V124_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -273.0288)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio125" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.6764, 1.75, -285.5407)
+size = Vector3(13.3528, 3.5, 12.0351)
+material = SubResource("Mat_edificio_c")
+
+[node name="V125_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -284.7732)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio126" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.456, 4.75, -297.7207)
+size = Vector3(8.912, 9.5, 11.5457)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio127" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5575, 1.75, -310.3614)
+size = Vector3(13.115, 3.5, 13.6301)
+material = SubResource("Mat_edificio_a")
+
+[node name="V127_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -305.2963)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio128" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.288, 4.75, -324.6706)
+size = Vector3(8.576, 9.5, 13.6647)
+material = SubResource("Mat_edificio_a")
+
+[node name="V128_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -319.5883)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio129" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6086, 3.5, -335.9844)
+size = Vector3(11.2171, 7, 6.7187)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio130" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2695, 3.5, -343.7682)
+size = Vector3(10.539, 7, 8.3602)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio131" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9404, 3.25, -354.2435)
+size = Vector3(11.8807, 6.5, 12.1199)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio132" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3999, 3.25, -363.7761)
+size = Vector3(8.7998, 6.5, 6.3074)
+material = SubResource("Mat_edificio_a")
+
+[node name="V132_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -362.3725)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio133" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.8086, 2.25, -373.1037)
+size = Vector3(11.6172, 4.5, 11.8099)
+material = SubResource("Mat_edificio_b")
+
+[node name="V133_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -372.4488)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio134" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.605, 4.75, -386.9238)
+size = Vector3(11.21, 9.5, 13.4389)
+material = SubResource("Mat_edificio_c")
+
+[node name="V134_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -388.9543)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio135" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.0106, 6.25, -397.8657)
+size = Vector3(10.0213, 12.5, 7.7118)
+material = SubResource("Mat_edificio_c")
+
+[node name="V135_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -395.7598)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V135_2_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -399.2598)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V135_3_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 10.6, -395.7598)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio136" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.259, 4.75, -405.6593)
+size = Vector3(10.518, 9.5, 6.6885)
+material = SubResource("Mat_edificio_c")
+
+[node name="V136_2_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -404.0651)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio137" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.0241, 3.25, -412.5334)
+size = Vector3(12.0482, 6.5, 6.5545)
+material = SubResource("Mat_edificio_a")
+
+[node name="V137_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -411.0061)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio138" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9694, 1.75, -420.441)
+size = Vector3(9.9388, 3.5, 7.5881)
+material = SubResource("Mat_edificio_a")
+
+[node name="V138_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -421.8969)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio139" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3264, 2.25, -432.0128)
+size = Vector3(8.6528, 4.5, 13.5445)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio140" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2629, 3.5, -446.8497)
+size = Vector3(10.5258, 7, 13.9386)
+material = SubResource("Mat_edificio_b")
+
+[node name="V140_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -441.6304)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V140_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -445.1304)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio141" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.573, 1.75, -457.9354)
+size = Vector3(13.146, 3.5, 7.1802)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio142" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.7323, 3.25, -464.8424)
+size = Vector3(13.4646, 6.5, 6.0951)
+material = SubResource("Mat_edificio_a")
+
+[node name="V142_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -463.5448)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio143" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9058, 3.25, -472.3096)
+size = Vector3(9.8117, 6.5, 8.7479)
+material = SubResource("Mat_edificio_c")
+
+[node name="V143_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -473.1856)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio144" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.0394, 3.5, -482.8008)
+size = Vector3(8.0789, 7, 10.2432)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio145" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4882, 3.25, -492.7705)
+size = Vector3(12.9765, 6.5, 9.6704)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio146" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.1045, 4.75, -505.5058)
+size = Vector3(10.2089, 9.5, 13.2433)
+material = SubResource("Mat_edificio_c")
+
+[node name="V146_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -504.1341)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V146_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -507.6341)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio147" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.7037, 3.25, -517.6546)
+size = Vector3(11.4073, 6.5, 9.1603)
+material = SubResource("Mat_edificio_a")
+
+[node name="V147_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -518.3245)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio148" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6338, 2.25, -525.8264)
+size = Vector3(9.2675, 4.5, 6.0807)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio149" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.348, 6.25, -535.7183)
+size = Vector3(8.6959, 12.5, 12.9993)
+material = SubResource("Mat_edificio_c")
+
+[node name="V149_2_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -530.9687)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio150" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.7303, 6.25, -546.4557)
+size = Vector3(13.4606, 12.5, 7.3637)
+material = SubResource("Mat_edificio_c")
+
+[node name="V150_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -544.5238)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V150_2_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -548.0238)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio151" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.1315, 6.25, -557.2605)
+size = Vector3(10.2629, 12.5, 13.9702)
+material = SubResource("Mat_edificio_a")
+
+[node name="V151_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -559.0254)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V151_2_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -552.0254)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio152" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3708, 3.5, -571.2306)
+size = Vector3(12.7416, 7, 11.0662)
+material = SubResource("Mat_edificio_a")
+
+[node name="V152_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -570.9476)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V152_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -574.4476)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V152_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -567.4476)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio153" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5632, 1.75, -583.3192)
+size = Vector3(11.1264, 3.5, 11.3513)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio154" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4385, 6.25, -597.1293)
+size = Vector3(8.877, 12.5, 13.3725)
+material = SubResource("Mat_edificio_c")
+
+[node name="V154_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -595.693)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V154_2_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -592.193)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio155" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3658, 6.25, -610.9318)
+size = Vector3(12.7316, 12.5, 12.1185)
+material = SubResource("Mat_edificio_b")
+
+[node name="V155_2_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -613.6226)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio156" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4858, 3.25, -622.8247)
+size = Vector3(10.9716, 6.5, 9.7498)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio157" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.7325, 1.75, -634.3984)
+size = Vector3(11.4651, 3.5, 10.4297)
+material = SubResource("Mat_edificio_a")
+
+[node name="V157_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -630.9336)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio158" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.7804, 2.25, -643.4443)
+size = Vector3(13.5608, 4.5, 6.7141)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio159" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3365, 3.5, -652.4685)
+size = Vector3(12.6731, 7, 10.3154)
+material = SubResource("Mat_edificio_a")
+
+[node name="V159_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -649.0608)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V159_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -652.5608)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio160" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.0843, 6.25, -662.2529)
+size = Vector3(12.1686, 12.5, 6.5362)
+material = SubResource("Mat_edificio_a")
+
+[node name="V160_3_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 10.6, -660.7348)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio161" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.633, 2.25, -668.8845)
+size = Vector3(9.2659, 4.5, 6.5314)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio162" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2447, 3.5, -679.8101)
+size = Vector3(12.4895, 7, 13.0757)
+material = SubResource("Mat_edificio_b")
+
+[node name="V162_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -682.0222)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio163" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5622, 3.5, -691.5116)
+size = Vector3(13.1243, 7, 10.0495)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio164" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4228, 4.75, -702.3134)
+size = Vector3(12.8455, 9.5, 9.1006)
+material = SubResource("Mat_edificio_a")
+
+[node name="V164_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -703.0131)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio165" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9273, 1.75, -711.719)
+size = Vector3(11.8547, 3.5, 7.5836)
+material = SubResource("Mat_edificio_c")
+
+[node name="V165_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -709.6772)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V165_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -713.1772)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio166" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.1219, 2.25, -721.8755)
+size = Vector3(12.2438, 4.5, 10.0967)
+material = SubResource("Mat_edificio_b")
+
+[node name="V166_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -718.5771)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio167" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.8086, 4.75, -733.3986)
+size = Vector3(11.6171, 9.5, 10.2098)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio168" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3585, 4.75, -743.9018)
+size = Vector3(8.717, 9.5, 9.9431)
+material = SubResource("Mat_edificio_c")
+
+[node name="V168_2_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -740.6802)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V168_2_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -744.1802)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio169" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6619, 6.25, -755.0101)
+size = Vector3(11.3237, 12.5, 10.0704)
+material = SubResource("Mat_edificio_b")
+
+[node name="V169_2_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -755.2249)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V169_3_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 10.6, -751.7249)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio170" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.1025, 4.75, -766.6975)
+size = Vector3(10.205, 9.5, 11.8484)
+material = SubResource("Mat_edificio_b")
+
+[node name="V170_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -762.5233)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V170_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -766.0233)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V170_2_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -769.5233)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio171" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3454, 3.5, -777.5013)
+size = Vector3(8.6907, 7, 8.5585)
+material = SubResource("Mat_edificio_a")
+
+[node name="V171_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -774.9721)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio172" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.449, 6.25, -788.4925)
+size = Vector3(10.8979, 12.5, 11.399)
+material = SubResource("Mat_edificio_a")
+
+[node name="V172_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -784.543)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V172_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -791.543)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V172_2_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -784.543)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V172_3_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 10.6, -788.043)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio173" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.0409, 3.5, -798.6902)
+size = Vector3(12.0818, 7, 6.6295)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio174" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.1118, 4.75, -806.0963)
+size = Vector3(10.2237, 9.5, 7.7493)
+material = SubResource("Mat_edificio_a")
+
+[node name="V174_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -807.4717)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio175" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9375, 2.25, -817.9611)
+size = Vector3(11.875, 4.5, 13.8208)
+material = SubResource("Mat_edificio_b")
+
+[node name="V175_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -816.3007)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio176" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9289, 4.75, -829.2838)
+size = Vector3(9.8577, 9.5, 7.1707)
+material = SubResource("Mat_edificio_c")
+
+[node name="Edificio177" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5265, 3.25, -838.0842)
+size = Vector3(9.0531, 6.5, 7.8408)
+material = SubResource("Mat_edificio_c")
+
+[node name="V177_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -839.4137)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio178" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.1958, 2.25, -849.5074)
+size = Vector3(10.3915, 4.5, 13.875)
+material = SubResource("Mat_edificio_a")
+
+[node name="V178_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -844.3199)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio179" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9529, 3.25, -862.3319)
+size = Vector3(11.9059, 6.5, 8.9533)
+material = SubResource("Mat_edificio_b")
+
+[node name="V179_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -859.6052)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio180" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3196, 6.25, -874.4033)
+size = Vector3(12.6392, 12.5, 13.0401)
+material = SubResource("Mat_edificio_a")
+
+[node name="V180_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -869.6333)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V180_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -873.1333)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V180_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -876.6333)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V180_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -869.6333)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V180_2_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -873.1333)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V180_3_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 10.6, -869.6333)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio181" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6333, 4.75, -887.2585)
+size = Vector3(11.2667, 9.5, 12.6618)
+material = SubResource("Mat_edificio_c")
+
+[node name="V181_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -882.6776)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V181_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -889.6776)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio182" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4943, 4.75, -901.7478)
+size = Vector3(10.9887, 9.5, 13.6937)
+material = SubResource("Mat_edificio_a")
+
+[node name="V182_0_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -903.651)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V182_1_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -903.651)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio183" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2427, 3.25, -915.8115)
+size = Vector3(10.4854, 6.5, 12.223)
+material = SubResource("Mat_edificio_c")
+
+[node name="V183_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -914.95)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio184" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.9239, 3.25, -928.6003)
+size = Vector3(13.8478, 6.5, 10.9004)
+material = SubResource("Mat_edificio_a")
+
+[node name="V184_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -924.9001)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V184_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -928.4001)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V184_1_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -924.9001)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V184_1_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 4.6, -928.4001)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio185" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.9682, 1.75, -940.1192)
+size = Vector3(13.9363, 3.5, 9.8681)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio186" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3837, 6.25, -949.4503)
+size = Vector3(12.7674, 12.5, 7.9752)
+material = SubResource("Mat_edificio_a")
+
+[node name="V186_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -947.2127)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V186_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -950.7127)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V186_3_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 10.6, -947.2127)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio187" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.8336, 2.25, -958.5499)
+size = Vector3(9.6671, 4.5, 9.1328)
+material = SubResource("Mat_edificio_b")
+
+[node name="V187_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -955.7335)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio188" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.0198, 3.25, -966.6761)
+size = Vector3(10.0396, 6.5, 6.2581)
+material = SubResource("Mat_edificio_b")
+
+[node name="Edificio189" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5286, 4.75, -976.3775)
+size = Vector3(9.0571, 9.5, 11.1438)
+material = SubResource("Mat_edificio_a")
+
+[node name="Edificio190" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.224, 6.25, -988.7918)
+size = Vector3(12.448, 12.5, 12.1576)
+material = SubResource("Mat_edificio_a")
+
+[node name="V190_0_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -984.463)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V190_2_2" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 7.6, -991.463)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="V190_3_0" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 10.6, -984.463)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Edificio191" type="CSGBox3D" parent="Edificios"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8591, 3.25, -1000.3577)
+size = Vector3(13.7181, 6.5, 8.0491)
+material = SubResource("Mat_edificio_b")
+
+[node name="V191_0_1" type="CSGBox3D" parent="Ventanas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.99, 1.6, -1001.5831)
+size = Vector3(0.04, 1.2, 1.1)
+material = SubResource("Mat_ventana_luz")
+
+[node name="Faroles" type="CSGCombiner3D" parent="."]
+
+[node name="LucesFaroles" type="Node3D" parent="."]
+
+[node name="Poste0_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, 55)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo0_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, 55)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara0_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, 55)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste0_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, 55)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo0_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, 55)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara0_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, 55)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz0" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 55)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste1_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, 25)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo1_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, 25)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara1_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, 25)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste1_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, 25)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo1_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, 25)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara1_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, 25)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste2_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -5)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo2_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -5)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara2_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -5)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste2_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -5)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo2_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -5)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara2_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -5)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz2" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -5)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste3_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -35)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo3_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -35)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara3_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -35)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste3_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -35)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo3_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -35)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara3_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -35)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste4_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -65)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo4_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -65)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara4_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -65)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste4_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -65)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo4_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -65)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara4_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -65)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz4" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -65)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste5_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -95)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo5_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -95)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara5_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -95)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste5_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -95)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo5_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -95)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara5_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -95)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste6_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -125)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo6_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -125)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara6_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -125)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste6_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -125)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo6_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -125)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara6_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -125)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz6" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -125)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste7_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -155)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo7_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -155)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara7_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -155)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste7_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -155)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo7_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -155)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara7_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -155)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste8_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -185)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo8_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -185)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara8_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -185)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste8_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -185)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo8_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -185)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara8_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -185)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz8" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -185)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste9_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -215)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo9_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -215)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara9_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -215)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste9_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -215)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo9_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -215)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara9_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -215)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste10_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -245)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo10_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -245)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara10_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -245)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste10_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -245)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo10_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -245)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara10_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -245)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz10" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -245)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste11_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -275)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo11_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -275)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara11_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -275)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste11_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -275)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo11_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -275)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara11_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -275)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste12_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -305)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo12_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -305)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara12_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -305)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste12_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -305)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo12_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -305)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara12_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -305)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz12" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -305)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste13_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -335)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo13_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -335)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara13_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -335)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste13_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -335)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo13_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -335)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara13_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -335)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste14_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -365)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo14_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -365)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara14_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -365)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste14_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -365)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo14_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -365)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara14_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -365)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz14" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -365)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste15_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -395)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo15_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -395)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara15_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -395)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste15_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -395)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo15_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -395)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara15_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -395)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste16_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -425)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo16_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -425)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara16_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -425)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste16_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -425)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo16_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -425)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara16_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -425)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz16" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -425)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste17_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -455)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo17_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -455)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara17_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -455)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste17_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -455)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo17_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -455)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara17_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -455)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste18_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -485)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo18_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -485)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara18_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -485)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste18_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -485)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo18_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -485)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara18_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -485)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz18" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -485)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste19_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -515)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo19_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -515)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara19_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -515)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste19_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -515)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo19_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -515)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara19_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -515)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste20_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -545)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo20_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -545)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara20_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -545)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste20_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -545)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo20_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -545)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara20_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -545)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz20" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -545)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste21_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -575)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo21_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -575)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara21_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -575)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste21_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -575)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo21_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -575)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara21_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -575)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste22_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -605)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo22_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -605)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara22_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -605)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste22_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -605)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo22_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -605)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara22_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -605)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz22" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -605)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste23_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -635)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo23_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -635)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara23_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -635)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste23_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -635)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo23_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -635)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara23_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -635)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste24_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -665)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo24_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -665)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara24_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -665)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste24_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -665)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo24_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -665)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara24_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -665)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz24" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -665)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste25_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -695)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo25_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -695)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara25_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -695)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste25_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -695)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo25_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -695)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara25_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -695)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste26_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -725)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo26_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -725)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara26_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -725)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste26_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -725)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo26_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -725)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara26_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -725)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz26" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -725)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste27_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -755)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo27_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -755)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara27_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -755)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste27_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -755)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo27_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -755)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara27_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -755)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste28_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -785)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo28_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -785)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara28_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -785)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste28_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -785)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo28_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -785)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara28_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -785)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz28" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -785)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste29_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -815)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo29_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -815)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara29_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -815)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste29_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -815)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo29_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -815)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara29_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -815)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste30_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -845)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo30_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -845)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara30_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -845)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste30_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -845)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo30_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -845)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara30_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -845)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz30" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -845)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste31_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -875)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo31_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -875)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara31_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -875)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste31_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -875)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo31_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -875)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara31_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -875)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste32_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -905)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo32_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -905)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara32_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -905)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste32_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -905)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo32_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -905)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara32_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -905)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz32" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -905)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste33_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -935)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo33_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -935)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara33_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -935)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste33_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -935)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo33_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -935)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara33_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -935)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste34_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -965)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo34_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -965)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara34_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -965)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste34_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -965)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo34_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -965)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara34_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -965)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Luz34" type="OmniLight3D" parent="LucesFaroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -965)
+light_color = Color(1, 0.75, 0.45, 1)
+light_energy = 1.6
+omni_range = 16
+
+[node name="Poste35_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 3.5, -995)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo35_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 7, -995)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara35_0" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.9, -995)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Poste35_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 3.5, -995)
+size = Vector3(0.14, 7, 0.14)
+material = SubResource("Mat_poste")
+
+[node name="Brazo35_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 7, -995)
+size = Vector3(1.6, 0.1, 0.1)
+material = SubResource("Mat_poste")
+
+[node name="Lampara35_2" type="CSGBox3D" parent="Faroles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6.9, -995)
+size = Vector3(0.5, 0.1, 0.3)
+material = SubResource("Mat_lampara")
+
+[node name="Auto" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0, 0)
+
+[node name="Interior" type="CSGCombiner3D" parent="Auto"]
+
+[node name="Piso" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
+size = Vector3(1.6, 0.05, 2)
+material = SubResource("Mat_tapizado")
+
+[node name="Capot" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -1.675)
+size = Vector3(1.64, 0.16, 1.25)
+material = SubResource("Mat_rojo")
+
+[node name="Tablero" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, -0.825)
+size = Vector3(1.6, 0.26, 0.45)
+material = SubResource("Mat_tablero")
+
+[node name="Guantera" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.635, -0.785)
+size = Vector3(0.7, 0.17, 0.33)
+material = SubResource("Mat_tablero")
+
+[node name="Consola" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, -0.35)
+size = Vector3(0.24, 0.45, 1.1)
+material = SubResource("Mat_tablero")
+
+[node name="Techo" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.445, 0.3)
+size = Vector3(1.64, 0.05, 1.3)
+material = SubResource("Mat_techo")
+
+[node name="MarcoParabrisas" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.41, -0.45)
+size = Vector3(1.64, 0.06, 0.2)
+material = SubResource("Mat_techo")
+
+[node name="Puerta0" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83, 0.625, 0.175)
+size = Vector3(0.06, 0.65, 1.55)
+material = SubResource("Mat_rojo")
+
+[node name="PanelPuerta0" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.7, 0.175)
+size = Vector3(0.08, 0.4, 1.45)
+material = SubResource("Mat_tapizado")
+
+[node name="PilarA0" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 0.6283, -0.7779, 0, 0.7779, 0.6283, -0.79, 1.19, -0.76)
+size = Vector3(0.07, 0.68, 0.07)
+material = SubResource("Mat_rojo")
+
+[node name="PilarB0" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83, 1.185, 0.65)
+size = Vector3(0.06, 0.47, 0.1)
+material = SubResource("Mat_rojo")
+
+[node name="Asiento0" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.39, 0.075)
+size = Vector3(0.52, 0.18, 0.55)
+material = SubResource("Mat_tapizado")
+
+[node name="Respaldo0" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.815, 0.39)
+size = Vector3(0.52, 0.67, 0.12)
+material = SubResource("Mat_tapizado")
+
+[node name="Cabezal0" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.245, 0.4)
+size = Vector3(0.26, 0.15, 0.08)
+material = SubResource("Mat_tapizado")
+
+[node name="Puerta2" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.83, 0.625, 0.175)
+size = Vector3(0.06, 0.65, 1.55)
+material = SubResource("Mat_rojo")
+
+[node name="PanelPuerta2" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.7, 0.175)
+size = Vector3(0.08, 0.4, 1.45)
+material = SubResource("Mat_tapizado")
+
+[node name="PilarA2" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 0.6283, -0.7779, 0, 0.7779, 0.6283, 0.79, 1.19, -0.76)
+size = Vector3(0.07, 0.68, 0.07)
+material = SubResource("Mat_rojo")
+
+[node name="PilarB2" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.83, 1.185, 0.65)
+size = Vector3(0.06, 0.47, 0.1)
+material = SubResource("Mat_rojo")
+
+[node name="Asiento2" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.39, 0.075)
+size = Vector3(0.52, 0.18, 0.55)
+material = SubResource("Mat_tapizado")
+
+[node name="Respaldo2" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.815, 0.39)
+size = Vector3(0.52, 0.67, 0.12)
+material = SubResource("Mat_tapizado")
+
+[node name="Cabezal2" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.245, 0.4)
+size = Vector3(0.26, 0.15, 0.08)
+material = SubResource("Mat_tapizado")
+
+[node name="Espejo" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.335, -0.48)
+size = Vector3(0.24, 0.07, 0.04)
+material = SubResource("Mat_tablero")
+
+[node name="Instrumentos" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.955, -0.7)
+size = Vector3(0.4, 0.07, 0.04)
+material = SubResource("Mat_tablero_luz")
+
+[node name="Radio" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, -0.605)
+size = Vector3(0.2, 0.06, 0.01)
+material = SubResource("Mat_tablero_luz")
+
+[node name="Volante" type="CSGTorus3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 0.4226, -0.9063, 0, 0.9063, 0.4226, -0.4, 0.86, -0.4)
+inner_radius = 0.15
+outer_radius = 0.18
+sides = 16
+ring_sides = 6
+material = SubResource("Mat_tablero")
+
+[node name="Columna" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 0.9063, 0.4226, 0, -0.4226, 0.9063, -0.4, 0.9, -0.54)
+size = Vector3(0.05, 0.05, 0.3)
+material = SubResource("Mat_tablero")
+
+[node name="Logo" type="CSGBox3D" parent="Auto/Interior"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.785, -2.15)
+size = Vector3(0.12, 0.01, 0.1)
+material = SubResource("Mat_cromado")
+
+[node name="Tomi" parent="Auto" instance=ExtResource("3_npc")]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.4, -0.4, 0.12)
+character_texture = ExtResource("4_textura_tomi")
+height_m = 1.8
+body_shapes = Dictionary[StringName, float]({
+&"Gordito": 1.0
+})
+
+[node name="Camara" type="Camera3D" parent="Auto"]
+unique_name_in_owner = true
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 0.4, 1.2, 0.18)
+fov = 70.0
+
+[node name="FaroIzq" type="SpotLight3D" parent="Auto"]
+transform = Transform3D(1, 0, 0, 0, 0.9976, 0.0698, 0, -0.0698, 0.9976, -0.6, 0.7, -2.3)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 3.0
+spot_range = 40.0
+spot_angle = 28.0
+
+[node name="FaroDer" type="SpotLight3D" parent="Auto"]
+transform = Transform3D(1, 0, 0, 0, 0.9976, 0.0698, 0, -0.0698, 0.9976, 0.6, 0.7, -2.3)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 3.0
+spot_range = 40.0
+spot_angle = 28.0
+
+[node name="LuzTablero" type="OmniLight3D" parent="Auto"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.95, -0.6)
+light_color = Color(0.3, 0.6, 1, 1)
+light_energy = 0.15
+omni_range = 1.2

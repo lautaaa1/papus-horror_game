@@ -35,6 +35,11 @@ func choose(index: int) -> void:
 	_show(choice.next)
 
 
+func stop() -> void:
+	if _current != null:
+		_show(null)
+
+
 func _show(line: DialogueLine) -> void:
 	_current = line
 	if _current == null:
