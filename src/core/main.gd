@@ -1,6 +1,8 @@
 extends Node3D
 
 @export var start_zone: ZoneData
+@export var zones: Array[ZoneData] = []
+@export var uber_unlocked: bool = true
 
 @onready var _level_loader: LevelLoader = $LevelLoader
 @onready var _player: Player = $Player
@@ -8,12 +10,14 @@ extends Node3D
 @onready var _dialogue_runner: DialogueRunner = $DialogueRunner
 @onready var _dialogue_box: DialogueBox = $DialogueBox
 @onready var _pablo_meters: PabloMeters = $PabloMeters
+@onready var _celular: Celular = $Celular
 
 
 func _ready() -> void:
 	_player.interaction_ray.prompt_shown.connect(_hud.show_prompt)
 	_player.interaction_ray.prompt_hidden.connect(_hud.hide_prompt)
 	_connect_dialogue()
+	_connect_celular()
 	_level_loader.level_loaded.connect(_on_level_loaded)
 	_level_loader.load_zone(start_zone)
 
@@ -37,3 +41,23 @@ func _connect_dialogue() -> void:
 	_dialogue_box.advance_requested.connect(_dialogue_runner.advance)
 	_dialogue_box.choice_selected.connect(_dialogue_runner.choose)
 	_dialogue_runner.choice_made.connect(_pablo_meters.apply_choice)
+
+
+func _connect_celular() -> void:
+	_celular.open_requested.connect(_on_celular_open_requested)
+	_celular.closed.connect(_player.set_controls_enabled.bind(true))
+
+
+func _on_celular_open_requested() -> void:
+	if _dialogue_runner.is_running():
+		return
+	_player.set_controls_enabled(false)
+	_celular.open(_destinations(), uber_unlocked)
+
+
+func _destinations() -> Array[ZoneData]:
+	var result: Array[ZoneData] = []
+	for zone: ZoneData in zones:
+		if zone != null and zone != _level_loader.current_zone:
+			result.append(zone)
+	return result

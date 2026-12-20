@@ -1,6 +1,6 @@
 # T-029: Celular con la app de Uber
 
-**Estado:** Pendiente
+**Estado:** En revisión
 **Tipo:** feature
 **Rama:** `feature/T-029-celular-uber`
 
@@ -17,10 +17,10 @@ Es la forma de viajar entre zonas (historia: se desbloquea el día 2).
 - `@export var uber_unlocked: bool = true` hasta que exista el sistema de días; si es `false`, la app dice "Tomi no te contesta".
 
 ## Criterios de aceptación
-- [ ] `Tab` abre y cierra el celular; con el celular abierto no se camina ni se mira.
-- [ ] La lista muestra las zonas menos la actual.
-- [ ] Elegir un destino emite la señal (por ahora solo cierra el celular).
-- [ ] Con `uber_unlocked = false` no se puede elegir destino.
+- [x] `Tab` abre y cierra el celular; con el celular abierto no se camina ni se mira.
+- [x] La lista muestra las zonas menos la actual.
+- [x] Elegir un destino emite la señal (por ahora solo cierra el celular).
+- [x] Con `uber_unlocked = false` no se puede elegir destino.
 
 ## Fuera de alcance
 - El viaje en sí (T-030).

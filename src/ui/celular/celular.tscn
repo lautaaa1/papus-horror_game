@@ -1,0 +1,53 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/ui/celular/celular.gd" id="1_celular"]
+
+[node name="Celular" type="CanvasLayer"]
+layer = 3
+script = ExtResource("1_celular")
+
+[node name="Phone" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -560.0
+offset_right = -60.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Margen" type="MarginContainer" parent="Phone"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Contenido" type="VBoxContainer" parent="Phone/Margen"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Phone/Margen/Contenido"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Uber"
+horizontal_alignment = 1
+
+[node name="Pregunta" type="Label" parent="Phone/Margen/Contenido"]
+layout_mode = 2
+text = "¿A dónde vamos?"
+
+[node name="StatusLabel" type="Label" parent="Phone/Margen/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.55, 1)
+autowrap_mode = 3
+
+[node name="DestinationsBox" type="VBoxContainer" parent="Phone/Margen/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3

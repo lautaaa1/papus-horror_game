@@ -6,6 +6,8 @@ signal level_loaded(level: Node3D, spawn: Transform3D)
 const SPAWNS_NODE: String = "Spawns"
 const DEFAULT_SPAWN: NodePath = ^"%PlayerSpawn"
 
+var current_zone: ZoneData = null
+
 var _level: Node3D = null
 
 
@@ -16,6 +18,7 @@ func load_zone(zone: ZoneData, spawn_name: StringName = &"") -> void:
 	_unload_current()
 	_level = zone.escena.instantiate() as Node3D
 	add_child(_level)
+	current_zone = zone
 	var target := spawn_name if not spawn_name.is_empty() else zone.spawn
 	level_loaded.emit(_level, _find_spawn(target))
 
