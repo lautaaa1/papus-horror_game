@@ -40,6 +40,12 @@ operation = 2
 size = Vector3(4, 2.6, 6)
 material = SubResource("Mat_hall")
 
+[node name="AberturaEntrada" type="CSGBox3D" parent="Estructura"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -3.9)
+operation = 2
+size = Vector3(1.6, 2.2, 0.4)
+material = SubResource("Mat_hall")
+
 [node name="AberturaAscensor" type="CSGBox3D" parent="Estructura"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -10.1)
 operation = 2

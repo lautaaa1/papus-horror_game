@@ -1,6 +1,6 @@
 # T-028: Vereda de las torres con la parada del Uber
 
-**Estado:** Pendiente
+**Estado:** En revisión
 **Tipo:** feature
 **Rama:** `feature/T-028-torres-vereda`
 
@@ -17,9 +17,9 @@ Es donde llegás y de donde salís en cada viaje (`Spawns/Parada` de las torres)
 - Luz de farol (`OmniLight3D` o `SpotLight3D`) y cielo de noche en el `WorldEnvironment`.
 
 ## Criterios de aceptación
-- [ ] Se puede salir del hall a la vereda y volver a entrar.
-- [ ] No se puede salir de la vereda (bordes cerrados).
-- [ ] Con `torres.tres` y spawn `Parada`, el jugador aparece al lado del auto.
+- [x] Se puede salir del hall a la vereda y volver a entrar.
+- [x] No se puede salir de la vereda (bordes cerrados).
+- [x] Con `torres.tres` y spawn `Parada`, el jugador aparece al lado del auto.
 
 ## Fuera de alcance
 - Que el auto se mueva o se pueda subir.
