@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_tronco"]
+albedo_color = Color(0.24, 0.17, 0.12, 1)
+roughness = 1
+
+[sub_resource type="StandardMaterial3D" id="Mat_copa"]
+albedo_color = Color(0.16, 0.24, 0.11, 1)
+roughness = 1
+
+[node name="Algarrobo" type="CSGCombiner3D"]
+use_collision = true
+
+[node name="Tronco" type="CSGBox3D" parent="."]
+transform = Transform3D(0.9848, -0.1736, 0, 0.1736, 0.9848, 0, 0, 0, 1, 0, 1, 0)
+size = Vector3(0.28, 2.1, 0.28)
+material = SubResource("Mat_tronco")
+
+[node name="Rama1" type="CSGBox3D" parent="."]
+transform = Transform3D(0.866, -0.5, 0, 0.5, 0.866, 0, 0, 0, 1, 0.55, 2.6, 0.1)
+size = Vector3(0.18, 1.6, 0.18)
+material = SubResource("Mat_tronco")
+
+[node name="Rama2" type="CSGBox3D" parent="."]
+transform = Transform3D(0.8192, 0.5736, 0, -0.5736, 0.8192, 0, 0, 0, 1, -0.35, 2.5, -0.2)
+size = Vector3(0.16, 1.4, 0.16)
+material = SubResource("Mat_tronco")
+
+[node name="Copa0" type="CSGSphere3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.4, 0, 0, 0, 1, 0.9, 3.6, 0.2)
+radius = 2.2
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_copa")
+
+[node name="Copa1" type="CSGSphere3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.4, 0, 0, 0, 1, -0.8, 3.4, -0.4)
+radius = 1.8
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_copa")
+
+[node name="Copa2" type="CSGSphere3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.4, 0, 0, 0, 1, 0.2, 3.9, -1)
+radius = 1.6
+radial_segments = 10
+rings = 6
+material = SubResource("Mat_copa")

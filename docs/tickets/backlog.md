@@ -47,10 +47,10 @@ Cambio del 2026-12-20: antes de seguir con las zonas, T-037 (viaje con Tomi) y d
 | T-029 | Celular (`Tab`) con la app de Uber para elegir destino (reemplazado por T-037) | Hecho |
 | T-030 | Viaje en el Uber: fundido, línea de Tomi y llegada a la `Parada` | Hecho |
 | T-031 | Blockout de Plaza Racing (basada en el Parque del Fútbol) | Hecho |
-| T-032 | Blockout del cuartel de bomberos | Pendiente |
+| T-032 | Cuartel de bomberos de Dock Sud como el real (galpón, autobomba, guardia, torre de prácticas) | Hecho |
 | T-033 | Blockout de la fábrica de Nelson con el mural del Che | Pendiente |
 | T-034 | Blockout de la cueva y el Golem | Pendiente |
-| T-035 | Blockout de la UTN con el banquito | Pendiente |
+| T-035 | FaMAF (UNC, Córdoba) como la real, con el banquito (antes UTN) | Hecho |
 | T-036 | Cada amigo en su zona (Pablo, Moya y Tomi ya resueltos; el resto espera en la plaza de las torres) | Pendiente |
 | T-037 | Viajar con el papu tom: su auto y él en cada nivel, le hablás y elegís destino; se saca el celular | Hecho |
 | T-038 | Torres como las reales: edificio de ladrillo, núcleo con ascensor y escalera, pasarelas, depto nuevo y plaza con juegos; amigos fuera del hall | Hecho |

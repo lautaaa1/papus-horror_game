@@ -6,7 +6,7 @@ El mapa **no es un mundo abierto continuo**: cada zona es un nivel propio (`src/
 ```
                  Plaza Racing (Moya)
                         |
- UTN (Supra) ---- [ TORRES DE DOCK SUD ] ---- Cuartel de bomberos (Tavo)
+ FaMAF (Supra) - [ TORRES DE DOCK SUD ] ---- Cuartel de bomberos (Tavo)
                    hub · Pablo · tu depto
                   /                     \
    Cueva + Golem (Sosa)        Fábrica de Nelson (Mauri)
@@ -37,10 +37,10 @@ Tomi empieza a llevarte el día 2 (historia). Hasta que exista el sistema de dí
 |---|---|---|---|---|
 | Torres de Dock Sud | Pablo (1°), Tomi (calle) | Interior + plaza + vereda | Edificio 17 × 12 m y 36 m de alto (se juegan 4 niveles) + núcleo 6 × 6 m | Edificio de ladrillo, núcleo con ascensor y escalera, pasarelas, tu depto en el 3°, plaza con juegos, vereda con la parada y el auto de Tomi |
 | Plaza Racing | Moya | Exterior, noche | 40 × 40 m | Basada en el Parque del Fútbol (Avellaneda): bulevar desde Colón y sendero de vías viejas en cruz, juegos a los dos lados de la entrada, locomotora, galpón de ladrillo, báscula, skatepark, bancos, faroles LED, rejas; estacionamiento con `LugarMoto` para la 110; el Cilindro de fondo |
-| Cuartel de bomberos | Tavo | Exterior + interior | Galpón 20 × 15 m + vereda | Portón grande abierto, autobomba (caja), sala de guardia con mesa |
+| Cuartel de bomberos | Tavo | Exterior + interior | Galpón 17 × 15 m + anexo 8 × 5,5 m + vereda y calle | Como el real (Facundo Quiroga 1364): almenas rojas y cartel, nave "BV DS", portón abierto, autobomba y unidad liviana, guardia, torre de prácticas atrás |
 | Fábrica de Nelson | Mauri | Interior industrial | Nave 30 × 20 m, 8 m de alto | Columnas, máquinas (cajas), oficina de Nelson, pared larga con el mural del Che (`assets/textures/murales/che.png`) |
 | Cueva | Sosa | Interior oscuro + exterior | Cueva 8 × 6 m + terreno 15 × 15 m | Una sola luz, mesa con la compu; afuera el Golem (Gol sin una rueda, cartel "EL GOLEM") |
-| UTN | Supra | Exterior | 30 × 25 m | Fachada del edificio (sin entrar), vereda, árboles, el banquito |
+| FaMAF (UNC, Córdoba) | Supra | Exterior | 52 × 28 m + avenida | Como la real (Av. Medina Allende): edificio crema de 3 pisos (sin entrar), bosquecito de algarrobos, senderos, cartel verde, motos, bancos y el banquito |
 
 Bordes de las zonas exteriores: cerrados con paredes, rejas o edificios como cajas (capa 1 `mundo`) y niebla del `WorldEnvironment` para que no se vea el final. Nada de paredes invisibles en el medio del recorrido.
 

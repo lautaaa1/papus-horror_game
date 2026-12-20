@@ -1,0 +1,280 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_rojo"]
+albedo_color = Color(0.68, 0.09, 0.07, 1)
+metallic = 0.3
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_vidrio"]
+albedo_color = Color(0.05, 0.06, 0.08, 1)
+metallic = 0.3
+roughness = 0.15
+
+[sub_resource type="StandardMaterial3D" id="Mat_gris"]
+albedo_color = Color(0.55, 0.56, 0.58, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_negro"]
+albedo_color = Color(0.04, 0.04, 0.04, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_reflectivo"]
+albedo_color = Color(0.95, 0.8, 0.1, 1)
+emission_enabled = true
+emission = Color(0.6, 0.5, 0.05, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_baliza_roja"]
+albedo_color = Color(1, 0.1, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.05, 0.05, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_baliza_azul"]
+albedo_color = Color(0.1, 0.2, 1, 1)
+emission_enabled = true
+emission = Color(0.1, 0.2, 1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_faro"]
+albedo_color = Color(1, 1, 0.9, 1)
+emission_enabled = true
+emission = Color(1, 1, 0.85, 1)
+
+[node name="Autobomba" type="CSGCombiner3D"]
+use_collision = true
+
+[node name="Chasis" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+size = Vector3(2, 0.25, 8.4)
+material = SubResource("Mat_negro")
+
+[node name="Cabina" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.725, 3.1)
+size = Vector3(2.5, 2.35, 2.4)
+material = SubResource("Mat_rojo")
+
+[node name="Parabrisas" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 4.315)
+size = Vector3(2.2, 0.9, 0.03)
+material = SubResource("Mat_vidrio")
+
+[node name="VentanaCabinaIzq" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.265, 2.2, 3.4)
+size = Vector3(0.03, 0.8, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="BandaIzq" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.265, 0.825, 0)
+size = Vector3(0.03, 0.15, 8.6)
+material = SubResource("Mat_reflectivo")
+
+[node name="PersianaIzq0" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.265, 1.75, -3)
+size = Vector3(0.03, 1.5, 1.8)
+material = SubResource("Mat_gris")
+
+[node name="PersianaIzq1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.265, 1.75, -1)
+size = Vector3(0.03, 1.5, 1.8)
+material = SubResource("Mat_gris")
+
+[node name="PersianaIzq2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.265, 1.75, 0.85)
+size = Vector3(0.03, 1.5, 1.5)
+material = SubResource("Mat_gris")
+
+[node name="VentanaCabinaDer" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.265, 2.2, 3.4)
+size = Vector3(0.03, 0.8, 1.2)
+material = SubResource("Mat_vidrio")
+
+[node name="BandaDer" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.265, 0.825, 0)
+size = Vector3(0.03, 0.15, 8.6)
+material = SubResource("Mat_reflectivo")
+
+[node name="PersianaDer0" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.265, 1.75, -3)
+size = Vector3(0.03, 1.5, 1.8)
+material = SubResource("Mat_gris")
+
+[node name="PersianaDer1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.265, 1.75, -1)
+size = Vector3(0.03, 1.5, 1.8)
+material = SubResource("Mat_gris")
+
+[node name="PersianaDer2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.265, 1.75, 0.85)
+size = Vector3(0.03, 1.5, 1.5)
+material = SubResource("Mat_gris")
+
+[node name="Caja" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.675, -1.25)
+size = Vector3(2.5, 2.25, 6.1)
+material = SubResource("Mat_rojo")
+
+[node name="Paragolpes" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 4.4)
+size = Vector3(2.6, 0.3, 0.2)
+material = SubResource("Mat_gris")
+
+[node name="FaroIzq" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.1, 4.32)
+size = Vector3(0.3, 0.2, 0.04)
+material = SubResource("Mat_faro")
+
+[node name="FaroDer" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 1.1, 4.32)
+size = Vector3(0.3, 0.2, 0.04)
+material = SubResource("Mat_faro")
+
+[node name="BalizaRoja" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 2.975, 3.75)
+size = Vector3(0.9, 0.15, 0.3)
+material = SubResource("Mat_baliza_roja")
+
+[node name="BalizaAzul" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 2.975, 3.75)
+size = Vector3(0.9, 0.15, 0.3)
+material = SubResource("Mat_baliza_azul")
+
+[node name="LargueroIzq" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2.95, -0.4)
+size = Vector3(0.08, 0.1, 7.6)
+material = SubResource("Mat_gris")
+
+[node name="LargueroDer" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2.95, -0.4)
+size = Vector3(0.08, 0.1, 7.6)
+material = SubResource("Mat_gris")
+
+[node name="Peldano0" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, -4)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, -3.6)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, -3.2)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, -2.8)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, -2.4)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano5" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, -2)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano6" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, -1.6)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano7" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, -1.2)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano8" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, -0.8)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano9" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, -0.4)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano10" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, 0)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano11" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, 0.4)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano12" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, 0.8)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano13" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, 1.2)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano14" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, 1.6)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano15" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, 2)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano16" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, 2.4)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano17" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, 2.8)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="Peldano18" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.94, 3.2)
+size = Vector3(0.92, 0.04, 0.04)
+material = SubResource("Mat_gris")
+
+[node name="RuedaIzq0" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -1.08, 0.5, 3.2)
+radius = 0.5
+height = 0.35
+material = SubResource("Mat_negro")
+
+[node name="RuedaDer0" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 1.08, 0.5, 3.2)
+radius = 0.5
+height = 0.35
+material = SubResource("Mat_negro")
+
+[node name="RuedaIzq1" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -1.08, 0.5, -1.2)
+radius = 0.5
+height = 0.35
+material = SubResource("Mat_negro")
+
+[node name="RuedaDer1" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 1.08, 0.5, -1.2)
+radius = 0.5
+height = 0.35
+material = SubResource("Mat_negro")
+
+[node name="RuedaIzq2" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, -1.08, 0.5, -2.6)
+radius = 0.5
+height = 0.35
+material = SubResource("Mat_negro")
+
+[node name="RuedaDer2" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 1.08, 0.5, -2.6)
+radius = 0.5
+height = 0.35
+material = SubResource("Mat_negro")

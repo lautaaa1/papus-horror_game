@@ -23,7 +23,7 @@ Medidores ocultos: **Resentimiento** y **Apego**. Pablo siempre te mira fijo ant
 | Tomás Moyano | Moya | Burlista, pesado, risa obsesiva falsa. Principal en enmoñar a Pablo. Fan de los autos, moto 110 negra. Lo joden con que el Valen es su novio | Chupín de jean roto, zapatillas negras, remera "AMO RACING Y AXEL" |
 | Francisco Sosa | Sosa / Fran | Arisco, sabelotodo, ragebaitero, discute con Pablo. Chistes tipo "a este lo banco...giendo", "lo vi de día...ndose", "eso es papu...to". Auto: Gol destruido, sin una rueda, cartel "EL GOLEM" | Remera de Boca, short negro, zapatillas negras, anteojos |
 | Gustavo Ferreira | Tavo | El más amigo de Pablo, el que menos lo descansa; si Pablo se mete con él, se pone al nivel de Moya. Sus insultos le duelen más a Pablo | En cuero, short de jean baggy, zapatillas negras |
-| Lautaro Peralta | Supra | Tranquilo pero descansero, cada diálogo termina con ":v", ojeras de estudiar. Se mudó para estudiar en la UTN | Jean baggy, zapatillas negras, gorra Yeezy Gap con llamas |
+| Lautaro Peralta | Supra | Tranquilo pero descansero, cada diálogo termina con ":v", ojeras de estudiar. Estudia en la FaMAF (UNC) | Jean baggy, zapatillas negras, gorra Yeezy Gap con llamas |
 | Mauricio Páez | Mauri | Tranquilo, risa contagiosa, zurdo, fan de Bregman, defiende al Che. Fan #1 de Kanye; odia a Luquitas Rodríguez por poser. SE RÍE EN MAYÚSCULAS después de cada moño | Remera blanca con la cara de Kanye, short marrón, zapatillas de cuero |
 | Tomás Gómez | Tomi / el papu tom | Callado, temperamental, el más alto. Celia (su madre) lo mandó a hacer Uber. Trata mal a la familia | — |
 | Sebas | — | Amigo alejado del grupo, oculto. Novia: **Nikki Hive** (easter egg) | — |
@@ -48,7 +48,7 @@ Medidores ocultos: **Resentimiento** y **Apego**. Pablo siempre te mira fijo ant
 | Cuartel de bomberos de Dock Sud | Tavo |
 | Fábrica de Nelson (padre de Mauri) — mural del Che | Mauri |
 | Cueva con una sola luz y una compu (afuera, el Golem) | Sosa |
-| UTN (exterior), banquito | Supra |
+| FaMAF, UNC (exterior), banquito | Supra |
 | **Transición**: Uber de Tomi. En cada zona está el auto de la Celia con Tomi al lado; le hablás y elegís destino (disponible tras la primera interacción con el grupo) | Tomi |
 
 ## Los 7 días (todas las noches hay llamada de Discord)

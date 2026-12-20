@@ -36,3 +36,4 @@
 | 2026-12-20 | Se viaja hablando con Tomi al lado de su auto en cada nivel (T-037); se saca el celular (T-029) | Pedido del usuario: más personaje que un menú; el viaje (T-030) no cambia. |
 | 2026-12-20 | Torres: edificio (cáscara + interiores por nivel) y núcleo aparte con ascensor y escalera unidos por pasarelas; escaleras con escalones solo visuales y rampa invisible | Se parece a las torres reales y el núcleo es un punto de tensión; la rampa evita que el `CharacterBody3D` se trabe en los escalones. |
 | 2026-12-20 | Decoración repetida (ventanas, fajas, balcones) generada en un `CSGCombiner3D` por escena | Una sola malla por grupo en vez de cientos de nodos sueltos. |
+| 2026-12-20 | Carteles de las fachadas con `Label3D` (sin texturas) y props propios de cada zona en `src/levels/<zona>/props/` | Se leen los nombres reales sin romper la regla de blockout sin texturas; cada zona guarda lo suyo. |
