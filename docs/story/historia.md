@@ -49,11 +49,11 @@ Medidores ocultos: **Resentimiento** y **Apego**. Pablo siempre te mira fijo ant
 | Fábrica de Nelson (padre de Mauri) — mural del Che | Mauri |
 | Cueva con una sola luz y una compu (afuera, el Golem) | Sosa |
 | UTN (exterior), banquito | Supra |
-| **Transición**: Uber de Tomi. Se llama desde el celular (desbloqueado tras la primera interacción con el grupo) y se elige destino | Tomi |
+| **Transición**: Uber de Tomi. En cada zona está el auto de la Celia con Tomi al lado; le hablás y elegís destino (disponible tras la primera interacción con el grupo) | Tomi |
 
 ## Los 7 días (todas las noches hay llamada de Discord)
 1. **Mudanza.** Pablo te encara en el ascensor, normal y buena onda, y te ayuda con una caja. Discord: te presentan y aparece el primer moño.
-2. **El grupo.** Juntada en persona, más moños, Pablo te mira cuando elegís. Se desbloquea Tomi en el celular.
+2. **El grupo.** Juntada en persona, más moños, Pablo te mira cuando elegís. Tomi empieza a llevarte en el auto.
 3. **Noche en Racing.** Moya descansa mucho a Pablo y todos se ríen. Moya se va solo en la 110 y Pablo "se va también". Discord: Moya conectado pero mudo; su risa falsa suena en loop.
 4. **Moya no contesta.** "Estará con el Valen." Recorrido por zonas. Empiezan las pistas (Pablo fija la mirada en alguien, sabe cosas). Arranca la mecánica de avisar.
 5. **Las grietas.** Exploración, distinta según el camino. Posible encuentro oculto con Sebas. Discord: Pablo comparte pantalla y se ve algo que no debería.

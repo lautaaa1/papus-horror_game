@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/juegos_futbol.tscn" id="11_juegos_futbol"]
 [ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/juegos.tscn" id="12_juegos"]
 [ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/fondo.tscn" id="13_fondo"]
+[ext_resource type="PackedScene" path="res://src/entities/auto_tomi/auto_tomi.tscn" id="14_auto_tomi"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
 sky_top_color = Color(0.01, 0.012, 0.03, 1)
@@ -449,3 +450,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -11)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -28.5)
 
 [node name="Fondo" parent="." instance=ExtResource("13_fondo")]
+
+[node name="AutoTomi" parent="." instance=ExtResource("14_auto_tomi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 6)

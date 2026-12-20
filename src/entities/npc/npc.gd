@@ -2,6 +2,7 @@ class_name Npc
 extends CharacterBody3D
 
 signal talk_requested(dialogue: DialogueLine)
+signal interacted
 
 const GROUP: StringName = &"npcs"
 const BASE_HEIGHT: float = 1.8
@@ -53,5 +54,6 @@ func _apply_body_shapes() -> void:
 
 
 func _on_interacted() -> void:
+	interacted.emit()
 	if dialogue:
 		talk_requested.emit(dialogue)

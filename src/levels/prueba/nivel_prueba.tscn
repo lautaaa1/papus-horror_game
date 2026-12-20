@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="PackedScene" path="res://src/levels/prueba/objeto_prueba.tscn" id="1_objeto"]
+[ext_resource type="PackedScene" path="res://src/entities/auto_tomi/auto_tomi.tscn" id="2_auto_tomi"]
 
 [node name="NivelPrueba" type="Node3D"]
 
@@ -30,3 +31,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.2, -3)
 
 [node name="Parada" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4)
+
+[node name="AutoTomi" parent="." instance=ExtResource("2_auto_tomi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 6.5)

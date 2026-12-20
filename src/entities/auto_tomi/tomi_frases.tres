@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TomiFrases" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/entities/auto_tomi/tomi_frases.gd" id="1_tomi_frases"]
+
+[resource]
+script = ExtResource("1_tomi_frases")
+speaker = "Tomi"
+saludos = Array[String](["Qué pasa pa, todo bien? ¿Te llevo en el auto de la Celia?", "Soy el papu tom, ¿te llevo a algún lado papu?", "Subí papu, que si no hago viajes la Celia me saca el auto.", "¿A dónde vamos, papu? Dale que no tengo todo el día.", "Ey papu, ¿pinta un viajecito?"])
+opcion_no_viajar = "No, todo bien papu"
+no_disponible = "Hoy no laburo papu, la Celia me sacó las llaves."

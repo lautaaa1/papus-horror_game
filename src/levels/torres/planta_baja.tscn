@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/moya.png" id="7_textura_moya"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/supra.png" id="8_textura_supra"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/fran.png" id="9_textura_fran"]
-[ext_resource type="Texture2D" path="res://assets/textures/personajes/tomi.png" id="10_textura_tomi"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/gorra.tscn" id="11_gorra"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/accesorios/gorra_gap.png" id="12_textura_gorra_gap"]
 
@@ -116,11 +115,3 @@ cap_texture = ExtResource("12_textura_gorra_gap")
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.5, 0, -7.4)
 character_texture = ExtResource("9_textura_fran")
 height_m = 1.71
-
-[node name="Tomi" parent="." instance=ExtResource("1_npc")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -6.2)
-character_texture = ExtResource("10_textura_tomi")
-height_m = 1.8
-body_shapes = Dictionary[StringName, float]({
-&"Gordito": 1.0
-})

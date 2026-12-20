@@ -17,14 +17,14 @@ El mapa **no es un mundo abierto continuo**: cada zona es un nivel propio (`src/
 Motivo: la historia ya plantea la transición por Uber eligiendo destino; niveles separados son más livianos, se prueban solos con F5 y se construyen de a uno.
 
 ## Cómo se pasa de una zona a otra
-1. El jugador abre el **celular** (tecla `Tab`) y entra a la app de Uber.
-2. Elige destino de una lista (las zonas, menos en la que está).
+1. En cada nivel, al lado de la `Parada`, está el auto de la Celia con Tomi parado al lado (`src/entities/auto_tomi/auto_tomi.tscn`).
+2. Le hablás con `E`: tira un saludo al azar (`tomi_frases.tres`) y las opciones son los destinos (las zonas, menos en la que está) más "No, todo bien papu".
 3. Fundido a negro, línea corta ("Tomi te lleva a Plaza Racing..."), se carga el nivel.
 4. Aparece en la **parada** de esa zona (`Marker3D` llamado `Parada`).
 
 Datos de cada zona en un `Resource` `ZoneData` (`src/systems/travel/zonas/<id>.tres`): `id`, `nombre` visible, `escena`, `spawn` (por defecto `Parada`). Agregar una zona = un `.tres` nuevo, sin tocar código.
 
-La app de Uber se desbloquea en el día 2 (historia). Hasta que exista el sistema de días, queda habilitada con un `@export` para probar.
+Tomi empieza a llevarte el día 2 (historia). Hasta que exista el sistema de días, se habilita con `uber_unlocked` en `main`; si está en `false`, Tomi dice que hoy no labura.
 
 ## Spawns
 - Cada nivel tiene un nodo `Spawns` con `Marker3D` hijos con nombre: `Parada` (llegada en Uber) y los que haga falta (`Cama`, `Hall`...).

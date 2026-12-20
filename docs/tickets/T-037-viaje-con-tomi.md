@@ -1,6 +1,6 @@
 # T-037: Viajar con el papu tom
 
-**Estado:** Pendiente
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-037-viaje-con-tomi`
 
@@ -33,12 +33,12 @@ Es la forma de moverse entre zonas (historia: Tomi hace Uber porque la Celia lo 
 Opción para no viajar: "No, todo bien papu". No disponible: "Hoy no laburo papu, la Celia me sacó las llaves."
 
 ## Criterios de aceptación
-- [ ] En torres, Plaza Racing y el nivel de prueba están el auto y Tomi al lado; en el hall de la PB ya no está Tomi.
-- [ ] Hablarle a Tomi con E muestra un saludo al azar y los destinos (sin la zona actual) + "No, todo bien papu".
-- [ ] Elegir un destino hace el fundido y te deja en la `Parada` de esa zona, al lado del auto.
-- [ ] "No, todo bien papu" cierra el diálogo y devuelve el control.
-- [ ] Con `uber_unlocked = false` Tomi dice la frase de no disponible y no lleva a ningún lado.
-- [ ] `Tab` ya no hace nada y no queda código del celular.
+- [x] En torres, Plaza Racing y el nivel de prueba están el auto y Tomi al lado; en el hall de la PB ya no está Tomi.
+- [x] Hablarle a Tomi con E muestra un saludo al azar y los destinos (sin la zona actual) + "No, todo bien papu".
+- [x] Elegir un destino hace el fundido y te deja en la `Parada` de esa zona, al lado del auto.
+- [x] "No, todo bien papu" cierra el diálogo y devuelve el control.
+- [x] Con `uber_unlocked = false` Tomi dice la frase de no disponible y no lleva a ningún lado.
+- [x] `Tab` ya no hace nada y no queda código del celular.
 
 ## Fuera de alcance
 - Que el auto se mueva o se vea el viaje adentro del auto.

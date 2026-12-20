@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/entities/auto_tomi/auto_tomi.gd" id="1_auto_tomi"]
+[ext_resource type="Resource" path="res://src/entities/auto_tomi/tomi_frases.tres" id="2_frases"]
+[ext_resource type="PackedScene" path="res://src/entities/npc/npc.tscn" id="3_npc"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/tomi.png" id="4_textura_tomi"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_auto"]
+albedo_color = Color(0.55, 0.56, 0.58, 1)
+metallic = 0.5
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_vidrio"]
+albedo_color = Color(0.05, 0.06, 0.08, 1)
+metallic = 0.3
+roughness = 0.15
+
+[sub_resource type="StandardMaterial3D" id="Mat_rueda"]
+albedo_color = Color(0.04, 0.04, 0.04, 1)
+
+[node name="AutoTomi" type="Node3D"]
+script = ExtResource("1_auto_tomi")
+frases = ExtResource("2_frases")
+
+[node name="Auto" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Carroceria" type="CSGBox3D" parent="Auto"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+size = Vector3(4, 0.6, 1.7)
+material = SubResource("Mat_auto")
+
+[node name="Cabina" type="CSGBox3D" parent="Auto"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.1, 0)
+size = Vector3(2.2, 0.6, 1.5)
+material = SubResource("Mat_vidrio")
+
+[node name="RuedaDelIzq" type="CSGCylinder3D" parent="Auto"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 1.3, 0.3, -0.8)
+radius = 0.3
+height = 0.22
+material = SubResource("Mat_rueda")
+
+[node name="RuedaDelDer" type="CSGCylinder3D" parent="Auto"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 1.3, 0.3, 0.8)
+radius = 0.3
+height = 0.22
+material = SubResource("Mat_rueda")
+
+[node name="RuedaTrasIzq" type="CSGCylinder3D" parent="Auto"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -1.3, 0.3, -0.8)
+radius = 0.3
+height = 0.22
+material = SubResource("Mat_rueda")
+
+[node name="RuedaTrasDer" type="CSGCylinder3D" parent="Auto"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -1.3, 0.3, 0.8)
+radius = 0.3
+height = 0.22
+material = SubResource("Mat_rueda")
+
+[node name="Tomi" parent="." instance=ExtResource("3_npc")]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.3, 0, -1.4)
+character_texture = ExtResource("4_textura_tomi")
+height_m = 1.8
+body_shapes = Dictionary[StringName, float]({
+&"Gordito": 1.0
+})

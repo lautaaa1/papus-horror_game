@@ -4,7 +4,10 @@ extends Node3D
 @export var zones: Array[ZoneData] = []
 @export var uber_unlocked: bool = true
 
+const TRAVEL_TAG_PREFIX: String = "viaje_"
+
 var _traveling: bool = false
+var _chosen_zone: ZoneData = null
 
 @onready var _level_loader: LevelLoader = $LevelLoader
 @onready var _player: Player = $Player
@@ -12,7 +15,6 @@ var _traveling: bool = false
 @onready var _dialogue_runner: DialogueRunner = $DialogueRunner
 @onready var _dialogue_box: DialogueBox = $DialogueBox
 @onready var _pablo_meters: PabloMeters = $PabloMeters
-@onready var _celular: Celular = $Celular
 @onready var _transicion: Transicion = $Transicion
 
 
@@ -20,7 +22,6 @@ func _ready() -> void:
 	_player.interaction_ray.prompt_shown.connect(_hud.show_prompt)
 	_player.interaction_ray.prompt_hidden.connect(_hud.hide_prompt)
 	_connect_dialogue()
-	_connect_celular()
 	_level_loader.level_loaded.connect(_on_level_loaded)
 	_level_loader.load_zone(start_zone)
 
@@ -28,12 +29,19 @@ func _ready() -> void:
 func _on_level_loaded(level: Node3D, spawn: Transform3D) -> void:
 	_player.global_transform = spawn
 	_connect_npcs(level)
+	_connect_autos(level)
 
 
 func _connect_npcs(level: Node3D) -> void:
 	for npc: Npc in get_tree().get_nodes_in_group(Npc.GROUP):
 		if level.is_ancestor_of(npc):
 			npc.talk_requested.connect(_dialogue_runner.start)
+
+
+func _connect_autos(level: Node3D) -> void:
+	for auto: AutoTomi in get_tree().get_nodes_in_group(AutoTomi.GROUP):
+		if level.is_ancestor_of(auto):
+			auto.ride_requested.connect(_on_ride_requested)
 
 
 func _connect_dialogue() -> void:
@@ -44,19 +52,47 @@ func _connect_dialogue() -> void:
 	_dialogue_box.advance_requested.connect(_dialogue_runner.advance)
 	_dialogue_box.choice_selected.connect(_dialogue_runner.choose)
 	_dialogue_runner.choice_made.connect(_pablo_meters.apply_choice)
+	_dialogue_runner.choice_made.connect(_on_choice_made)
+	_dialogue_runner.dialogue_finished.connect(_on_dialogue_finished)
 
 
-func _connect_celular() -> void:
-	_celular.open_requested.connect(_on_celular_open_requested)
-	_celular.closed.connect(_player.set_controls_enabled.bind(true))
-	_celular.destination_chosen.connect(_travel)
-
-
-func _on_celular_open_requested() -> void:
-	if _traveling or _dialogue_runner.is_running():
+func _on_ride_requested(frases: TomiFrases) -> void:
+	if _traveling:
 		return
-	_player.set_controls_enabled(false)
-	_celular.open(_destinations(), uber_unlocked)
+	_dialogue_runner.start(_ride_dialogue(frases))
+
+
+func _ride_dialogue(frases: TomiFrases) -> DialogueLine:
+	var line := DialogueLine.new()
+	line.speaker = frases.speaker
+	if not uber_unlocked:
+		line.text = frases.no_disponible
+		return line
+	line.text = frases.saludo_al_azar()
+	for zone: ZoneData in _destinations():
+		var choice := DialogueChoice.new()
+		choice.text = zone.nombre
+		choice.tag = StringName(TRAVEL_TAG_PREFIX + zone.id)
+		line.choices.append(choice)
+	var stay := DialogueChoice.new()
+	stay.text = frases.opcion_no_viajar
+	line.choices.append(stay)
+	return line
+
+
+func _on_choice_made(tag: StringName) -> void:
+	for zone: ZoneData in zones:
+		if zone != null and tag == StringName(TRAVEL_TAG_PREFIX + zone.id):
+			_chosen_zone = zone
+			return
+
+
+func _on_dialogue_finished() -> void:
+	if _chosen_zone == null:
+		return
+	var zone := _chosen_zone
+	_chosen_zone = null
+	_travel(zone)
 
 
 func _travel(zone: ZoneData) -> void:
