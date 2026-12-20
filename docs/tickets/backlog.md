@@ -68,5 +68,6 @@ Orden sugerido: T-039 → T-040 → T-041 → T-046 → T-047 → T-042 (incluye
 | T-046 | Animaciones por código de los NPCs: respiración, mirar al jugador y caminar (`walk_to`) | Hecho |
 | T-047 | Cinemática de llegada: Tomi te trae en su auto hasta las torres charlando (por qué te mudás, Tomi y el auto de la Celia) | Hecho |
 | T-042 | Día 1, la mudanza: cajas al lado de la parada para llevar una por una; Pablo en el palier, charla y te ayuda; no se duerme hasta dejar todas (incluye T-045) | Hecho |
-| T-043 | Llamada de Discord a la noche: presentación y primer moño | En revisión |
-| T-044 | Diálogos de cada amigo en su zona, usando el nombre del avatar | Pendiente |
+| T-043 | Llamada de Discord a la noche: presentación y primer moño | Hecho |
+| T-044 | Diálogos de cada amigo en su zona, usando el nombre del avatar | En revisión |
+| T-048 | Música del menú (OST-MENUPAPUS): suena en el menú y el creador de avatar, se apaga antes de la primera cinemática | En revisión |

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/farol.tscn" id="3_farol"]
 [ext_resource type="PackedScene" path="res://src/entities/auto_tomi/auto_tomi.tscn" id="4_auto_tomi"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/npc.tscn" id="90_npc"]
+[ext_resource type="Resource" path="res://assets/dialogos/supra/charlas.tres" id="99_charlas_supra"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/supra.png" id="91_textura_supra"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/gorra.tscn" id="92_gorra"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/accesorios/gorra_gap.png" id="93_textura_gorra_gap"]
@@ -2315,6 +2316,7 @@ omni_range = 6
 [node name="Supra" parent="." instance=ExtResource("90_npc")]
 transform = Transform3D(0.41, 0, -0.9121, 0, 1, 0, 0.9121, 0, 0.41, 9.35, 0, -5.7)
 character_texture = ExtResource("91_textura_supra")
+charlas = ExtResource("99_charlas_supra")
 height_m = 1.74
 body_shapes = Dictionary[StringName, float]({
 &"Baggy": 1.0

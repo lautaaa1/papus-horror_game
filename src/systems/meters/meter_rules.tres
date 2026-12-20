@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="MeterRules" format=3]
+[gd_resource type="Resource" script_class="MeterRules" format=3 uid="uid://c4m4fsk88yvi7"]
 
-[ext_resource type="Script" path="res://src/systems/meters/meter_rules.gd" id="1_rules"]
-[ext_resource type="Script" path="res://src/systems/meters/choice_effect.gd" id="2_effect"]
+[ext_resource type="Script" uid="uid://cmgnncbohqcpn" path="res://src/systems/meters/meter_rules.gd" id="1_rules"]
+[ext_resource type="Script" uid="uid://bugocsil2ys1a" path="res://src/systems/meters/choice_effect.gd" id="2_effect"]
 
 [sub_resource type="Resource" id="Efecto_reir"]
 script = ExtResource("2_effect")

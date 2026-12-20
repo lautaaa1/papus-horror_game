@@ -2,6 +2,7 @@ class_name Npc
 extends CharacterBody3D
 
 signal talk_requested(dialogue: DialogueLine)
+signal chat_requested(charlas: CharlasNpc)
 signal interacted
 signal arrived
 
@@ -15,6 +16,8 @@ const TURN_SPEED: float = 8.0
 @export var body_mesh: MeshInstance3D
 @export_range(1.4, 2.0, 0.01, "suffix:m") var height_m: float = BASE_HEIGHT
 @export var dialogue: DialogueLine
+## Si tiene charlas, se usan en vez de [member dialogue].
+@export var charlas: CharlasNpc
 ## Formas del maniquí (blend shapes de tools/maniqui/formas.py): nombre → 0 a 1.
 @export var body_shapes: Dictionary[StringName, float] = {}
 @export_range(0.5, 4.0, 0.1, "suffix:m/s") var walk_speed: float = 1.3
@@ -91,5 +94,7 @@ func _apply_body_shapes() -> void:
 
 func _on_interacted() -> void:
 	interacted.emit()
-	if dialogue:
+	if charlas:
+		chat_requested.emit(charlas)
+	elif dialogue:
 		talk_requested.emit(dialogue)

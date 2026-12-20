@@ -8,3 +8,4 @@ extends Resource
 @export var cajas_entregadas: int = 0
 @export var pablo_ayudo: bool = false
 @export var llamada_hecha: bool = false
+@export var conocidos: Array[StringName] = []

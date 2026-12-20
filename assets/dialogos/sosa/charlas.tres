@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="CharlasNpc" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[ext_resource type="Script" path="res://src/systems/dialogue/charlas_npc.gd" id="3_charlas"]
+
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Cualquier cosa de compus o de jueguitos, preguntame. Sé de todo. Casi todo. Bastante."
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Sin una rueda y anda igual. Bueno, no anda. Pero tiene presencia, down."
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="C2"]
+script = ExtResource("2_choice")
+text = "¿El Gol sin una rueda?"
+next = SubResource("L1")
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Por fin alguien con criterio. A este lo banco...giendo. JAJA mentira."
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="C4"]
+script = ExtResource("2_choice")
+text = "Sí, es hermoso."
+next = SubResource("L3")
+
+[sub_resource type="Resource" id="L5"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "¿Viste el Golem afuera?"
+choices = Array[ExtResource("2_choice")]([SubResource("C2"), SubResource("C4")])
+
+[sub_resource type="Resource" id="L6"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Esa compu la armé yo. Le puse una placa que ni llegó a Argentina todavía. Bah, más o menos."
+next = SubResource("L5")
+
+[sub_resource type="Resource" id="L7"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Bienvenido a mi cueva. Una luz, una compu. No necesito más, boludin."
+next = SubResource("L6")
+
+[sub_resource type="Resource" id="L8"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Uh, vino el cordobés. ¿Qué hacés, wachin?"
+next = SubResource("L7")
+
+[sub_resource type="Resource" id="L9"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "¿Sabías que si dejás la compu prendida toda la noche dura más? Lo leí en algún lado. Creo."
+
+[sub_resource type="Resource" id="L10"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Al Moya lo vi de día...ndose. JAJAJA ¿Entendiste, boludin?"
+
+[sub_resource type="Resource" id="L11"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Me terminé el Dark Souls sin morir. Bueno, morí. Pero pocas veces. Doscientas."
+
+[sub_resource type="Resource" id="L12"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "La memoria RAM se limpia soplándola. Es así, wachin, no me discutas."
+
+[sub_resource type="Resource" id="L13"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Pablo dice que sabe de compus. Pablo no sabe ni reiniciar el router, down."
+
+[sub_resource type="Resource" id="L14"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Ese juego que te gusta es papu...to. Bah, no sé cuál te gusta. Pero seguro que sí."
+
+[sub_resource type="Resource" id="L15"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "El Golem va a volver a andar. Le falta una rueda, el motor y que alguien lo empuje. Detalles."
+
+[resource]
+script = ExtResource("3_charlas")
+id = &"sosa"
+primera = SubResource("L8")
+randoms = Array[ExtResource("1_line")]([SubResource("L9"), SubResource("L10"), SubResource("L11"), SubResource("L12"), SubResource("L13"), SubResource("L14"), SubResource("L15")])

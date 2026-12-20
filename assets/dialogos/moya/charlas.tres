@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="CharlasNpc" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[ext_resource type="Script" path="res://src/systems/dialogue/charlas_npc.gd" id="3_charlas"]
+
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "Y si te preguntan por el Valen, yo no lo conozco, eh. JAJAJA... No, en serio, pelotudo."
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "Che, ¿ya lo conociste bien a Pablo? Ya vas a ver, boludo. Es un show JAJAJA"
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "JAJAJA pobre. Bueno, che, si querés te llevo atrás. Pero agarrate, eh."
+next = SubResource("L1")
+
+[sub_resource type="Resource" id="C3"]
+script = ExtResource("2_choice")
+text = "No, ni auto tengo."
+next = SubResource("L2")
+
+[sub_resource type="Resource" id="L4"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "¿Y qué tenías? Seguro una porquería al lado de la mía JAJAJA"
+next = SubResource("L1")
+
+[sub_resource type="Resource" id="C5"]
+script = ExtResource("2_choice")
+text = "Sí, en Córdoba tenía."
+next = SubResource("L4")
+
+[sub_resource type="Resource" id="L6"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "¿Vos tenés moto?"
+choices = Array[ExtResource("2_choice")]([SubResource("C3"), SubResource("C5")])
+
+[sub_resource type="Resource" id="L7"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "¿Te gusta la plaza? Acá vengo con la 110. Mirala, es una nave, boludo."
+next = SubResource("L6")
+
+[sub_resource type="Resource" id="L8"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "¡Che, mirá quién vino! El nuevo. {nombre}, ¿no? JAJAJA"
+next = SubResource("L7")
+
+[sub_resource type="Resource" id="L9"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "Hoy en el laburo el Pipi se tropezó con una caja y se cayó de jeta, boludo. Me quedé media hora riéndome JAJAJA"
+
+[sub_resource type="Resource" id="L10"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "Le cambié el escape a la 110. Ahora suena como un avión, che. Los vecinos me odian JAJAJA"
+
+[sub_resource type="Resource" id="L11"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "¿Viste el Civic que pasó recién? Ese motor lo conozco de memoria, boludo. Algún día me compro uno."
+
+[sub_resource type="Resource" id="L12"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "Le debo una guita al Topo... a mi viejo, el Diego. Si lo ves no le digas que estoy acá, ¿eh? JAJAJA"
+
+[sub_resource type="Resource" id="L13"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "Sí, me recibí del secundario a los veinte, ¿y qué, pelotudo? Lo importante es terminar JAJAJA"
+
+[sub_resource type="Resource" id="L14"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "El Pipi me pidió que no lo cargue más. Así que ahora le digo Pipí, con acento. JAJAJAJA"
+
+[sub_resource type="Resource" id="L15"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "Che, ¿te enteraste de lo que dijo Pablo ayer? No, no te voy a contar. Pero fue terrible JAJAJA"
+
+[resource]
+script = ExtResource("3_charlas")
+id = &"moya"
+primera = SubResource("L8")
+randoms = Array[ExtResource("1_line")]([SubResource("L9"), SubResource("L10"), SubResource("L11"), SubResource("L12"), SubResource("L13"), SubResource("L14"), SubResource("L15")])

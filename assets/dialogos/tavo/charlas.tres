@@ -1,0 +1,97 @@
+[gd_resource type="Resource" script_class="CharlasNpc" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[ext_resource type="Script" path="res://src/systems/dialogue/charlas_npc.gd" id="3_charlas"]
+
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Y no le des bola a los chicos cuando lo joden a Pablo. Es un buen pibe, de verdad."
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "¡Amigooo! Un día traigo el joystick y te cago a palos con Terry Bogard, tonto."
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="C2"]
+script = ExtResource("2_choice")
+text = "Sí, me encantan."
+next = SubResource("L1")
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Ya vas a aprender, boludo. Te enseño los combos de Ryu, son fáciles."
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="C4"]
+script = ExtResource("2_choice")
+text = "No mucho."
+next = SubResource("L3")
+
+[sub_resource type="Resource" id="L5"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "¿Vos jugás a los de pelea? ¿KOF, Street Fighter?"
+choices = Array[ExtResource("2_choice")]([SubResource("C2"), SubResource("C4")])
+
+[sub_resource type="Resource" id="L6"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "¿Ya te acomodaste en las torres? Si necesitás una mano con algo, avisame, eh. En serio."
+next = SubResource("L5")
+
+[sub_resource type="Resource" id="L7"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Acá laburo yo. Bombero voluntario, che. A veces no pasa nada en toda la noche y a veces no paramos."
+next = SubResource("L6")
+
+[sub_resource type="Resource" id="L8"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "¡Amigooo! {nombre}, ¿cómo andás? Pasá, pasá, este es el cuartel."
+next = SubResource("L7")
+
+[sub_resource type="Resource" id="L9"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Mi vieja me manda tuppers al cuartel. Los chicos me cargan, pero después se los comen todos, che."
+
+[sub_resource type="Resource" id="L10"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Anoche bajamos un gato de un árbol. Sí, como en las películas. El gato me arañó todo, amigooo."
+
+[sub_resource type="Resource" id="L11"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Jugué al KOF 98 con el Mauri. Agarró a Iori y me ganó tres seguidas. Tonto, no lo invito más. Mentira, sí."
+
+[sub_resource type="Resource" id="L12"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "A veces pienso que la vida es eso, che: estar con los pibes, laburar y que tu familia esté bien. ¿Qué más querés?"
+
+[sub_resource type="Resource" id="L13"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Si alguna vez ves humo raro en las torres, me llamás primero a mí, ¿eh? No te hagas el héroe, boludo."
+
+[sub_resource type="Resource" id="L14"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "El Hadouken de Ryu sale con abajo, adelante y golpe. Si no te sale es porque sos tonto. Te quiero igual."
+
+[sub_resource type="Resource" id="L15"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Pablo me dijo que le caíste bien. Eso es bueno, amigooo. Pablo no dice eso de cualquiera."
+
+[resource]
+script = ExtResource("3_charlas")
+id = &"tavo"
+primera = SubResource("L8")
+randoms = Array[ExtResource("1_line")]([SubResource("L9"), SubResource("L10"), SubResource("L11"), SubResource("L12"), SubResource("L13"), SubResource("L14"), SubResource("L15")])

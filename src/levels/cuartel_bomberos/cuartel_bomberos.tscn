@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/arbol.tscn" id="4_arbol"]
 [ext_resource type="PackedScene" path="res://src/entities/auto_tomi/auto_tomi.tscn" id="5_auto_tomi"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/npc.tscn" id="90_npc"]
+[ext_resource type="Resource" path="res://assets/dialogos/tavo/charlas.tres" id="99_charlas_tavo"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/tavo.png" id="91_textura_tavo"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
@@ -1447,6 +1448,7 @@ omni_range = 4
 [node name="Tavo" parent="." instance=ExtResource("90_npc")]
 transform = Transform3D(0.8944, 0, -0.4472, 0, 1, 0, 0.4472, 0, 0.8944, 2.3, 0, -4.6)
 character_texture = ExtResource("91_textura_tavo")
+charlas = ExtResource("99_charlas_tavo")
 height_m = 1.74
 body_shapes = Dictionary[StringName, float]({
 &"BaggyShort": 1.0

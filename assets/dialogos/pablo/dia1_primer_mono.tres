@@ -1,22 +1,12 @@
-[gd_resource type="Resource" script_class="DialogueLine" format=3]
+[gd_resource type="Resource" script_class="DialogueLine" format=3 uid="uid://bdysytivxcvse"]
 
-[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
-[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[ext_resource type="Script" uid="uid://do5vaphv1r31b" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" uid="uid://xsxc1pvvbpan" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
 
 [sub_resource type="Resource" id="Linea_reir"]
 script = ExtResource("1_line")
 speaker = "Pablo"
 text = "Ah, re gracioso el nuevo... Ya te vas a acomodar con estos."
-
-[sub_resource type="Resource" id="Linea_callar"]
-script = ExtResource("1_line")
-speaker = "Pablo"
-text = "...Bueno. Nos vemos, vecino."
-
-[sub_resource type="Resource" id="Linea_defender"]
-script = ExtResource("1_line")
-speaker = "Pablo"
-text = "Gracias, amigo. Vos sos distinto a estos."
 
 [sub_resource type="Resource" id="Opcion_reir"]
 script = ExtResource("2_choice")
@@ -24,11 +14,21 @@ text = "(Reírte) JAJAJA ¿la das, Pablo?"
 tag = &"reir"
 next = SubResource("Linea_reir")
 
+[sub_resource type="Resource" id="Linea_callar"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "...Bueno. Nos vemos, vecino."
+
 [sub_resource type="Resource" id="Opcion_callar"]
 script = ExtResource("2_choice")
 text = "(Quedarte callado) ..."
 tag = &"callar"
 next = SubResource("Linea_callar")
+
+[sub_resource type="Resource" id="Linea_defender"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Gracias, amigo. Vos sos distinto a estos."
 
 [sub_resource type="Resource" id="Opcion_defender"]
 script = ExtResource("2_choice")

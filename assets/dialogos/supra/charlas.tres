@@ -1,0 +1,115 @@
+[gd_resource type="Resource" script_class="CharlasNpc" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[ext_resource type="Script" path="res://src/systems/dialogue/charlas_npc.gd" id="3_charlas"]
+
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Bueno, me vuelvo a estudiar. Un rato. Después juego un mapa :v"
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "¡Eh, papu! Un día nos armamos una partida. Si sos manco te digo down, eh :v"
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="C2"]
+script = ExtResource("2_choice")
+text = "Sí, algo."
+next = SubResource("L1")
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Ah, bue. Down. Mentira, culia, yo te enseño :v"
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="C4"]
+script = ExtResource("2_choice")
+text = "No, nada."
+next = SubResource("L3")
+
+[sub_resource type="Resource" id="L5"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "¿Vos jugás al Counter?"
+choices = Array[ExtResource("2_choice")]([SubResource("C2"), SubResource("C4")])
+
+[sub_resource type="Resource" id="L6"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Mañana rindo Análisis II y no entiendo nada. Bah, nunca entiendo nada y apruebo igual :v"
+next = SubResource("L5")
+
+[sub_resource type="Resource" id="L7"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Banco una banda. Yo acá vivo, boludo, entre el banquito y los parciales :v"
+next = SubResource("L6")
+
+[sub_resource type="Resource" id="L8"]
+script = ExtResource("1_line")
+speaker = "{nombre}"
+text = "Sí, me trajo el Tomi."
+next = SubResource("L7")
+
+[sub_resource type="Resource" id="L9"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "¡Eh, {nombre}! ¿Viniste hasta la FaMAF, culiado? :v"
+next = SubResource("L8")
+
+[sub_resource type="Resource" id="L10"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Anoche jugué al Counter hasta las cinco, boludo. Me quedé dormido en la clase de Álgebra :v"
+
+[sub_resource type="Resource" id="L11"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "¿Sabés lo que es tener parcial a las ocho de la mañana un lunes, culiado? Es la muerte :v"
+
+[sub_resource type="Resource" id="L12"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Banco una banda, papu :v"
+
+[sub_resource type="Resource" id="L13"]
+script = ExtResource("1_line")
+speaker = "{nombre}"
+text = "Yo te creo."
+next = SubResource("L12")
+
+[sub_resource type="Resource" id="L14"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Anoche hice un ace en Mirage. Nadie lo vio. Nadie me cree :v"
+next = SubResource("L13")
+
+[sub_resource type="Resource" id="L15"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "El Sosa dice que sabe más de compus que los profes de acá. Down. Bah, capaz que sí :v"
+
+[sub_resource type="Resource" id="L16"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Vos que sos de Córdoba, ¿no extrañás el fernet bien hecho? En Buenos Aires lo hacen re mal, culia :v"
+
+[sub_resource type="Resource" id="L17"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Me compré un mouse nuevo con la plata del apunte. No me preguntes cómo voy a estudiar :v"
+
+[sub_resource type="Resource" id="L18"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Si me ves dormido en el banquito no me despiertes, boludo. Estoy estudiando con los ojos cerrados :v"
+
+[resource]
+script = ExtResource("3_charlas")
+id = &"supra"
+primera = SubResource("L9")
+randoms = Array[ExtResource("1_line")]([SubResource("L10"), SubResource("L11"), SubResource("L14"), SubResource("L15"), SubResource("L16"), SubResource("L17"), SubResource("L18")])

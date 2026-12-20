@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://1wsarqe2wtss"]
 
-[ext_resource type="Script" path="res://src/entities/player/player.gd" id="1_player"]
-[ext_resource type="Script" path="res://src/systems/interaction/interaction_ray.gd" id="2_interaction_ray"]
+[ext_resource type="Script" uid="uid://dnww3y7ynccb2" path="res://src/entities/player/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://dpmg4ldhdv5hu" path="res://src/systems/interaction/interaction_ray.gd" id="2_interaction_ray"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.35
@@ -9,29 +9,28 @@ height = 1.8
 
 [sub_resource type="StandardMaterial3D" id="Mat_carton"]
 albedo_color = Color(0.62, 0.45, 0.27, 1)
-roughness = 1.0
 
 [sub_resource type="BoxMesh" id="Mesh_caja"]
 material = SubResource("Mat_carton")
 size = Vector3(0.5, 0.4, 0.45)
 
-[node name="Player" type="CharacterBody3D"]
+[node name="Player" type="CharacterBody3D" unique_id=1656775982]
 collision_layer = 2
 collision_mask = 9
 script = ExtResource("1_player")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1479679037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_body")
 
-[node name="Head" type="Node3D" parent="."]
+[node name="Head" type="Node3D" parent="." unique_id=606868930]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Head"]
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1153859071]
 current = true
 
-[node name="InteractionRay" type="RayCast3D" parent="Head/Camera3D"]
+[node name="InteractionRay" type="RayCast3D" parent="Head/Camera3D" unique_id=207043103]
 unique_name_in_owner = true
 target_position = Vector3(0, 0, -2)
 collision_mask = 4
@@ -39,9 +38,9 @@ collide_with_areas = true
 collide_with_bodies = false
 script = ExtResource("2_interaction_ray")
 
-[node name="CajaEnMano" type="MeshInstance3D" parent="Head/Camera3D"]
+[node name="CajaEnMano" type="MeshInstance3D" parent="Head/Camera3D" unique_id=177786881]
 unique_name_in_owner = true
-visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, -0.55)
+visible = false
 cast_shadow = 0
 mesh = SubResource("Mesh_caja")

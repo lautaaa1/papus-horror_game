@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/arbol.tscn" id="2_arbol"]
 [ext_resource type="PackedScene" path="res://src/entities/auto_tomi/auto_tomi.tscn" id="3_auto_tomi"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/npc.tscn" id="90_npc"]
+[ext_resource type="Resource" path="res://assets/dialogos/sosa/charlas.tres" id="99_charlas_sosa"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/fran.png" id="91_textura_fran"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
@@ -1306,4 +1307,5 @@ omni_range = 2
 [node name="Sosa" parent="." instance=ExtResource("90_npc")]
 transform = Transform3D(-0.8087, 0, -0.5882, 0, 1, 0, 0.5882, 0, -0.8087, 0.7, 0, -8.55)
 character_texture = ExtResource("91_textura_fran")
+charlas = ExtResource("99_charlas_sosa")
 height_m = 1.71

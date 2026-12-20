@@ -14,6 +14,8 @@ const BED_SAVE_TAG: StringName = &"cama_guardar"
 const ARRIVAL_SPAWN: StringName = &"Parada"
 const NAME_TOKEN: String = "{nombre}"
 const MUDANZA_DAY: int = 1
+const MENU_MUSIC_FADE: float = 2.0
+const MUTED_DB: float = -40.0
 
 var avatar: AvatarData = AvatarData.new()
 
@@ -26,6 +28,7 @@ var _cajas_entregadas: int = 0
 var _pablo_ayudo: bool = false
 var _llamada_hecha: bool = false
 var _in_call: bool = false
+var _conocidos: Array[StringName] = []
 
 @onready var _level_loader: LevelLoader = $LevelLoader
 @onready var _player: Player = $Player
@@ -40,6 +43,7 @@ var _in_call: bool = false
 @onready var _save_system: SaveSystem = $SaveSystem
 @onready var _menu: MenuPrincipal = $MenuPrincipal
 @onready var _llamada: LlamadaDiscord = $LlamadaDiscord
+@onready var _menu_music: AudioStreamPlayer = $MusicaMenu
 
 
 func _ready() -> void:
@@ -59,6 +63,7 @@ func _start_game() -> void:
 	if skip_menus_for_testing:
 		_play_day_card(false)
 		return
+	_play_menu_music()
 	_menu.open(_save_system.has_save())
 
 
@@ -73,7 +78,9 @@ func _on_continue_requested() -> void:
 	_cajas_entregadas = data.cajas_entregadas
 	_pablo_ayudo = data.pablo_ayudo
 	_llamada_hecha = data.llamada_hecha
+	_conocidos = data.conocidos.duplicate()
 	_menu.close()
+	_stop_menu_music()
 	_play_day_card(true)
 
 
@@ -87,7 +94,9 @@ func _on_avatar_confirmed(data: AvatarData) -> void:
 	_cajas_entregadas = 0
 	_pablo_ayudo = false
 	_llamada_hecha = false
+	_conocidos.clear()
 	_creador_avatar.close()
+	_stop_menu_music()
 	_play_arrival()
 
 
@@ -95,6 +104,24 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _in_arrival and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_dialogue_runner.stop()
+
+
+func _play_menu_music() -> void:
+	var mp3 := _menu_music.stream as AudioStreamMP3
+	if mp3 != null:
+		mp3.loop = true
+	_menu_music.play()
+
+
+func _stop_menu_music() -> void:
+	if not _menu_music.playing:
+		return
+	var volume := _menu_music.volume_db
+	var tween := create_tween()
+	tween.tween_property(_menu_music, "volume_db", MUTED_DB, MENU_MUSIC_FADE)
+	await tween.finished
+	_menu_music.stop()
+	_menu_music.volume_db = volume
 
 
 func _play_arrival() -> void:
@@ -147,6 +174,7 @@ func _save_game() -> void:
 	data.cajas_entregadas = _cajas_entregadas
 	data.pablo_ayudo = _pablo_ayudo
 	data.llamada_hecha = _llamada_hecha
+	data.conocidos = _conocidos.duplicate()
 	_save_system.save_game(data)
 
 
@@ -164,6 +192,17 @@ func _connect_npcs(level: Node3D) -> void:
 	for npc: Npc in get_tree().get_nodes_in_group(Npc.GROUP):
 		if level.is_ancestor_of(npc):
 			npc.talk_requested.connect(_dialogue_runner.start)
+			npc.chat_requested.connect(_on_npc_chat)
+
+
+func _on_npc_chat(charlas: CharlasNpc) -> void:
+	if _dialogue_runner.is_running():
+		return
+	if charlas.id in _conocidos:
+		_dialogue_runner.start(charlas.random_line())
+		return
+	_conocidos.append(charlas.id)
+	_dialogue_runner.start(charlas.primera)
 
 
 func _connect_autos(level: Node3D) -> void:

@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" path="res://src/ui/menu_principal/menu_principal.tscn" id="32_menu_principal"]
 [ext_resource type="Resource" path="res://src/systems/travel/zonas/llegada.tres" id="33_zona_llegada"]
 [ext_resource type="PackedScene" path="res://src/ui/llamada_discord/llamada_discord.tscn" id="34_llamada"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/OST-MENUPAPUS.mp3" id="35_musica_menu"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("0_main")
@@ -74,3 +75,7 @@ script = ExtResource("31_save_system")
 [node name="MenuPrincipal" parent="." instance=ExtResource("32_menu_principal")]
 
 [node name="LlamadaDiscord" parent="." instance=ExtResource("34_llamada")]
+
+[node name="MusicaMenu" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("35_musica_menu")
+volume_db = -6.0

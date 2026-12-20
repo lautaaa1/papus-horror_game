@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/fondo.tscn" id="13_fondo"]
 [ext_resource type="PackedScene" path="res://src/entities/auto_tomi/auto_tomi.tscn" id="14_auto_tomi"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/npc.tscn" id="15_npc"]
+[ext_resource type="Resource" path="res://assets/dialogos/moya/charlas.tres" id="99_charlas_moya"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/moya.png" id="16_textura_moya"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
@@ -459,4 +460,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 6)
 [node name="Moya" parent="." instance=ExtResource("15_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -0.8)
 character_texture = ExtResource("16_textura_moya")
+charlas = ExtResource("99_charlas_moya")
 height_m = 1.68
