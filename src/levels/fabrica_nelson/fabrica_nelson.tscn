@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" path="res://assets/textures/murales/che.png" id="1_che"]
 [ext_resource type="PackedScene" path="res://src/entities/auto_tomi/auto_tomi.tscn" id="2_auto_tomi"]
 [ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/arbol.tscn" id="3_arbol"]
+[ext_resource type="PackedScene" path="res://src/entities/npc/npc.tscn" id="90_npc"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/mauri.png" id="91_textura_mauri"]
+[ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/peluca_rulos.tscn" id="92_peluca_rulos"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
 sky_top_color = Color(0.01, 0.012, 0.03, 1)
@@ -2218,3 +2221,15 @@ light_color = Color(1, 0.9, 0.7, 1)
 light_energy = 0.5
 shadow_enabled = true
 omni_range = 5
+
+[node name="Mauri" parent="." instance=ExtResource("90_npc")]
+transform = Transform3D(0.0629, 0, 0.998, 0, 1, 0, -0.998, 0, 0.0629, -5.6, 0, 1.5)
+character_texture = ExtResource("91_textura_mauri")
+height_m = 1.65
+
+[node name="Cabeza" type="BoneAttachment3D" parent="Mauri"]
+bone_name = "Head"
+use_external_skeleton = true
+external_skeleton = NodePath("../Modelo/Esqueleto/Skeleton3D")
+
+[node name="PelucaRulos" parent="Mauri/Cabeza" instance=ExtResource("92_peluca_rulos")]

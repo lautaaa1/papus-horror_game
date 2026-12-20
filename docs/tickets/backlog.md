@@ -51,6 +51,6 @@ Cambio del 2026-12-20: antes de seguir con las zonas, T-037 (viaje con Tomi) y d
 | T-033 | Fábrica de Nelson: la Metalúrgica Avellaneda (C. Larralde 1697) como la real, con el mural del Che en la fachada | Hecho |
 | T-034 | La cueva de Sosa: cueva de piedra con el setup adentro y el Golem (Gol rojo sin una rueda, "EL GOLEM :V") afuera | Hecho |
 | T-035 | FaMAF (UNC, Córdoba) como la real, con el banquito (antes UTN) | Hecho |
-| T-036 | Cada amigo en su zona (Pablo, Moya y Tomi ya resueltos; el resto espera en la plaza de las torres) | Pendiente |
+| T-036 | Cada amigo en su zona (Tavo en el cuartel, Mauri en la fábrica, Sosa en la cueva, Supra en la FaMAF) | Hecho |
 | T-037 | Viajar con el papu tom: su auto y él en cada nivel, le hablás y elegís destino; se saca el celular | Hecho |
 | T-038 | Torres como las reales: edificio de ladrillo, núcleo con ascensor y escalera, pasarelas, depto nuevo y plaza con juegos; amigos fuera del hall | Hecho |

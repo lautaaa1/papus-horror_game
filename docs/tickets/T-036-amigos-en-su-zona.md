@@ -1,24 +1,27 @@
 # T-036: Cada amigo en su zona
 
-**Estado:** Pendiente
+**Estado:** Hecho
 **Tipo:** feature
 **Rama:** `feature/T-036-amigos-en-su-zona`
 
 ## Qué
-Mover a cada NPC del hall de la PB a su sector.
+Mover a cada NPC a su zona: los que quedaban en la plaza de las torres pasan al cuartel, la fábrica, la cueva y la FaMAF.
 
 ## Para qué / Cuándo
 Cierra la Etapa 3: el mapa queda poblado según `docs/historia.md`.
 
 ## Cómo
-- Pablo (pasillo del 1°) y Moya (Plaza Racing) ya quedaron en su lugar con T-038. Mauri, Tavo, Supra y Fran están por ahora en la plaza de las torres (`torres.tscn`, nodo `Personajes`): moverlos a Tavo → cuartel; Mauri → fábrica (frente al mural del Che, en la vereda); Sosa → cueva (en la compu); Supra → el banquito de la FaMAF (`Bancos/Banquito` en `famaf.tscn`).
-- Mover también sus accesorios (peluca de Mauri, gorra de Supra, anteojos) con el mismo `BoneAttachment3D`.
-- Cada uno mirando hacia la `Parada` o hacia donde llega el jugador.
+- Pablo (pasillo del 1°) y Moya (Plaza Racing) ya quedaron en su lugar con T-038; Tomi está en cada nivel con su auto (T-037).
+- Se sacaron Mauri, Tavo, Supra y Fran de `torres.tscn` (nodo `Personajes` queda solo con Pablo) junto con sus recursos.
+- Tavo → `cuartel_bomberos.tscn`: en el galpón al lado de la autobomba, mirando al portón.
+- Mauri → `fabrica_nelson.tscn`: en la vereda frente al mural del Che, mirando a la `Parada`; peluca de rulos en su `BoneAttachment3D`.
+- Sosa (Fran) → `cueva.tscn`: parado al lado de la silla, mirando la compu.
+- Supra → `famaf.tscn`: al lado del banquito, mirando a la `Parada`; gorra Yeezy Gap en su `BoneAttachment3D`.
 
 ## Criterios de aceptación
-- [ ] Cada amigo está en su zona y ninguno queda en el hall.
-- [ ] Los accesorios siguen pegados a la cabeza.
-- [ ] Se puede hablar con cada uno después de viajar a su zona.
+- [x] Cada amigo está en su zona y ninguno queda en el hall ni en la plaza de las torres.
+- [x] Los accesorios siguen pegados a la cabeza.
+- [x] Se puede interactuar con cada uno después de viajar a su zona (solo Pablo tiene diálogo por ahora; los demás, en el ticket de sus diálogos).
 
 ## Fuera de alcance
 - Tomi: ya queda al lado de su auto en cada nivel con T-037.
