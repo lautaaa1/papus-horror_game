@@ -3,8 +3,11 @@ extends Node3D
 @export var start_zone: ZoneData
 @export var zones: Array[ZoneData] = []
 @export var uber_unlocked: bool = true
+@export var show_avatar_creator: bool = true
 
 const TRAVEL_TAG_PREFIX: String = "viaje_"
+
+var avatar: AvatarData = AvatarData.new()
 
 var _traveling: bool = false
 var _chosen_zone: ZoneData = null
@@ -16,6 +19,7 @@ var _chosen_zone: ZoneData = null
 @onready var _dialogue_box: DialogueBox = $DialogueBox
 @onready var _pablo_meters: PabloMeters = $PabloMeters
 @onready var _transicion: Transicion = $Transicion
+@onready var _creador_avatar: CreadorAvatar = $CreadorAvatar
 
 
 func _ready() -> void:
@@ -24,6 +28,21 @@ func _ready() -> void:
 	_connect_dialogue()
 	_level_loader.level_loaded.connect(_on_level_loaded)
 	_level_loader.load_zone(start_zone)
+	_start_avatar_creation()
+
+
+func _start_avatar_creation() -> void:
+	if not show_avatar_creator:
+		return
+	_player.set_controls_enabled(false)
+	_creador_avatar.avatar_confirmed.connect(_on_avatar_confirmed)
+	_creador_avatar.open()
+
+
+func _on_avatar_confirmed(data: AvatarData) -> void:
+	avatar = data
+	_creador_avatar.close()
+	_player.set_controls_enabled(true)
 
 
 func _on_level_loaded(level: Node3D, spawn: Transform3D) -> void:

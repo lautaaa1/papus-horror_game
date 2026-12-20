@@ -54,3 +54,16 @@ Cambio del 2026-12-20: antes de seguir con las zonas, T-037 (viaje con Tomi) y d
 | T-036 | Cada amigo en su zona (Tavo en el cuartel, Mauri en la fábrica, Sosa en la cueva, Supra en la FaMAF) | Hecho |
 | T-037 | Viajar con el papu tom: su auto y él en cada nivel, le hablás y elegís destino; se saca el celular | Hecho |
 | T-038 | Torres como las reales: edificio de ladrillo, núcleo con ascensor y escalera, pasarelas, depto nuevo y plaza con juegos; amigos fuera del hall | Hecho |
+
+# Backlog — Etapa 4: la historia jugable
+
+Orden sugerido: T-039 → T-040 → T-041 → T-042 → T-043 → T-044.
+
+| Ticket | Descripción | Estado |
+|---|---|---|
+| T-039 | Creador de avatar al arrancar: nombre, piel, pelo (estilo y color), ojos, ropa de arriba y de abajo con color, zapatillas, contextura; vista previa 3D | En revisión |
+| T-040 | Sistema de días (1 a 7): qué día es y qué está habilitado (Tomi desde el día 2) | Pendiente |
+| T-041 | Guardado: automático al empezar cada día y manual en la cama (incluye el avatar) | Pendiente |
+| T-042 | Día 1, la mudanza: Pablo en el ascensor, la caja y el primer diálogo con decisiones | Pendiente |
+| T-043 | Llamada de Discord a la noche: presentación y primer moño | Pendiente |
+| T-044 | Diálogos de cada amigo en su zona, usando el nombre del avatar | Pendiente |

@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/creador_avatar/creador_avatar.gd" id="1_creador"]
+[ext_resource type="Resource" path="res://src/entities/avatar/avatar_opciones.tres" id="2_opciones"]
+[ext_resource type="PackedScene" path="res://src/ui/creador_avatar/selector_opcion.tscn" id="3_selector"]
+[ext_resource type="PackedScene" path="res://src/entities/avatar/avatar.tscn" id="4_avatar"]
+
+[sub_resource type="Environment" id="Env_vista"]
+background_mode = 1
+background_color = Color(0.05, 0.045, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.6, 0.65, 1)
+ambient_light_energy = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_piso"]
+albedo_color = Color(0.16, 0.15, 0.17, 1)
+roughness = 1.0
+
+[node name="CreadorAvatar" type="CanvasLayer"]
+layer = 15
+visible = false
+script = ExtResource("1_creador")
+opciones = ExtResource("2_opciones")
+selector_scene = ExtResource("3_selector")
+
+[node name="Pantalla" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fondo" type="ColorRect" parent="Pantalla"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.045, 0.06, 1)
+
+[node name="Columnas" type="HBoxContainer" parent="Pantalla"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 30.0
+offset_right = -40.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+
+[node name="Vista" type="SubViewportContainer" parent="Pantalla/Columnas"]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="Pantalla/Columnas/Vista"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(600, 660)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Pantalla/Columnas/Vista/Viewport"]
+environment = SubResource("Env_vista")
+
+[node name="Camara" type="Camera3D" parent="Pantalla/Columnas/Vista/Viewport"]
+transform = Transform3D(1, 0, 0, 0, 0.9962, 0.0872, 0, -0.0872, 0.9962, 0, 1.1, 3.4)
+fov = 32.0
+
+[node name="LuzPrincipal" type="DirectionalLight3D" parent="Pantalla/Columnas/Vista/Viewport"]
+transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 3, 2)
+light_energy = 1.1
+
+[node name="LuzRelleno" type="OmniLight3D" parent="Pantalla/Columnas/Vista/Viewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.5, 1.5)
+light_color = Color(0.6, 0.7, 1, 1)
+light_energy = 0.5
+omni_range = 6.0
+
+[node name="Piso" type="CSGCylinder3D" parent="Pantalla/Columnas/Vista/Viewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+radius = 0.7
+height = 0.04
+sides = 32
+material = SubResource("Mat_piso")
+
+[node name="Pivot" type="Node3D" parent="Pantalla/Columnas/Vista/Viewport"]
+unique_name_in_owner = true
+
+[node name="Avatar" parent="Pantalla/Columnas/Vista/Viewport/Pivot" instance=ExtResource("4_avatar")]
+unique_name_in_owner = true
+
+[node name="Panel" type="VBoxContainer" parent="Pantalla/Columnas"]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Titulo" type="Label" parent="Pantalla/Columnas/Panel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "CREÁ TU PERSONAJE"
+
+[node name="Subtitulo" type="Label" parent="Pantalla/Columnas/Panel"]
+modulate = Color(0.7, 0.7, 0.72, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Sos el nuevo de las torres de Dock Sud."
+
+[node name="FilaNombre" type="HBoxContainer" parent="Pantalla/Columnas/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EtiquetaNombre" type="Label" parent="Pantalla/Columnas/Panel/FilaNombre"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Nombre"
+
+[node name="Nombre" type="LineEdit" parent="Pantalla/Columnas/Panel/FilaNombre"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+placeholder_text = "¿Cómo te llamás?"
+max_length = 16
+
+[node name="Opciones" type="VBoxContainer" parent="Pantalla/Columnas/Panel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Botones" type="HBoxContainer" parent="Pantalla/Columnas/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="AlAzar" type="Button" parent="Pantalla/Columnas/Panel/Botones"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Al azar"
+
+[node name="Empezar" type="Button" parent="Pantalla/Columnas/Panel/Botones"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+disabled = true
+text = "Empezar"

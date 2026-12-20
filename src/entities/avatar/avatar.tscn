@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/entities/avatar/avatar.gd" id="1_avatar"]
+[ext_resource type="PackedScene" path="res://assets/models/personajes/base/maniqui.glb" id="2_modelo"]
+[ext_resource type="Shader" path="res://src/entities/avatar/avatar.gdshader" id="3_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/avatar/avatar_regiones.png" id="4_regiones"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/avatar/avatar_detalle.png" id="5_detalle"]
+[ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/peluca_rulos.tscn" id="6_peluca"]
+[ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/gorra.tscn" id="7_gorra"]
+
+[sub_resource type="ShaderMaterial" id="Mat_avatar"]
+resource_local_to_scene = true
+shader = ExtResource("3_shader")
+shader_parameter/regiones = ExtResource("4_regiones")
+shader_parameter/detalle = ExtResource("5_detalle")
+
+[node name="Avatar" type="Node3D" node_paths=PackedStringArray("body_mesh")]
+script = ExtResource("1_avatar")
+body_mesh = NodePath("Modelo/Esqueleto/Skeleton3D/Cuerpo")
+
+[node name="Modelo" parent="." instance=ExtResource("2_modelo")]
+
+[node name="Skeleton3D" parent="Modelo/Esqueleto" index="0"]
+bones/13/rotation = Quaternion(-0.608761, 0, 0, 0.793353)
+bones/19/rotation = Quaternion(-0.608761, 0, 0, 0.793353)
+
+[node name="Cuerpo" parent="Modelo/Esqueleto/Skeleton3D" index="0"]
+surface_material_override/0 = SubResource("Mat_avatar")
+
+[node name="Cabeza" type="BoneAttachment3D" parent="."]
+bone_name = "Head"
+use_external_skeleton = true
+external_skeleton = NodePath("../Modelo/Esqueleto/Skeleton3D")
+
+[node name="PelucaRulos" parent="Cabeza" instance=ExtResource("6_peluca")]
+unique_name_in_owner = true
+visible = false
+
+[node name="Gorra" parent="Cabeza" instance=ExtResource("7_gorra")]
+unique_name_in_owner = true
+visible = false
