@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/entities/player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://src/systems/interaction/interaction_ray.gd" id="2_interaction_ray"]
@@ -6,6 +6,14 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.35
 height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_carton"]
+albedo_color = Color(0.62, 0.45, 0.27, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="Mesh_caja"]
+material = SubResource("Mat_carton")
+size = Vector3(0.5, 0.4, 0.45)
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2
@@ -30,3 +38,10 @@ collision_mask = 4
 collide_with_areas = true
 collide_with_bodies = false
 script = ExtResource("2_interaction_ray")
+
+[node name="CajaEnMano" type="MeshInstance3D" parent="Head/Camera3D"]
+unique_name_in_owner = true
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, -0.55)
+cast_shadow = 0
+mesh = SubResource("Mesh_caja")

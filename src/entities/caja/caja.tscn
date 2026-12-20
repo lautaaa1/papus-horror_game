@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/entities/caja/caja.gd" id="1_caja"]
+[ext_resource type="Script" path="res://src/systems/interaction/interactable.gd" id="2_interactable"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_carton"]
+albedo_color = Color(0.62, 0.45, 0.27, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_cinta"]
+albedo_color = Color(0.78, 0.68, 0.48, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="Mesh_caja"]
+material = SubResource("Mat_carton")
+size = Vector3(0.5, 0.4, 0.45)
+
+[sub_resource type="BoxMesh" id="Mesh_cinta"]
+material = SubResource("Mat_cinta")
+size = Vector3(0.08, 0.41, 0.46)
+
+[sub_resource type="BoxShape3D" id="Shape_caja"]
+size = Vector3(0.55, 0.45, 0.5)
+
+[node name="Caja" type="Node3D"]
+script = ExtResource("1_caja")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("Mesh_caja")
+
+[node name="Cinta" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("Mesh_cinta")
+
+[node name="Interactable" type="Area3D" parent="."]
+unique_name_in_owner = true
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_interactable")
+prompt_text = "Agarrar caja"
+
+[node name="Zona" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("Shape_caja")

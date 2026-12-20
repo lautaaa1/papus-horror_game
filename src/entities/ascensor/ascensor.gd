@@ -1,3 +1,4 @@
+class_name Ascensor
 extends Node3D
 
 const PARADA_SCENE: PackedScene = preload("res://src/entities/ascensor/parada.tscn")
@@ -40,6 +41,18 @@ func go_to(index: int) -> void:
 	await tween.finished
 	_moving = false
 	_update_doors()
+
+
+## Deja la cabina en un piso sin animación (para cortes de escena).
+func place_at(index: int) -> void:
+	_moving = false
+	_current_floor = index
+	_cabin.position.y = floor_heights[index]
+	_update_doors()
+
+
+func cabin() -> AnimatableBody3D:
+	return _cabin
 
 
 func _add_parada(index: int) -> void:

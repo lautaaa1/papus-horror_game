@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "...Nos vemos mañana, amigo. ¡Y conectate al Discord!"
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Tengo que ir a jugar al Rob Run, me espera mi novi... digo, mi amigo, el Dengue."
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Bueno, yo me bajo acá. Tu caja te la dejo acá adentro del ascensor, ¿dale?"
+next = SubResource("L1")
+
+[resource]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Este ascensor es más lento que el Tomi hablando, amigo."
+next = SubResource("L2")

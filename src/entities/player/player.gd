@@ -5,6 +5,9 @@ const MAX_PITCH_DEG: float = 89.0
 
 @export var walk_speed: float = 3.0
 @export var mouse_sensitivity: float = 0.002
+@export var carry_speed: float = 1.8
+
+var carrying: bool = false
 
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _controls_enabled: bool = true
@@ -12,6 +15,7 @@ var _controls_enabled: bool = true
 @onready var interaction_ray: InteractionRay = %InteractionRay
 @onready var _head: Node3D = %Head
 @onready var _camera: Camera3D = $Head/Camera3D
+@onready var _carried_box: Node3D = %CajaEnMano
 
 
 func _ready() -> void:
@@ -37,8 +41,9 @@ func _physics_process(delta: float) -> void:
 	if _controls_enabled:
 		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction: Vector3 = (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
-	velocity.x = direction.x * walk_speed
-	velocity.z = direction.z * walk_speed
+	var speed := carry_speed if carrying else walk_speed
+	velocity.x = direction.x * speed
+	velocity.z = direction.z * speed
 
 	move_and_slide()
 
@@ -48,6 +53,11 @@ func set_controls_enabled(enabled: bool) -> void:
 	interaction_ray.set_active(enabled)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if enabled else Input.MOUSE_MODE_VISIBLE
 
+
+
+func set_carrying(value: bool) -> void:
+	carrying = value
+	_carried_box.visible = value
 
 
 func make_camera_current() -> void:

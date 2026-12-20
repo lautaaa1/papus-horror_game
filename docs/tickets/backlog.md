@@ -63,10 +63,10 @@ Orden sugerido: T-039 → T-040 → T-041 → T-046 → T-047 → T-042 (incluye
 |---|---|---|
 | T-039 | Creador de avatar al arrancar: nombre, piel, pelo (estilo y color), ojos, ropa de arriba y de abajo con color, zapatillas, contextura; vista previa 3D | Hecho |
 | T-040 | Sistema de días (1 a 7): qué día es y qué está habilitado (Tomi desde el día 2); se pasa de día durmiendo en la cama y aparece el cartel del día | Hecho |
-| T-045 | Tareas del día: no se puede dormir hasta terminar lo que hay que hacer ese día | Pendiente |
+| T-045 | Tareas del día: no se puede dormir hasta terminar lo que hay que hacer ese día | En revisión (con T-042) |
 | T-041 | Guardado: una sola partida (avatar, día, medidores de Pablo), automático al empezar cada día y manual en la cama ("Dormir" / "Solo guardar"); menú principal con Continuar y Nueva partida | Hecho |
 | T-046 | Animaciones por código de los NPCs: respiración, mirar al jugador y caminar (`walk_to`) | Hecho |
-| T-047 | Cinemática de llegada: Tomi te trae en su auto hasta las torres charlando (por qué te mudás, Tomi y el auto de la Celia) | En revisión |
-| T-042 | Día 1, la mudanza: cajas al lado de la parada para llevar una por una; Pablo en el palier, charla y te ayuda; no se duerme hasta dejar todas (incluye T-045) | Pendiente |
+| T-047 | Cinemática de llegada: Tomi te trae en su auto hasta las torres charlando (por qué te mudás, Tomi y el auto de la Celia) | Hecho |
+| T-042 | Día 1, la mudanza: cajas al lado de la parada para llevar una por una; Pablo en el palier, charla y te ayuda; no se duerme hasta dejar todas (incluye T-045) | En revisión |
 | T-043 | Llamada de Discord a la noche: presentación y primer moño | Pendiente |
 | T-044 | Diálogos de cada amigo en su zona, usando el nombre del avatar | Pendiente |

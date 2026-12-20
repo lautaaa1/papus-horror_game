@@ -15,8 +15,9 @@ func _ready() -> void:
 	_screen.hide()
 
 
-func cover(zone_name: String) -> void:
-	_line_label.text = LINE_FORMAT % zone_name
+## Sin [param custom_line] muestra "Tomi te lleva a <zona>...".
+func cover(zone_name: String, custom_line: String = "") -> void:
+	_line_label.text = custom_line if not custom_line.is_empty() else LINE_FORMAT % zone_name
 	_screen.show()
 	await _fade_to(1.0)
 	await get_tree().create_timer(hold_duration).timeout

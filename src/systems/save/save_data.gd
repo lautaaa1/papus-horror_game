@@ -5,3 +5,5 @@ extends Resource
 @export var dia: int = 1
 @export var resentimiento: int = 0
 @export var apego: int = 0
+@export var cajas_entregadas: int = 0
+@export var pablo_ayudo: bool = false

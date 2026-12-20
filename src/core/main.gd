@@ -13,6 +13,7 @@ const BED_SLEEP_TAG: StringName = &"cama_dormir"
 const BED_SAVE_TAG: StringName = &"cama_guardar"
 const ARRIVAL_SPAWN: StringName = &"Parada"
 const NAME_TOKEN: String = "{nombre}"
+const MUDANZA_DAY: int = 1
 
 var avatar: AvatarData = AvatarData.new()
 
@@ -21,6 +22,8 @@ var _after_dialogue: Callable = Callable()
 var _bed: Cama = null
 var _level: Node3D = null
 var _in_arrival: bool = false
+var _cajas_entregadas: int = 0
+var _pablo_ayudo: bool = false
 
 @onready var _level_loader: LevelLoader = $LevelLoader
 @onready var _player: Player = $Player
@@ -64,6 +67,8 @@ func _on_continue_requested() -> void:
 	avatar = data.avatar
 	_day_cycle.set_day(data.dia)
 	_pablo_meters.restore(data.resentimiento, data.apego)
+	_cajas_entregadas = data.cajas_entregadas
+	_pablo_ayudo = data.pablo_ayudo
 	_menu.close()
 	_play_day_card(true)
 
@@ -75,6 +80,8 @@ func _on_new_game_requested() -> void:
 
 func _on_avatar_confirmed(data: AvatarData) -> void:
 	avatar = data
+	_cajas_entregadas = 0
+	_pablo_ayudo = false
 	_creador_avatar.close()
 	_play_arrival()
 
@@ -132,15 +139,19 @@ func _save_game() -> void:
 	data.dia = _day_cycle.current.numero
 	data.resentimiento = _pablo_meters.resentment
 	data.apego = _pablo_meters.attachment
+	data.cajas_entregadas = _cajas_entregadas
+	data.pablo_ayudo = _pablo_ayudo
 	_save_system.save_game(data)
 
 
 func _on_level_loaded(level: Node3D, spawn: Transform3D) -> void:
 	_level = level
 	_player.global_transform = spawn
+	_player.set_carrying(false)
 	_connect_npcs(level)
 	_connect_autos(level)
 	_connect_camas(level)
+	_connect_tareas(level)
 
 
 func _connect_npcs(level: Node3D) -> void:
@@ -159,6 +170,46 @@ func _connect_camas(level: Node3D) -> void:
 	for cama: Cama in get_tree().get_nodes_in_group(Cama.GROUP):
 		if level.is_ancestor_of(cama):
 			cama.used.connect(_on_bed_used)
+
+
+func _connect_tareas(level: Node3D) -> void:
+	for mudanza: Mudanza in get_tree().get_nodes_in_group(Mudanza.GROUP):
+		if level.is_ancestor_of(mudanza):
+			mudanza.dialogue_requested.connect(_on_task_dialogue)
+			mudanza.cut_requested.connect(_cut)
+			mudanza.progressed.connect(_on_mudanza_progressed)
+			mudanza.setup(_day_cycle.current.numero == MUDANZA_DAY, _cajas_entregadas, _pablo_ayudo, _player)
+
+
+func _on_task_dialogue(line: DialogueLine, after: Callable) -> void:
+	if _dialogue_runner.is_running():
+		return
+	_after_dialogue = after
+	_dialogue_runner.start(line)
+
+
+func _on_mudanza_progressed(delivered: int, pablo_helped: bool) -> void:
+	_cajas_entregadas = delivered
+	_pablo_ayudo = pablo_helped
+
+
+func _cut(line: String, action: Callable, after: Callable) -> void:
+	_traveling = true
+	_player.set_controls_enabled(false)
+	await _transicion.cover("", line)
+	action.call()
+	await _transicion.reveal()
+	_traveling = false
+	_player.set_controls_enabled(true)
+	after.call()
+
+
+func _pending_task_text() -> String:
+	for tarea: Mudanza in get_tree().get_nodes_in_group(Mudanza.GROUP):
+		var text := tarea.pending_text()
+		if not text.is_empty():
+			return text
+	return ""
 
 
 func _connect_dialogue() -> void:
@@ -209,8 +260,9 @@ func _on_bed_used(cama: Cama) -> void:
 		return
 	_bed = cama
 	var line := DialogueLine.new()
-	line.text = cama.pregunta
-	if _day_cycle.has_next_day():
+	var pending := _pending_task_text()
+	line.text = cama.pregunta if pending.is_empty() else pending
+	if pending.is_empty() and _day_cycle.has_next_day():
 		line.choices.append(_choice(cama.opcion_dormir, BED_SLEEP_TAG))
 	line.choices.append(_choice(cama.opcion_guardar, BED_SAVE_TAG))
 	line.choices.append(_choice(cama.opcion_nada))
