@@ -1,0 +1,93 @@
+class_name LlamadaDiscord
+extends CanvasLayer
+## Pantalla de llamada estilo Discord: un cuadro por participante, el que habla se ilumina.
+
+const TILE_SIZE: Vector2 = Vector2(220, 165)
+const TILE_COLOR: Color = Color(0.17, 0.18, 0.19)
+const SPEAKING_COLOR: Color = Color(0.14, 0.65, 0.35)
+const AVATAR_COLOR: Color = Color(0.35, 0.4, 0.95)
+const BORDER: int = 3
+
+var _tiles: Dictionary[String, StyleBoxFlat] = {}
+
+@onready var _grid: GridContainer = %Grilla
+@onready var _canal: Label = %Canal
+
+
+func _ready() -> void:
+	hide()
+
+
+func open(data: LlamadaData, player_name: String) -> void:
+	for child: Node in _grid.get_children():
+		child.queue_free()
+	_tiles.clear()
+	_canal.text = data.canal
+	for participante: ParticipanteLlamada in data.participantes:
+		_add_tile(participante.nombre, participante.foto)
+	_add_tile(player_name, null)
+	show()
+
+
+func close() -> void:
+	hide()
+
+
+func set_speaker(speaker: String) -> void:
+	for tile_name: String in _tiles:
+		_tiles[tile_name].border_color = SPEAKING_COLOR if tile_name == speaker else TILE_COLOR
+
+
+func _anchor(control: Control, anchor_min: Vector2, anchor_max: Vector2, offsets: Rect2) -> void:
+	control.anchor_left = anchor_min.x
+	control.anchor_top = anchor_min.y
+	control.anchor_right = anchor_max.x
+	control.anchor_bottom = anchor_max.y
+	control.offset_left = offsets.position.x
+	control.offset_top = offsets.position.y
+	control.offset_right = offsets.position.x + offsets.size.x
+	control.offset_bottom = offsets.position.y + offsets.size.y
+
+
+func _add_tile(tile_name: String, foto: Texture2D) -> void:
+	var style := StyleBoxFlat.new()
+	style.bg_color = TILE_COLOR
+	style.border_color = TILE_COLOR
+	style.set_border_width_all(BORDER)
+	style.set_corner_radius_all(8)
+	style.set_content_margin_all(BORDER)
+	var tile := PanelContainer.new()
+	tile.custom_minimum_size = TILE_SIZE
+	tile.add_theme_stylebox_override("panel", style)
+	var content := Control.new()
+	tile.add_child(content)
+	if foto != null:
+		var picture := TextureRect.new()
+		picture.texture = foto
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		picture.set_anchors_preset(Control.PRESET_FULL_RECT)
+		picture.clip_contents = true
+		content.add_child(picture)
+	else:
+		var circle := Label.new()
+		circle.text = tile_name.left(1).to_upper()
+		circle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		circle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		circle.add_theme_font_size_override("font_size", 56)
+		var circle_style := StyleBoxFlat.new()
+		circle_style.bg_color = AVATAR_COLOR
+		circle_style.set_corner_radius_all(48)
+		circle.add_theme_stylebox_override("normal", circle_style)
+		_anchor(circle, Vector2(0.5, 0.5), Vector2(0.5, 0.5), Rect2(-48, -48, 96, 96))
+		content.add_child(circle)
+	var name_label := Label.new()
+	name_label.text = " %s " % tile_name
+	var name_style := StyleBoxFlat.new()
+	name_style.bg_color = Color(0, 0, 0, 0.6)
+	name_style.set_corner_radius_all(4)
+	name_label.add_theme_stylebox_override("normal", name_style)
+	_anchor(name_label, Vector2(0, 1), Vector2(0, 1), Rect2(6, -32, 0, 26))
+	content.add_child(name_label)
+	_grid.add_child(tile)
+	_tiles[tile_name] = style

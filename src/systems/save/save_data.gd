@@ -7,3 +7,4 @@ extends Resource
 @export var apego: int = 0
 @export var cajas_entregadas: int = 0
 @export var pablo_ayudo: bool = false
+@export var llamada_hecha: bool = false

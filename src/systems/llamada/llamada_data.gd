@@ -1,0 +1,10 @@
+class_name LlamadaData
+extends Resource
+## La llamada de Discord de una noche: quiénes están y qué se dice.
+
+@export var participantes: Array[ParticipanteLlamada] = []
+@export var dialogue: DialogueLine
+@export_multiline var aviso: String = "(Te suena el celular. Llamada de Discord.)"
+@export var opcion_atender: String = "Atender"
+@export var canal: String = "🔊 general"
+@export_multiline var cierre: String = "Ahora sí, a dormir."

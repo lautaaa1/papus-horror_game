@@ -5,6 +5,7 @@ extends Node3D
 signal dialogue_requested(line: DialogueLine, after: Callable)
 signal cut_requested(line: String, action: Callable, after: Callable)
 signal progressed(delivered: int, pablo_helped: bool)
+signal finished
 
 const GROUP: StringName = &"tareas_dia"
 const BOX_IN_CABIN: Vector3 = Vector3(0.3, 0.0, -0.3)
@@ -17,7 +18,7 @@ const BOX_IN_CABIN: Vector3 = Vector3(0.3, 0.0, -0.3)
 @export var waiting_dialogue: DialogueLine
 @export var elevator_line: String = "Suben en el ascensor..."
 @export_multiline var bed_warning: String = "Todavía me quedan cajas abajo. No me voy a dormir así."
-@export_multiline var done_line: String = "Listo, ya está todo arriba. Ahora sí, a dormir."
+@export_multiline var done_line: String = "Listo, ya está todo arriba."
 
 var _active: bool = false
 var _delivered: int = 0
@@ -91,7 +92,7 @@ func _on_box_delivered() -> void:
 	if _delivered == _boxes.size():
 		var line := DialogueLine.new()
 		line.text = done_line
-		dialogue_requested.emit(line, Callable())
+		dialogue_requested.emit(line, finished.emit)
 
 
 func _on_palier_entered(body: Node3D) -> void:

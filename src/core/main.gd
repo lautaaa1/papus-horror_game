@@ -24,6 +24,8 @@ var _level: Node3D = null
 var _in_arrival: bool = false
 var _cajas_entregadas: int = 0
 var _pablo_ayudo: bool = false
+var _llamada_hecha: bool = false
+var _in_call: bool = false
 
 @onready var _level_loader: LevelLoader = $LevelLoader
 @onready var _player: Player = $Player
@@ -37,6 +39,7 @@ var _pablo_ayudo: bool = false
 @onready var _cartel_dia: CartelDia = $CartelDia
 @onready var _save_system: SaveSystem = $SaveSystem
 @onready var _menu: MenuPrincipal = $MenuPrincipal
+@onready var _llamada: LlamadaDiscord = $LlamadaDiscord
 
 
 func _ready() -> void:
@@ -69,6 +72,7 @@ func _on_continue_requested() -> void:
 	_pablo_meters.restore(data.resentimiento, data.apego)
 	_cajas_entregadas = data.cajas_entregadas
 	_pablo_ayudo = data.pablo_ayudo
+	_llamada_hecha = data.llamada_hecha
 	_menu.close()
 	_play_day_card(true)
 
@@ -82,6 +86,7 @@ func _on_avatar_confirmed(data: AvatarData) -> void:
 	avatar = data
 	_cajas_entregadas = 0
 	_pablo_ayudo = false
+	_llamada_hecha = false
 	_creador_avatar.close()
 	_play_arrival()
 
@@ -141,6 +146,7 @@ func _save_game() -> void:
 	data.apego = _pablo_meters.attachment
 	data.cajas_entregadas = _cajas_entregadas
 	data.pablo_ayudo = _pablo_ayudo
+	data.llamada_hecha = _llamada_hecha
 	_save_system.save_game(data)
 
 
@@ -178,6 +184,7 @@ func _connect_tareas(level: Node3D) -> void:
 			mudanza.dialogue_requested.connect(_on_task_dialogue)
 			mudanza.cut_requested.connect(_cut)
 			mudanza.progressed.connect(_on_mudanza_progressed)
+			mudanza.finished.connect(_start_call)
 			mudanza.setup(_day_cycle.current.numero == MUDANZA_DAY, _cajas_entregadas, _pablo_ayudo, _player)
 
 
@@ -212,6 +219,36 @@ func _pending_task_text() -> String:
 	return ""
 
 
+## Devuelve true si arrancó la llamada de la noche.
+func _start_call() -> bool:
+	var data := _day_cycle.current.llamada
+	if data == null or _llamada_hecha or _dialogue_runner.is_running():
+		return false
+	var ring := DialogueLine.new()
+	ring.text = data.aviso
+	ring.choices.append(_choice(data.opcion_atender))
+	_after_dialogue = _open_call.bind(data)
+	_dialogue_runner.start(ring)
+	return true
+
+
+func _open_call(data: LlamadaData) -> void:
+	_in_call = true
+	_llamada.open(data, avatar.nombre)
+	_after_dialogue = _end_call.bind(data)
+	_dialogue_runner.start(data.dialogue)
+
+
+func _end_call(data: LlamadaData) -> void:
+	_in_call = false
+	_llamada.close()
+	_llamada_hecha = true
+	var line := DialogueLine.new()
+	line.speaker = NAME_TOKEN
+	line.text = data.cierre
+	_dialogue_runner.start(line)
+
+
 func _connect_dialogue() -> void:
 	_dialogue_runner.dialogue_started.connect(_player.set_controls_enabled.bind(false))
 	_dialogue_runner.dialogue_finished.connect(_player.set_controls_enabled.bind(true))
@@ -227,6 +264,8 @@ func _connect_dialogue() -> void:
 func _show_line(line: DialogueLine) -> void:
 	if _in_arrival:
 		(_level as Llegada).look_at_driver(line.speaker == "Tomi")
+	if _in_call:
+		_llamada.set_speaker(line.speaker.replace(NAME_TOKEN, avatar.nombre))
 	if not (NAME_TOKEN in line.speaker or NAME_TOKEN in line.text):
 		_dialogue_box.show_line(line)
 		return
@@ -261,6 +300,8 @@ func _on_bed_used(cama: Cama) -> void:
 	_bed = cama
 	var line := DialogueLine.new()
 	var pending := _pending_task_text()
+	if pending.is_empty() and _start_call():
+		return
 	line.text = cama.pregunta if pending.is_empty() else pending
 	if pending.is_empty() and _day_cycle.has_next_day():
 		line.choices.append(_choice(cama.opcion_dormir, BED_SLEEP_TAG))
@@ -298,6 +339,7 @@ func _on_dialogue_finished() -> void:
 
 func _sleep() -> void:
 	_day_cycle.advance()
+	_llamada_hecha = false
 	_play_day_card(true)
 
 
