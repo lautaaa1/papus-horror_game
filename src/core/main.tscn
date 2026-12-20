@@ -34,6 +34,10 @@
 [ext_resource type="Resource" path="res://src/systems/travel/zonas/llegada.tres" id="33_zona_llegada"]
 [ext_resource type="PackedScene" path="res://src/ui/llamada_discord/llamada_discord.tscn" id="34_llamada"]
 [ext_resource type="AudioStream" path="res://assets/audio/music/OST-MENUPAPUS.mp3" id="35_musica_menu"]
+[ext_resource type="Script" path="res://src/systems/audio/ambiente.gd" id="36_ambiente"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/calle.ogg" id="37_calle"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambience/adentro.ogg" id="38_adentro"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/auto_andando.ogg" id="39_auto"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("0_main")
@@ -79,3 +83,18 @@ script = ExtResource("31_save_system")
 [node name="MusicaMenu" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("35_musica_menu")
 volume_db = -6.0
+
+[node name="Ambiente" type="Node" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("36_ambiente")
+target = NodePath("../Player")
+
+[node name="Calle" type="AudioStreamPlayer" parent="Ambiente"]
+unique_name_in_owner = true
+stream = ExtResource("37_calle")
+
+[node name="Adentro" type="AudioStreamPlayer" parent="Ambiente"]
+unique_name_in_owner = true
+stream = ExtResource("38_adentro")
+
+[node name="AutoViaje" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("39_auto")

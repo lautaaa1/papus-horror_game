@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/ui/llamada_discord/llamada_discord.gd" id="1_llamada"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/discord/llamada_entrante.ogg" id="2_ring"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/discord/unirse.ogg" id="3_unirse"]
 
 [node name="LlamadaDiscord" type="CanvasLayer"]
 script = ExtResource("1_llamada")
@@ -44,3 +46,13 @@ layout_mode = 2
 theme_override_constants/h_separation = 12
 theme_override_constants/v_separation = 12
 columns = 4
+
+[node name="Ring" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("2_ring")
+volume_db = -8.0
+
+[node name="Unirse" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_unirse")
+volume_db = -6.0

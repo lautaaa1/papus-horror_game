@@ -44,6 +44,8 @@ var _conocidos: Array[StringName] = []
 @onready var _menu: MenuPrincipal = $MenuPrincipal
 @onready var _llamada: LlamadaDiscord = $LlamadaDiscord
 @onready var _menu_music: AudioStreamPlayer = $MusicaMenu
+@onready var _ambiente: Ambiente = $Ambiente
+@onready var _car_sound: AudioStreamPlayer = $AutoViaje
 
 
 func _ready() -> void:
@@ -124,6 +126,21 @@ func _stop_menu_music() -> void:
 	_menu_music.volume_db = volume
 
 
+func _play_loop(player: AudioStreamPlayer) -> void:
+	var ogg := player.stream as AudioStreamOggVorbis
+	if ogg != null:
+		ogg.loop = true
+	player.volume_db = 0.0
+	player.play()
+
+
+func _fade_out(player: AudioStreamPlayer, duration: float = 0.8) -> void:
+	var tween := create_tween()
+	tween.tween_property(player, "volume_db", MUTED_DB, duration)
+	await tween.finished
+	player.stop()
+
+
 func _play_arrival() -> void:
 	_traveling = true
 	_player.set_controls_enabled(false)
@@ -144,6 +161,7 @@ func _finish_arrival() -> void:
 	await _transicion.cover(start_zone.nombre)
 	_level_loader.load_zone(start_zone, ARRIVAL_SPAWN)
 	_player.make_camera_current()
+	_ambiente.set_active(true)
 	_save_game()
 	await _transicion.reveal()
 	_player.set_controls_enabled(true)
@@ -160,6 +178,7 @@ func _play_day_card(wake_up_in_bed: bool) -> void:
 	_save_game()
 	await _cartel_dia.reveal()
 	_player.set_controls_enabled(true)
+	_ambiente.set_active(true)
 	_traveling = false
 
 
@@ -182,6 +201,7 @@ func _on_level_loaded(level: Node3D, spawn: Transform3D) -> void:
 	_level = level
 	_player.global_transform = spawn
 	_player.set_carrying(false)
+	_player.scan_surfaces(level)
 	_connect_npcs(level)
 	_connect_autos(level)
 	_connect_camas(level)
@@ -266,12 +286,14 @@ func _start_call() -> bool:
 	var ring := DialogueLine.new()
 	ring.text = data.aviso
 	ring.choices.append(_choice(data.opcion_atender))
+	_llamada.start_ringing()
 	_after_dialogue = _open_call.bind(data)
 	_dialogue_runner.start(ring)
 	return true
 
 
 func _open_call(data: LlamadaData) -> void:
+	_llamada.stop_ringing()
 	_in_call = true
 	_llamada.open(data, avatar.nombre)
 	_after_dialogue = _end_call.bind(data)
@@ -392,9 +414,13 @@ func _save_from_bed() -> void:
 func _travel(zone: ZoneData) -> void:
 	_traveling = true
 	_player.set_controls_enabled(false)
+	_ambiente.set_active(false)
+	_play_loop(_car_sound)
 	await _transicion.cover(zone.nombre)
 	_level_loader.load_zone(zone, zone.spawn)
 	await _transicion.reveal()
+	_ambiente.set_active(true)
+	_fade_out(_car_sound)
 	_player.set_controls_enabled(true)
 	_traveling = false
 

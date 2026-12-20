@@ -12,10 +12,21 @@ var _tiles: Dictionary[String, StyleBoxFlat] = {}
 
 @onready var _grid: GridContainer = %Grilla
 @onready var _canal: Label = %Canal
+@onready var _ring: AudioStreamPlayer = %Ring
+@onready var _join: AudioStreamPlayer = %Unirse
 
 
 func _ready() -> void:
 	hide()
+	(_ring.stream as AudioStreamOggVorbis).loop = true
+
+
+func start_ringing() -> void:
+	_ring.play()
+
+
+func stop_ringing() -> void:
+	_ring.stop()
 
 
 func open(data: LlamadaData, player_name: String) -> void:
@@ -27,6 +38,7 @@ func open(data: LlamadaData, player_name: String) -> void:
 		_add_tile(participante.nombre, participante.foto)
 	_add_tile(player_name, null)
 	show()
+	_join.play()
 
 
 func close() -> void:

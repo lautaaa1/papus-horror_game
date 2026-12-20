@@ -16,6 +16,7 @@ var _controls_enabled: bool = true
 @onready var _head: Node3D = %Head
 @onready var _camera: Camera3D = $Head/Camera3D
 @onready var _carried_box: Node3D = %CajaEnMano
+@onready var _pasos: Pasos = %Pasos
 
 
 func _ready() -> void:
@@ -53,6 +54,10 @@ func set_controls_enabled(enabled: bool) -> void:
 	interaction_ray.set_active(enabled)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if enabled else Input.MOUSE_MODE_VISIBLE
 
+
+
+func scan_surfaces(level: Node) -> void:
+	_pasos.scan(level)
 
 
 func set_carrying(value: bool) -> void:

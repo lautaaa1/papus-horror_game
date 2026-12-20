@@ -30,6 +30,7 @@ var _yaw: float = 0.0
 @onready var _camera: Camera3D = %Camara
 @onready var _tomi: Npc = %Tomi
 @onready var _tomi_animator: NpcAnimator = %Tomi.get_node("Animador")
+@onready var _motor: AudioStreamPlayer = %Motor
 
 
 func _ready() -> void:
@@ -47,6 +48,8 @@ func _ready() -> void:
 func start() -> void:
 	_camera.make_current()
 	set_process(true)
+	(_motor.stream as AudioStreamOggVorbis).loop = true
+	_motor.play()
 
 
 func look_at_driver(enabled: bool) -> void:
