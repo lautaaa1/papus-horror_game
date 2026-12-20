@@ -1,33 +1,74 @@
 extends Node3D
 
-@export var top_height: float = 0.0
-@export var bottom_height: float = -3.0
-@export var travel_duration: float = 3.0
+const PARADA_SCENE: PackedScene = preload("res://src/entities/ascensor/parada.tscn")
+const BUTTON_SCENE: PackedScene = preload("res://src/entities/ascensor/boton_ascensor.tscn")
+const BUTTON_SPACING: float = 0.15
 
-var _at_top: bool = true
+@export var floor_heights: Array[float] = [0.0, 3.0]
+@export var start_floor: int = 0
+@export var travel_speed: float = 3.0
+
+var _current_floor: int = 0
 var _moving: bool = false
+var _paradas: Array[ParadaAscensor] = []
 
 @onready var _cabin: AnimatableBody3D = %Cabina
 @onready var _interior: Area3D = %Interior
+@onready var _botonera: Node3D = %Botonera
 
 
 func _ready() -> void:
-	_cabin.position.y = top_height
+	_current_floor = start_floor
+	_cabin.position.y = floor_heights[_current_floor]
+	for i: int in floor_heights.size():
+		_add_parada(i)
+		_add_cabin_button(i)
+	_update_doors()
 
 
-func _on_boton_interacted() -> void:
-	# Exigir al jugador adentro evita mandar la cabina desde el pasillo y dejar el hueco abierto.
-	if _moving or not _interior.has_overlapping_bodies():
+func go_to(index: int) -> void:
+	if _moving or index == _current_floor:
 		return
-	_travel(bottom_height if _at_top else top_height)
-
-
-func _travel(target_height: float) -> void:
+	var distance: float = absf(floor_heights[index] - _cabin.position.y)
 	_moving = true
+	_current_floor = index
+	_update_doors()
 	var tween: Tween = create_tween()
 	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(_cabin, "position:y", target_height, travel_duration)
+	tween.tween_property(_cabin, "position:y", floor_heights[index], distance / travel_speed)
 	await tween.finished
-	_at_top = not _at_top
 	_moving = false
+	_update_doors()
+
+
+func _add_parada(index: int) -> void:
+	var parada: ParadaAscensor = PARADA_SCENE.instantiate() as ParadaAscensor
+	parada.position.y = floor_heights[index]
+	add_child(parada)
+	parada.called.connect(go_to.bind(index))
+	_paradas.append(parada)
+
+
+func _add_cabin_button(index: int) -> void:
+	var button: Interactable = BUTTON_SCENE.instantiate() as Interactable
+	button.position.y = index * BUTTON_SPACING
+	button.prompt_text = _button_prompt(index)
+	_botonera.add_child(button)
+	button.interacted.connect(_on_cabin_button_interacted.bind(index))
+
+
+func _on_cabin_button_interacted(index: int) -> void:
+	# Exigir al jugador adentro evita mandar la cabina desde el pasillo con la botonera interna.
+	if not _interior.has_overlapping_bodies():
+		return
+	go_to(index)
+
+
+func _update_doors() -> void:
+	for i: int in _paradas.size():
+		_paradas[i].set_open(not _moving and i == _current_floor)
+
+
+func _button_prompt(index: int) -> String:
+	return "Ir a PB" if index == 0 else "Ir al %d°" % index

@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/entities/ascensor/parada.gd" id="1_parada"]
+[ext_resource type="PackedScene" path="res://src/entities/ascensor/boton_ascensor.tscn" id="2_boton"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_puerta"]
+albedo_color = Color(0.5, 0.5, 0.52, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="Mesh_puerta"]
+material = SubResource("Mat_puerta")
+size = Vector3(0.9, 2.1, 0.1)
+
+[sub_resource type="BoxShape3D" id="Shape_puerta"]
+size = Vector3(0.9, 2.1, 0.1)
+
+[node name="Parada" type="Node3D"]
+script = ExtResource("1_parada")
+
+[node name="Puerta" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.7)
+collision_mask = 0
+
+[node name="PuertaMesh" type="MeshInstance3D" parent="Puerta"]
+unique_name_in_owner = true
+mesh = SubResource("Mesh_puerta")
+
+[node name="PuertaColision" type="CollisionShape3D" parent="Puerta"]
+unique_name_in_owner = true
+shape = SubResource("Shape_puerta")
+
+[node name="BotonLlamada" parent="." instance=ExtResource("2_boton")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.6, 1.2, 0.815)
+prompt_text = "Llamar ascensor"
+
+[connection signal="interacted" from="BotonLlamada" to="." method="_on_boton_llamada_interacted"]

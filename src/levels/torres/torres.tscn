@@ -78,5 +78,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
 
 [node name="Ascensor" parent="." instance=ExtResource("4_ascensor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.8)
-top_height = 9.0
-bottom_height = 0.0
+floor_heights = Array[float]([0.0, 3.0, 6.0, 9.0])
+start_floor = 3

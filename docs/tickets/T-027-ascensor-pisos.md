@@ -1,6 +1,6 @@
 # T-027: Ascensor con botonera y llamada por piso
 
-**Estado:** Pendiente
+**Estado:** En revisión
 **Tipo:** feature
 **Rama:** `feature/T-027-ascensor-pisos`
 
@@ -17,10 +17,10 @@ Con 4 niveles y la llegada en Uber a la PB, la cabina puede estar en otro piso: 
 - Mientras viaja, ningún botón responde.
 
 ## Criterios de aceptación
-- [ ] Desde adentro, cada botón lleva a su piso.
-- [ ] Desde cualquier pasillo, el botón de llamada trae la cabina.
-- [ ] No hay forma de caerse por el hueco en ningún piso.
-- [ ] E durante el viaje no hace nada.
+- [x] Desde adentro, cada botón lleva a su piso.
+- [x] Desde cualquier pasillo, el botón de llamada trae la cabina.
+- [x] No hay forma de caerse por el hueco en ningún piso.
+- [x] E durante el viaje no hace nada.
 
 ## Fuera de alcance
 - Sonido, display de piso, animación de puertas.
