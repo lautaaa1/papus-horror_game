@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="Amigos" format=3]
+
+[ext_resource type="Script" path="res://src/systems/amistad/amigos.gd" id="1_amigos"]
+[ext_resource type="Script" path="res://src/systems/amistad/amigo_data.gd" id="2_amigo"]
+[ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/gorra.tscn" id="3_gorra"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/accesorios/gorra_gap.png" id="4_gorra_gap"]
+[ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/peluca_rulos.tscn" id="5_peluca"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/tavo.png" id="10_tex"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/fran.png" id="11_tex"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/supra.png" id="12_tex"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/mauri.png" id="13_tex"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/tomi.png" id="14_tex"]
+
+[sub_resource type="Resource" id="A_tavo"]
+script = ExtResource("2_amigo")
+id = &"tavo"
+nombre = "Tavo"
+textura = ExtResource("10_tex")
+altura = 1.74
+formas = Dictionary[StringName, float]({
+&"BaggyShort": 1.0
+})
+
+[sub_resource type="Resource" id="A_sosa"]
+script = ExtResource("2_amigo")
+id = &"sosa"
+nombre = "Sosa"
+textura = ExtResource("11_tex")
+altura = 1.71
+
+[sub_resource type="Resource" id="A_supra"]
+script = ExtResource("2_amigo")
+id = &"supra"
+nombre = "Supra"
+textura = ExtResource("12_tex")
+altura = 1.74
+formas = Dictionary[StringName, float]({
+&"Baggy": 1.0
+})
+accesorio = ExtResource("3_gorra")
+accesorio_props = {
+"cap_texture": ExtResource("4_gorra_gap")
+}
+
+[sub_resource type="Resource" id="A_mauri"]
+script = ExtResource("2_amigo")
+id = &"mauri"
+nombre = "Mauri"
+textura = ExtResource("13_tex")
+altura = 1.65
+accesorio = ExtResource("5_peluca")
+
+[sub_resource type="Resource" id="A_tomi"]
+script = ExtResource("2_amigo")
+id = &"tomi"
+nombre = "Tomi"
+textura = ExtResource("14_tex")
+altura = 1.8
+formas = Dictionary[StringName, float]({
+&"Gordito": 1.0
+})
+
+[resource]
+script = ExtResource("1_amigos")
+amigos = Array[ExtResource("2_amigo")]([SubResource("A_tavo"), SubResource("A_sosa"), SubResource("A_supra"), SubResource("A_mauri"), SubResource("A_tomi")])

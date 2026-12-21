@@ -4,6 +4,8 @@ extends Node3D
 @export var zones: Array[ZoneData] = []
 ## Cinemática de la partida nueva: Tomi te trae en el auto.
 @export var arrival_zone: ZoneData
+## Amigos con barra de amistad (menú con F).
+@export var amigos: Amigos
 ## Para probar zonas: arranca directo, sin menú ni creador de avatar, y no guarda.
 @export var skip_menus_for_testing: bool = false
 
@@ -14,6 +16,10 @@ const BED_SAVE_TAG: StringName = &"cama_guardar"
 const ARRIVAL_SPAWN: StringName = &"Parada"
 const NAME_TOKEN: String = "{nombre}"
 const TASKS_ACTION: StringName = &"tareas"
+const FRIENDS_ACTION: StringName = &"amistad"
+const FRIENDSHIP_FIRST_TALK: int = 5
+const FRIENDSHIP_DAY_TALK: int = 5
+const FRIENDSHIP_RANDOM_TALK: int = 1
 const CALL_TASK_TEXT: String = "Atender la llamada de Discord"
 const SLEEP_TASK_TEXT: String = "Ir a dormir"
 const SPEAKER_FOV: float = 30.0
@@ -43,6 +49,7 @@ var _avisados: Array[StringName] = []
 var _eventos_hechos: Array[StringName] = []
 var _charlas_hoy: Array[StringName] = []
 var _conteo: Dictionary = {}
+var _amistad: Dictionary = {}
 
 @onready var _level_loader: LevelLoader = $LevelLoader
 @onready var _player: Player = $Player
@@ -61,6 +68,7 @@ var _conteo: Dictionary = {}
 @onready var _ambiente: Ambiente = $Ambiente
 @onready var _car_sound: AudioStreamPlayer = $AutoViaje
 @onready var _lista_tareas: ListaTareas = $ListaTareas
+@onready var _menu_amistad: MenuAmistad = $MenuAmistad
 
 
 func _ready() -> void:
@@ -102,6 +110,7 @@ func _on_continue_requested() -> void:
 	_eventos_hechos = data.eventos_hechos.duplicate()
 	_charlas_hoy = data.charlas_hoy.duplicate()
 	_conteo = data.conteo_tareas.duplicate()
+	_amistad = data.amistad.duplicate()
 	if _cajas_entregadas >= 5 and not &"mudanza" in _tareas_hechas:
 		_tareas_hechas.append(&"mudanza")
 	_menu.close()
@@ -125,6 +134,7 @@ func _on_avatar_confirmed(data: AvatarData) -> void:
 	_eventos_hechos.clear()
 	_charlas_hoy.clear()
 	_conteo.clear()
+	_amistad.clear()
 	_creador_avatar.close()
 	_stop_menu_music()
 	_play_arrival()
@@ -139,12 +149,34 @@ func _process(_delta: float) -> void:
 
 
 func _add_tasks_action() -> void:
-	if InputMap.has_action(TASKS_ACTION):
+	_add_key_action(TASKS_ACTION, KEY_TAB)
+	_add_key_action(FRIENDS_ACTION, KEY_F)
+
+
+func _add_key_action(action: StringName, keycode: Key) -> void:
+	if InputMap.has_action(action):
 		return
-	InputMap.add_action(TASKS_ACTION)
+	InputMap.add_action(action)
 	var key := InputEventKey.new()
-	key.physical_keycode = KEY_TAB
-	InputMap.action_add_event(TASKS_ACTION, key)
+	key.physical_keycode = keycode
+	InputMap.action_add_event(action, key)
+
+
+func _toggle_friends_menu() -> void:
+	if _menu_amistad.visible:
+		_menu_amistad.close()
+		_player.set_controls_enabled(true)
+	elif _in_game and not _traveling and not _dialogue_runner.is_running() and amigos != null:
+		_player.set_controls_enabled(false)
+		_menu_amistad.open(amigos, _amistad)
+
+
+func _add_friendship(npc: Npc, amount: int) -> void:
+	var id := StringName(String(npc.name).to_lower())
+	if amigos == null or not amigos.has(id):
+		return
+	var value: int = int(_amistad.get(id, amigos.inicial))
+	_amistad[id] = clampi(value + amount, 0, Amigos.MAX)
 
 
 func _open_task_list() -> void:
@@ -167,6 +199,10 @@ func _open_task_list() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(FRIENDS_ACTION) or (_menu_amistad.visible and event.is_action_pressed("ui_cancel")):
+		get_viewport().set_input_as_handled()
+		_toggle_friends_menu()
+		return
 	if _in_arrival and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_dialogue_runner.stop()
@@ -267,6 +303,7 @@ func _save_game() -> void:
 	data.eventos_hechos = _eventos_hechos.duplicate()
 	data.charlas_hoy = _charlas_hoy.duplicate()
 	data.conteo_tareas = _conteo.duplicate()
+	data.amistad = _amistad.duplicate()
 	_save_system.save_game(data)
 
 
@@ -304,14 +341,17 @@ func _line_for(npc: Npc) -> DialogueLine:
 	for del_dia: CharlaDelDia in npc.del_dia:
 		if del_dia.dia == _day_cycle.current.numero and not key in _charlas_hoy:
 			_charlas_hoy.append(key)
+			_add_friendship(npc, FRIENDSHIP_DAY_TALK)
 			if not del_dia.tarea.is_empty():
 				_after_dialogue = _count_task.bind(del_dia.tarea)
 			return del_dia.charla
 	var charlas := npc.charlas
 	if charlas != null:
 		if charlas.id in _conocidos:
+			_add_friendship(npc, FRIENDSHIP_RANDOM_TALK)
 			return charlas.random_line()
 		_conocidos.append(charlas.id)
+		_add_friendship(npc, FRIENDSHIP_FIRST_TALK)
 		return charlas.primera
 	return npc.dialogue
 

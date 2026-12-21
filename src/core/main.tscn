@@ -39,11 +39,14 @@
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/adentro.ogg" id="38_adentro"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/auto_andando.ogg" id="39_auto"]
 [ext_resource type="PackedScene" path="res://src/ui/lista_tareas/lista_tareas.tscn" id="40_lista_tareas"]
+[ext_resource type="Resource" path="res://src/systems/amistad/amigos.tres" id="41_amigos"]
+[ext_resource type="PackedScene" path="res://src/ui/amistad/menu_amistad.tscn" id="42_menu_amistad"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("0_main")
 start_zone = ExtResource("10_start_zone")
 arrival_zone = ExtResource("33_zona_llegada")
+amigos = ExtResource("41_amigos")
 zones = Array[ExtResource("12_zone_data")]([ExtResource("10_start_zone"), ExtResource("13_zona_prueba"), ExtResource("15_zona_plaza_racing"), ExtResource("16_zona_cuartel"), ExtResource("17_zona_famaf"), ExtResource("18_zona_cueva"), ExtResource("19_zona_fabrica")])
 
 [node name="LevelLoader" type="Node3D" parent="."]
@@ -101,3 +104,5 @@ stream = ExtResource("38_adentro")
 stream = ExtResource("39_auto")
 
 [node name="ListaTareas" parent="." instance=ExtResource("40_lista_tareas")]
+
+[node name="MenuAmistad" parent="." instance=ExtResource("42_menu_amistad")]

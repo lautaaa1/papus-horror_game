@@ -14,3 +14,4 @@ extends Resource
 @export var eventos_hechos: Array[StringName] = []
 @export var charlas_hoy: Array[StringName] = []
 @export var conteo_tareas: Dictionary = {}
+@export var amistad: Dictionary = {}
