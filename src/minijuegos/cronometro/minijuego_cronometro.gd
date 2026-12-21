@@ -3,6 +3,8 @@ extends Minijuego
 ## Cronómetro con Tomi: una mesa con un botón para cada uno y un reloj que corre arriba.
 ## Hay que apretar el botón (Espacio o click) lo más cerca del número objetivo. 3 rondas.
 
+const SONG: AudioStream = preload("res://assets/audio/music/tomas_cronometro_song.mp3")
+const BUTTON_SOUND: AudioStream = preload("res://assets/audio/sfx/minijuegos/boton_cronometro.ogg")
 const ROUNDS: int = 3
 const MIN_TARGET: float = 3.0
 const MAX_TARGET: float = 9.0
@@ -42,6 +44,7 @@ var _tomi_button: MeshInstance3D
 func _ready() -> void:
 	build_stage(Color(0.2, 0.2, 0.22), Color(0.03, 0.03, 0.05))
 	build_overlay("CRONÓMETRO CON TOMI", "Tomi")
+	play_music(SONG)
 	add_box(stage, Vector3(0, TABLE_HEIGHT / 2.0, 0), Vector3(1.2, TABLE_HEIGHT, 0.9), Color(0.4, 0.28, 0.18))
 	_player_button = _button(Vector3(0.0, TABLE_HEIGHT, 0.25), Color(0.85, 0.1, 0.1))
 	_tomi_button = _button(Vector3(0.0, TABLE_HEIGHT, -0.25), Color(0.1, 0.3, 0.85))
@@ -108,6 +111,7 @@ func _on_player_press() -> void:
 		return
 	_player_pressed = true
 	_player_time = _time
+	play_sound(BUTTON_SOUND)
 	var tween := create_tween()
 	tween.tween_property(_hand, "position", HAND_DOWN, PRESS_TIME)
 	tween.tween_callback(_light.bind(_player_button))

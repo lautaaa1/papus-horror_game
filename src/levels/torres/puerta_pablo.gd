@@ -2,6 +2,8 @@ class_name PuertaPablo
 extends TareaNivel
 ## Evento del día 4: olor en la puerta de Pablo y, al darte vuelta, Pablo está atrás tuyo.
 
+const APPEAR_SOUND: AudioStream = preload("res://assets/audio/sfx/pablo/aparicion.ogg")
+const APPEAR_VOLUME_DB: float = 6.0
 const BEHIND_DISTANCE: float = 1.3
 const TURN_FOV: float = 45.0
 const TURN_TIME: float = 0.12
@@ -51,6 +53,7 @@ func _scare() -> void:
 	pablo.rotation.y = atan2(to_player.x, to_player.z)
 	_set_pablo_visible(true)
 	_player.set_controls_enabled(false)
+	_play_appear()
 	_player.focus_on(spot + Vector3.UP * pablo.height_m * 0.92, TURN_FOV, TURN_TIME)
 	await get_tree().create_timer(TURN_TIME + 0.35).timeout
 	dialogue_requested.emit(pablo_dialogue, _pablo_leaves)
@@ -64,3 +67,13 @@ func _pablo_leaves() -> void:
 func _set_pablo_visible(value: bool) -> void:
 	pablo.visible = value
 	pablo.process_mode = Node.PROCESS_MODE_INHERIT if value else Node.PROCESS_MODE_DISABLED
+
+
+## El golpe del susto suena justo cuando la cámara se da vuelta, fuerte.
+func _play_appear() -> void:
+	var player := AudioStreamPlayer.new()
+	player.stream = APPEAR_SOUND
+	player.volume_db = APPEAR_VOLUME_DB
+	player.finished.connect(player.queue_free)
+	add_child(player)
+	player.play()

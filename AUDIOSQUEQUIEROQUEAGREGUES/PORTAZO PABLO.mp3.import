@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b5068bjyfcwm7"
+path="res://.godot/imported/PORTAZO PABLO.mp3-3a42c1c7ef0d9a16015d5b98a80227be.mp3str"
+
+[deps]
+
+source_file="res://AUDIOSQUEQUIEROQUEAGREGUES/PORTAZO PABLO.mp3"
+dest_files=["res://.godot/imported/PORTAZO PABLO.mp3-3a42c1c7ef0d9a16015d5b98a80227be.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

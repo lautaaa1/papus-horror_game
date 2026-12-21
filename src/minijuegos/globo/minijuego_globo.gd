@@ -3,6 +3,9 @@ extends Minijuego
 ## Globo con el Tavo: el globo está en el piso con un inflador. Por turnos, cada uno va al inflador,
 ## infla al menos una vez y se aleja. Al que le explota, pierde.
 
+const SONG: AudioStream = preload("res://assets/audio/music/tavo_song.mp3")
+const POP_SOUND: AudioStream = preload("res://assets/audio/sfx/minijuegos/explosion_globo.ogg")
+const POP_VOLUME_DB: float = 4.0
 const MIN_PUMPS: int = 8
 const MAX_PUMPS: int = 22
 const BASE_RADIUS: float = 0.14
@@ -56,6 +59,7 @@ func _ready() -> void:
 	overlay.add_child(_flash)
 	_set_view(VIEW_OVERVIEW, BALLOON_AT + Vector3(0, 0.3, 0), 0.0)
 	_update()
+	play_music(SONG)
 	say("¡Amigooo! Inflamos de a turnos. Al que le explota, pierde. Arranco yo.")
 	await get_tree().create_timer(1.5).timeout
 	_tavo_turn()
@@ -156,6 +160,8 @@ func _grow() -> bool:
 func _pop(amount: int, line: String) -> void:
 	_balloon.visible = false
 	_player_turn = false
+	music_player.stop()
+	play_sound(POP_SOUND, POP_VOLUME_DB)
 	_update()
 	_flash.color = Color(1, 1, 1, 0.9)
 	var tween := create_tween()

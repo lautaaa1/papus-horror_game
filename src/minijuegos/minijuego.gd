@@ -17,6 +17,7 @@ var _ended: bool = false
 var stage: Node3D
 ## El avatar del jugador (lo pone main), para los minijuegos donde se ve tu personaje.
 var player_avatar: AvatarData
+var music_player: AudioStreamPlayer
 var stage_camera: Camera3D
 
 
@@ -76,6 +77,8 @@ func end_game(amount: int, line: String) -> void:
 		return
 	_ended = true
 	say(line)
+	if music_player != null:
+		create_tween().tween_property(music_player, "volume_db", -40.0, END_WAIT)
 	await get_tree().create_timer(END_WAIT).timeout
 	finished.emit(amount)
 
@@ -208,3 +211,23 @@ func add_player_hand(local_position: Vector3) -> Node3D:
 	add_box(hand, Vector3(0, 0, 0.25), Vector3(0.11, 0.11, 0.5), Color(0.2, 0.22, 0.3))
 	add_box(hand, Vector3(0, 0, -0.04), Vector3(0.09, 0.05, 0.12), Color(0.85, 0.65, 0.5))
 	return hand
+
+
+## Tema de fondo del minijuego, en loop. Al terminar el juego baja solo.
+func play_music(stream: AudioStream, volume_db: float = -8.0) -> void:
+	music_player = AudioStreamPlayer.new()
+	music_player.stream = stream
+	music_player.volume_db = volume_db
+	music_player.finished.connect(music_player.play)
+	add_child(music_player)
+	music_player.play()
+
+
+## Sonido suelto (un golpe, un botón); se borra solo cuando termina.
+func play_sound(stream: AudioStream, volume_db: float = 0.0) -> void:
+	var player := AudioStreamPlayer.new()
+	player.stream = stream
+	player.volume_db = volume_db
+	player.finished.connect(player.queue_free)
+	add_child(player)
+	player.play()
