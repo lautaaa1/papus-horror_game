@@ -18,6 +18,8 @@ const CALL_TASK_TEXT: String = "Atender la llamada de Discord"
 const SLEEP_TASK_TEXT: String = "Ir a dormir"
 const SPEAKER_FOV: float = 30.0
 const FACE_HEIGHT: float = 0.92
+const WARN_TAG_PREFIX: String = "avisar:"
+const MAX_WARNINGS: int = 2
 const MENU_MUSIC_FADE: float = 2.0
 const MUTED_DB: float = -40.0
 
@@ -37,6 +39,10 @@ var _tareas_hechas: Array[StringName] = []
 var _progreso: Dictionary[StringName, String] = {}
 var _in_game: bool = false
 var _charla: Dictionary[String, Npc] = {}
+var _avisados: Array[StringName] = []
+var _eventos_hechos: Array[StringName] = []
+var _charlas_hoy: Array[StringName] = []
+var _conteo: Dictionary = {}
 
 @onready var _level_loader: LevelLoader = $LevelLoader
 @onready var _player: Player = $Player
@@ -92,6 +98,10 @@ func _on_continue_requested() -> void:
 	_llamada_hecha = data.llamada_hecha
 	_conocidos = data.conocidos.duplicate()
 	_tareas_hechas = data.tareas_hechas.duplicate()
+	_avisados = data.avisados.duplicate()
+	_eventos_hechos = data.eventos_hechos.duplicate()
+	_charlas_hoy = data.charlas_hoy.duplicate()
+	_conteo = data.conteo_tareas.duplicate()
 	if _cajas_entregadas >= 5 and not &"mudanza" in _tareas_hechas:
 		_tareas_hechas.append(&"mudanza")
 	_menu.close()
@@ -111,6 +121,10 @@ func _on_avatar_confirmed(data: AvatarData) -> void:
 	_llamada_hecha = false
 	_conocidos.clear()
 	_tareas_hechas.clear()
+	_avisados.clear()
+	_eventos_hechos.clear()
+	_charlas_hoy.clear()
+	_conteo.clear()
 	_creador_avatar.close()
 	_stop_menu_music()
 	_play_arrival()
@@ -139,6 +153,8 @@ func _open_task_list() -> void:
 	for tarea: TareaData in day.tareas:
 		var text := tarea.texto
 		var progress: String = _progreso.get(tarea.id, "")
+		if tarea.requeridos > 0:
+			progress = "%d/%d" % [mini(int(_conteo.get(tarea.id, 0)), tarea.requeridos), tarea.requeridos]
 		if not progress.is_empty():
 			text += " (%s)" % progress
 		items.append({"texto": text, "hecha": tarea.id in _tareas_hechas})
@@ -247,6 +263,10 @@ func _save_game() -> void:
 	data.llamada_hecha = _llamada_hecha
 	data.conocidos = _conocidos.duplicate()
 	data.tareas_hechas = _tareas_hechas.duplicate()
+	data.avisados = _avisados.duplicate()
+	data.eventos_hechos = _eventos_hechos.duplicate()
+	data.charlas_hoy = _charlas_hoy.duplicate()
+	data.conteo_tareas = _conteo.duplicate()
 	_save_system.save_game(data)
 
 
@@ -265,18 +285,45 @@ func _on_level_loaded(level: Node3D, spawn: Transform3D) -> void:
 func _connect_npcs(level: Node3D) -> void:
 	for npc: Npc in get_tree().get_nodes_in_group(Npc.GROUP):
 		if level.is_ancestor_of(npc):
-			npc.talk_requested.connect(_dialogue_runner.start)
-			npc.chat_requested.connect(_on_npc_chat)
+			npc.spoken_to.connect(_on_npc_spoken)
 
 
-func _on_npc_chat(charlas: CharlasNpc) -> void:
+func _on_npc_spoken(npc: Npc) -> void:
 	if _dialogue_runner.is_running():
 		return
-	if charlas.id in _conocidos:
-		_dialogue_runner.start(charlas.random_line())
+	var line := _line_for(npc)
+	if line == null:
 		return
-	_conocidos.append(charlas.id)
-	_dialogue_runner.start(charlas.primera)
+	_charla.clear()
+	_charla[String(npc.name)] = npc
+	_dialogue_runner.start(line)
+
+
+func _line_for(npc: Npc) -> DialogueLine:
+	var key := StringName(npc.name)
+	for del_dia: CharlaDelDia in npc.del_dia:
+		if del_dia.dia == _day_cycle.current.numero and not key in _charlas_hoy:
+			_charlas_hoy.append(key)
+			if not del_dia.tarea.is_empty():
+				_after_dialogue = _count_task.bind(del_dia.tarea)
+			return del_dia.charla
+	var charlas := npc.charlas
+	if charlas != null:
+		if charlas.id in _conocidos:
+			return charlas.random_line()
+		_conocidos.append(charlas.id)
+		return charlas.primera
+	return npc.dialogue
+
+
+func _count_task(task_id: StringName) -> void:
+	if not _is_task_pending(task_id):
+		return
+	var count: int = int(_conteo.get(task_id, 0)) + 1
+	_conteo[task_id] = count
+	for tarea: TareaData in _day_cycle.current.tareas:
+		if tarea.id == task_id and count >= tarea.requeridos:
+			_complete_task(task_id)
 
 
 func _connect_autos(level: Node3D) -> void:
@@ -303,7 +350,7 @@ func _connect_tareas(level: Node3D) -> void:
 		if mudanza != null:
 			mudanza.progressed.connect(_on_mudanza_progressed)
 			mudanza.restore(_cajas_entregadas, _pablo_ayudo)
-		var pending := _is_task_pending(tarea.task_id)
+		var pending := _is_task_pending(tarea.task_id) or _is_event_pending(tarea.task_id)
 		tarea.setup(pending, _player)
 		if pending:
 			_progreso[tarea.task_id] = tarea.progress_text()
@@ -317,11 +364,19 @@ func _is_task_pending(task_id: StringName) -> bool:
 	return false
 
 
+func _is_event_pending(event_id: StringName) -> bool:
+	return event_id in _day_cycle.current.eventos and not event_id in _eventos_hechos
+
+
 func _on_task_progress(task_id: StringName, text: String) -> void:
 	_progreso[task_id] = text
 
 
 func _complete_task(task_id: StringName) -> void:
+	if task_id in _day_cycle.current.eventos:
+		if not task_id in _eventos_hechos:
+			_eventos_hechos.append(task_id)
+		return
 	if not task_id in _tareas_hechas:
 		_tareas_hechas.append(task_id)
 	_progreso.erase(task_id)
@@ -381,7 +436,10 @@ func _open_call(data: LlamadaData) -> void:
 	_in_call = true
 	_llamada.open(data, avatar.nombre)
 	_after_dialogue = _end_call.bind(data)
-	_dialogue_runner.start(data.dialogue)
+	var dialogue := data.dialogue
+	if not _avisados.is_empty() and data.dialogo_si_avisaste != null:
+		dialogue = data.dialogo_si_avisaste
+	_dialogue_runner.start(dialogue)
 
 
 func _end_call(data: LlamadaData) -> void:
@@ -415,13 +473,24 @@ func _show_line(line: DialogueLine) -> void:
 		_focus_speaker(line.speaker)
 	if not line.evento.is_empty():
 		_handle_line_event(String(line.evento))
-	if not (NAME_TOKEN in line.speaker or NAME_TOKEN in line.text):
-		_dialogue_box.show_line(line)
-		return
 	var shown := line.duplicate() as DialogueLine
 	shown.speaker = line.speaker.replace(NAME_TOKEN, avatar.nombre)
 	shown.text = line.text.replace(NAME_TOKEN, avatar.nombre)
+	shown.choices = _available_choices(line.choices)
 	_dialogue_box.show_line(shown)
+
+
+## La opción de avisar va última en cada elección: si ya no quedan avisos se saca y los índices no cambian.
+func _available_choices(choices: Array[DialogueChoice]) -> Array[DialogueChoice]:
+	var result: Array[DialogueChoice] = []
+	for choice: DialogueChoice in choices:
+		var tag := String(choice.tag)
+		if tag.begins_with(WARN_TAG_PREFIX):
+			var friend := StringName(tag.trim_prefix(WARN_TAG_PREFIX))
+			if friend in _avisados or _avisados.size() >= MAX_WARNINGS:
+				continue
+		result.append(choice)
+	return result
 
 
 func _on_ride_requested(frases: TomiFrases) -> void:
@@ -467,6 +536,11 @@ func _choice(text: String, tag: StringName = &"") -> DialogueChoice:
 
 
 func _on_choice_made(tag: StringName) -> void:
+	if String(tag).begins_with(WARN_TAG_PREFIX):
+		var friend := StringName(String(tag).trim_prefix(WARN_TAG_PREFIX))
+		if not friend in _avisados and _avisados.size() < MAX_WARNINGS:
+			_avisados.append(friend)
+		return
 	if tag == BED_SLEEP_TAG:
 		_after_dialogue = _sleep
 	elif tag == BED_SAVE_TAG:
@@ -528,6 +602,8 @@ func _sleep() -> void:
 	_llamada_hecha = false
 	_progreso.clear()
 	_tareas_hechas.clear()
+	_charlas_hoy.clear()
+	_conteo.clear()
 	_play_day_card(true)
 
 

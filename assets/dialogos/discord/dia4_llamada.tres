@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="LlamadaData" format=3]
+
+[ext_resource type="Script" path="res://src/systems/llamada/llamada_data.gd" id="1_llamada"]
+[ext_resource type="Script" path="res://src/systems/llamada/participante_llamada.gd" id="2_participante"]
+[ext_resource type="Resource" path="res://assets/dialogos/discord/dia4_llamada_dialogo.tres" id="3_dialogo"]
+[ext_resource type="Resource" path="res://assets/dialogos/discord/dia4_llamada_aviso.tres" id="20_aviso"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/fotos/pablo.png" id="4_foto"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/fotos/mauri.png" id="5_foto"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/fotos/moya.png" id="6_foto"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/fotos/tavo.png" id="7_foto"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/fotos/fran.png" id="8_foto"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/fotos/supra.jpg" id="9_foto"]
+
+[sub_resource type="Resource" id="P_Pablo"]
+script = ExtResource("2_participante")
+nombre = "Pablo"
+foto = ExtResource("4_foto")
+
+[sub_resource type="Resource" id="P_Mauri"]
+script = ExtResource("2_participante")
+nombre = "Mauri"
+foto = ExtResource("5_foto")
+
+[sub_resource type="Resource" id="P_Moya"]
+script = ExtResource("2_participante")
+nombre = "Moya"
+foto = ExtResource("6_foto")
+
+[sub_resource type="Resource" id="P_Tavo"]
+script = ExtResource("2_participante")
+nombre = "Tavo"
+foto = ExtResource("7_foto")
+
+[sub_resource type="Resource" id="P_Sosa"]
+script = ExtResource("2_participante")
+nombre = "Sosa"
+foto = ExtResource("8_foto")
+
+[sub_resource type="Resource" id="P_Supra"]
+script = ExtResource("2_participante")
+nombre = "Supra"
+foto = ExtResource("9_foto")
+
+[resource]
+script = ExtResource("1_llamada")
+participantes = Array[ExtResource("2_participante")]([SubResource("P_Pablo"), SubResource("P_Mauri"), SubResource("P_Tavo"), SubResource("P_Sosa"), SubResource("P_Supra")])
+dialogue = ExtResource("3_dialogo")
+aviso = "(Te suena el celular. Llamada de Discord.)"
+dialogo_si_avisaste = ExtResource("20_aviso")
+cierre = "Hoy fue un día raro. Mejor me duermo."
+canal = "🔊 general — Los papus"

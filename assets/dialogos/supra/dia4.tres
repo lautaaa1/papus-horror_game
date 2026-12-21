@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Bueno, me vuelvo al banquito. Si me duermo, despertame :v"
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Uh. Bueno, ya va a aparecer, papu :v"
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="C2"]
+script = ExtResource("2_choice")
+text = "No sé, nadie sabe nada."
+next = SubResource("L1")
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Voy a tener cuidado. Bah, si no me duermo antes :v"
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="L4"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "¿De Pablo? ...Mirá, te creo. Siempre me dio cosa cómo te mira :v"
+next = SubResource("L3")
+
+[sub_resource type="Resource" id="C5"]
+script = ExtResource("2_choice")
+text = "(Avisarle) Cuidate de Pablo. En serio."
+tag = &"avisar:supra"
+next = SubResource("L4")
+
+[sub_resource type="Resource" id="L6"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "¿Pasó algo?"
+choices = Array[ExtResource("2_choice")]([SubResource("C2"), SubResource("C5")])
+
+[sub_resource type="Resource" id="L7"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Capaz se quedó sin batería. O sin crédito. Es el Moya :v"
+next = SubResource("L6")
+
+[sub_resource type="Resource" id="L8"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "¿El Moya? No, no lo vi. Le mandé un audio y nada, culia :v"
+next = SubResource("L7")
+
+[resource]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Eh, {nombre}... perdón, no dormí nada. Estudié toda la noche :v"
+next = SubResource("L8")

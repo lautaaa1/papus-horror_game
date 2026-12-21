@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://src/entities/auto_tomi/auto_tomi.tscn" id="5_auto_tomi"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/npc.tscn" id="90_npc"]
 [ext_resource type="Resource" path="res://assets/dialogos/tavo/charlas.tres" id="99_charlas_tavo"]
+[ext_resource type="Script" path="res://src/systems/dialogue/charla_del_dia.gd" id="98_charla_del_dia"]
+[ext_resource type="Resource" path="res://assets/dialogos/tavo/dia4.tres" id="97_dia4_tavo"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/tavo.png" id="91_textura_tavo"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
@@ -123,6 +125,12 @@ emission = Color(0.1, 0.8, 0.3, 1)
 
 [sub_resource type="StandardMaterial3D" id="Mat_tela"]
 albedo_color = Color(0.35, 0.4, 0.5, 1)
+
+[sub_resource type="Resource" id="Dia4_tavo"]
+script = ExtResource("98_charla_del_dia")
+dia = 4
+charla = ExtResource("97_dia4_tavo")
+tarea = &"preguntar_moya"
 
 [node name="CuartelBomberos" type="Node3D"]
 
@@ -1449,6 +1457,7 @@ omni_range = 4
 transform = Transform3D(0.8944, 0, -0.4472, 0, 1, 0, 0.4472, 0, 0.8944, 2.3, 0, -4.6)
 character_texture = ExtResource("91_textura_tavo")
 charlas = ExtResource("99_charlas_tavo")
+del_dia = Array[ExtResource("98_charla_del_dia")]([SubResource("Dia4_tavo")])
 height_m = 1.74
 body_shapes = Dictionary[StringName, float]({
 &"BaggyShort": 1.0

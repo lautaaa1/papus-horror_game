@@ -1,8 +1,8 @@
 class_name Npc
 extends CharacterBody3D
 
-signal talk_requested(dialogue: DialogueLine)
-signal chat_requested(charlas: CharlasNpc)
+## main decide qué dice: charla del día, charlas o dialogue.
+signal spoken_to(npc: Npc)
 signal interacted
 signal arrived
 
@@ -18,6 +18,8 @@ const TURN_SPEED: float = 8.0
 @export var dialogue: DialogueLine
 ## Si tiene charlas, se usan en vez de [member dialogue].
 @export var charlas: CharlasNpc
+## Charlas de días puntuales (se dicen una vez ese día, antes que las demás).
+@export var del_dia: Array[CharlaDelDia] = []
 ## Formas del maniquí (blend shapes de tools/maniqui/formas.py): nombre → 0 a 1.
 @export var body_shapes: Dictionary[StringName, float] = {}
 @export_range(0.5, 4.0, 0.1, "suffix:m/s") var walk_speed: float = 1.3
@@ -94,7 +96,4 @@ func _apply_body_shapes() -> void:
 
 func _on_interacted() -> void:
 	interacted.emit()
-	if charlas:
-		chat_requested.emit(charlas)
-	elif dialogue:
-		talk_requested.emit(dialogue)
+	spoken_to.emit(self)

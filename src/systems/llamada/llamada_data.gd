@@ -10,3 +10,5 @@ extends Resource
 @export_multiline var cierre: String = "Ahora sí, a dormir."
 ## Participante que aparece "hablando" todo el tiempo sin decir nada (su cuadro titila).
 @export var fantasma: String = ""
+## Diálogo alternativo si avisaste a alguien sobre Pablo (si está vacío, se usa dialogue).
+@export var dialogo_si_avisaste: DialogueLine

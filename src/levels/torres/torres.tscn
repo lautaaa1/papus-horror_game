@@ -20,6 +20,9 @@
 [ext_resource type="Resource" path="res://assets/dialogos/pablo/dia1_ascensor.tres" id="18_dialogo_ascensor"]
 [ext_resource type="Resource" path="res://assets/dialogos/pablo/dia1_espera.tres" id="19_dialogo_espera"]
 [ext_resource type="Script" path="res://src/systems/tasks/llegar_a.gd" id="20_llegar_a"]
+[ext_resource type="Script" path="res://src/levels/torres/puerta_pablo.gd" id="21_puerta_pablo"]
+[ext_resource type="Resource" path="res://assets/dialogos/pablo/dia4_olor.tres" id="22_dialogo_olor"]
+[ext_resource type="Resource" path="res://assets/dialogos/pablo/dia4_susto.tres" id="23_dialogo_susto"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
 sky_top_color = Color(0.01, 0.012, 0.03, 1)
@@ -61,6 +64,9 @@ emission_energy_multiplier = 0.6
 [sub_resource type="PlaneMesh" id="Mesh_marca"]
 material = SubResource("Mat_marca")
 size = Vector2(1.8, 0.9)
+
+[sub_resource type="BoxShape3D" id="Shape_olor"]
+size = Vector3(2.6, 2.4, 1.4)
 
 [sub_resource type="BoxShape3D" id="Shape_depto"]
 size = Vector3(6.6, 2.2, 11.4)
@@ -312,3 +318,18 @@ monitorable = false
 
 [node name="Zona" type="CollisionShape3D" parent="VolverAlDepto/Area"]
 shape = SubResource("Shape_depto")
+
+[node name="PuertaPablo" type="Node3D" parent="." node_paths=PackedStringArray("pablo")]
+script = ExtResource("21_puerta_pablo")
+pablo = NodePath("../Personajes/Pablo")
+smell_dialogue = ExtResource("22_dialogo_olor")
+pablo_dialogue = ExtResource("23_dialogo_susto")
+
+[node name="Area" type="Area3D" parent="PuertaPablo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 4.2, -7.2)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Zona" type="CollisionShape3D" parent="PuertaPablo/Area"]
+shape = SubResource("Shape_olor")

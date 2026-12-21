@@ -1,0 +1,90 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Si me entero de algo, te escribo."
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Mmm. Bueno."
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="C2"]
+script = ExtResource("2_choice")
+text = "No, nada."
+next = SubResource("L1")
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Pablo no sabe ni qué hora es, boludin. Pero anotado."
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="C4"]
+script = ExtResource("2_choice")
+text = "Lo raro fue Pablo. Sabía a qué hora se fue el Moya."
+next = SubResource("L3")
+
+[sub_resource type="Resource" id="L5"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Entonces no tenés nada, wachin. Traeme algo y hablamos."
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="L6"]
+script = ExtResource("1_line")
+speaker = "{nombre}"
+text = "No... todavía no."
+next = SubResource("L5")
+
+[sub_resource type="Resource" id="L7"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "¿Pruebas? ¿Tenés pruebas?"
+next = SubResource("L6")
+
+[sub_resource type="Resource" id="C8"]
+script = ExtResource("2_choice")
+text = "(Avisarle) Tené cuidado con Pablo. Creo que tiene algo que ver."
+tag = &"avisar:sosa"
+next = SubResource("L7")
+
+[sub_resource type="Resource" id="L9"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "¿Vos viste algo raro anoche?"
+choices = Array[ExtResource("2_choice")]([SubResource("C2"), SubResource("C4"), SubResource("C8")])
+
+[sub_resource type="Resource" id="L10"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "No sé. Y odio no saber."
+next = SubResource("L9")
+
+[sub_resource type="Resource" id="L11"]
+script = ExtResource("1_line")
+speaker = "{nombre}"
+text = "¿Y qué puede ser?"
+next = SubResource("L10")
+
+[sub_resource type="Resource" id="L12"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Si se le muere el celular, se desconecta. Si se le corta internet, se desconecta. Esto no tiene sentido."
+next = SubResource("L11")
+
+[sub_resource type="Resource" id="L13"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "El Moya sigue conectado al Discord desde anoche. Desde las 3:12. No se desconectó nunca."
+next = SubResource("L12")
+
+[resource]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Wachin. Mirá esto."
+next = SubResource("L13")

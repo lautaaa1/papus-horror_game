@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "{nombre}"
+text = "Puaj. ¿Qué tendrá ahí adentro?"
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+text = "(Viene de la puerta de Pablo.)"
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_line")
+speaker = "{nombre}"
+text = "¿Qué es este olor? Es como... a podrido."
+next = SubResource("L1")
+
+[resource]
+script = ExtResource("1_line")
+text = "(Hay un olor horrible en el pasillo.)"
+next = SubResource("L2")

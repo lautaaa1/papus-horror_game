@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/arbol.tscn" id="3_arbol"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/npc.tscn" id="90_npc"]
 [ext_resource type="Resource" path="res://assets/dialogos/mauri/charlas.tres" id="99_charlas_mauri"]
+[ext_resource type="Script" path="res://src/systems/dialogue/charla_del_dia.gd" id="98_charla_del_dia"]
+[ext_resource type="Resource" path="res://assets/dialogos/mauri/dia4.tres" id="97_dia4_mauri"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/mauri.png" id="91_textura_mauri"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/peluca_rulos.tscn" id="92_peluca_rulos"]
 
@@ -153,6 +155,12 @@ albedo_color = Color(0.55, 0.57, 0.62, 1)
 
 [sub_resource type="StandardMaterial3D" id="Mat_verde_oscuro"]
 albedo_color = Color(0.15, 0.25, 0.2, 1)
+
+[sub_resource type="Resource" id="Dia4_mauri"]
+script = ExtResource("98_charla_del_dia")
+dia = 4
+charla = ExtResource("97_dia4_mauri")
+tarea = &"preguntar_moya"
 
 [node name="FabricaNelson" type="Node3D"]
 
@@ -2227,6 +2235,7 @@ omni_range = 5
 transform = Transform3D(0.0629, 0, 0.998, 0, 1, 0, -0.998, 0, 0.0629, -5.6, 0, 1.5)
 character_texture = ExtResource("91_textura_mauri")
 charlas = ExtResource("99_charlas_mauri")
+del_dia = Array[ExtResource("98_charla_del_dia")]([SubResource("Dia4_mauri")])
 height_m = 1.65
 
 [node name="Cabeza" type="BoneAttachment3D" parent="Mauri"]

@@ -12,3 +12,5 @@ extends Resource
 @export var mensaje_inicio: DialogueLine
 ## NPCs (por nombre del nodo) que no están en ningún nivel ese día.
 @export var ausentes: Array[String] = []
+## Eventos opcionales del día (no hace falta hacerlos para dormir), por ejemplo "olor_pablo".
+@export var eventos: Array[StringName] = []
