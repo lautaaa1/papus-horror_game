@@ -77,8 +77,11 @@ Orden sugerido: T-039 → T-040 → T-041 → T-046 → T-047 → T-042 (incluye
 
 | Ticket | Descripción | Estado |
 |---|---|---|
-| T-050 | Tareas del día como datos (`TareaData` en cada `DayData`) y lista de tareas con TAB (día, tareas con progreso, llamada y "Ir a dormir") | En revisión |
-| T-051 | Día 2, "El grupo": mensaje de Pablo, juntada en Plaza Racing con dos moños (Pablo te mira fijo antes de elegir) y llamada de Discord con un moño | En revisión |
+| T-050 | Tareas del día como datos (`TareaData` en cada `DayData`) y lista de tareas con TAB (día, tareas con progreso, llamada y "Ir a dormir") | Hecho |
+| T-051 | Día 2, "El grupo": mensaje de Pablo, juntada en Plaza Racing con dos moños (Pablo te mira fijo antes de elegir) y llamada de Discord con un moño | Hecho |
+| T-055 | Día 3, "Noche en Racing": mensaje del Moya, juntada con la 110, moño de Independiente, el Moya descansa a Pablo y se va solo; Pablo "se va también"; Discord con el Moya conectado pero mudo (su cuadro titila) | En revisión |
+| T-056 | Tareas caseras: día 1, después de la llamada, limpiar el depto (manchas marrones, agarrar el barredor); día 2, prepararte el desayuno (un sándwich, paso a paso) antes de salir | Pendiente |
+| T-057 | Eventos por momento del día: cosas que pasan a ciertas horas para cruzarte e interactuar más con los personajes | Pendiente |
 | T-052 | Amistad con cada amigo: una barra por amigo que sube con minijuegos y charlas; menú con una tecla que muestra a cada amigo en un circulito (mini cámara con su modelo 3D) y su nivel de amistad | Pendiente |
 | T-053 | Minijuegos de noche en la zona de cada amigo (fábrica con Mauri, cuartel con Tavo, FaMAF con Supra, cueva con Sosa) que suben la amistad | Pendiente |
 | T-054 | Easter egg del depto de Pablo: olor en su puerta después de que desaparece Moya; si le contás al Sosa y tenés amistad alta, te da el Flipper Zero para entrar; puede abrir un final secreto (sabés de antemano que fue Pablo). Al terminar el diálogo del olor, la vista gira de golpe y Pablo está atrás: "Uy, primo, estaba volviendo a mi casa, ¿todo bien?" (raro, pero no dice nada) | Pendiente |

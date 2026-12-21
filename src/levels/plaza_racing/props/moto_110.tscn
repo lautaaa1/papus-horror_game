@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_negro"]
+albedo_color = Color(0.05, 0.05, 0.06, 1)
+metallic = 0.4
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_goma"]
+albedo_color = Color(0.03, 0.03, 0.03, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_cromo"]
+albedo_color = Color(0.7, 0.72, 0.75, 1)
+metallic = 0.9
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="Mat_asiento"]
+albedo_color = Color(0.12, 0.1, 0.09, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_faro"]
+albedo_color = Color(1, 0.95, 0.8, 1)
+emission_enabled = true
+emission = Color(1, 0.9, 0.7, 1)
+emission_energy_multiplier = 0.8
+
+[node name="Moto110" type="CSGCombiner3D"]
+use_collision = true
+
+[node name="RuedaAdelante" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.3, 0.62)
+radius = 0.3
+height = 0.09
+sides = 16
+material = SubResource("Mat_goma")
+
+[node name="RuedaAtras" type="CSGCylinder3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.3, -0.6)
+radius = 0.3
+height = 0.1
+sides = 16
+material = SubResource("Mat_goma")
+
+[node name="Cuadro" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9397, -0.342, 0, 0.342, 0.9397, 0, 0.52, 0.05)
+size = Vector3(0.12, 0.12, 1.0)
+material = SubResource("Mat_negro")
+
+[node name="Tanque" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, -0.05)
+size = Vector3(0.26, 0.2, 0.4)
+material = SubResource("Mat_negro")
+
+[node name="Asiento" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.35)
+size = Vector3(0.24, 0.08, 0.55)
+material = SubResource("Mat_asiento")
+
+[node name="Guardabarros" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, -0.7)
+size = Vector3(0.14, 0.04, 0.35)
+material = SubResource("Mat_negro")
+
+[node name="Horquilla" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9659, 0.2588, 0, -0.2588, 0.9659, 0, 0.62, 0.55)
+size = Vector3(0.14, 0.7, 0.05)
+material = SubResource("Mat_cromo")
+
+[node name="Manubrio" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0.46)
+size = Vector3(0.6, 0.03, 0.03)
+material = SubResource("Mat_cromo")
+
+[node name="Faro" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.56)
+size = Vector3(0.14, 0.12, 0.06)
+material = SubResource("Mat_faro")
+
+[node name="Escape" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.3, -0.35)
+size = Vector3(0.06, 0.06, 0.5)
+material = SubResource("Mat_cromo")

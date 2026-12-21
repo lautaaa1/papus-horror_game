@@ -63,6 +63,10 @@ func setup(active: bool, player: Player) -> void:
 	_refresh()
 
 
+func speakers() -> Array[Npc]:
+	return [pablo]
+
+
 func progress_text() -> String:
 	return "%d/%d" % [_delivered, _boxes.size()]
 

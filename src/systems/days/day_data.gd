@@ -10,3 +10,5 @@ extends Resource
 @export var tareas: Array[TareaData] = []
 ## Diálogo al empezar el día (por ejemplo, un mensaje de Pablo).
 @export var mensaje_inicio: DialogueLine
+## NPCs (por nombre del nodo) que no están en ningún nivel ese día.
+@export var ausentes: Array[String] = []

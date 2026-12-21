@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Ahí vamos, amigo."
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "Che, esta noche Racing. Llevo la 110 recién lavada JAJAJA. No falten, pelotudos."
+next = SubResource("L0")
+
+[resource]
+script = ExtResource("1_line")
+text = "(Te llega un mensaje del grupo \"Los papus\".)"
+next = SubResource("L1")

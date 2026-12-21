@@ -5,7 +5,7 @@ extends TareaNivel
 var _active: bool = false
 var _player: Player = null
 
-@onready var _area: Area3D = %Area
+@onready var _area: Area3D = $Area
 
 
 func _ready() -> void:

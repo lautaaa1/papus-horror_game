@@ -255,6 +255,7 @@ func _on_level_loaded(level: Node3D, spawn: Transform3D) -> void:
 	_player.global_transform = spawn
 	_player.set_carrying(false)
 	_player.scan_surfaces(level)
+	_hide_absent(level)
 	_connect_npcs(level)
 	_connect_autos(level)
 	_connect_camas(level)
@@ -412,6 +413,8 @@ func _show_line(line: DialogueLine) -> void:
 		_llamada.set_speaker(line.speaker.replace(NAME_TOKEN, avatar.nombre))
 	if not _charla.is_empty():
 		_focus_speaker(line.speaker)
+	if not line.evento.is_empty():
+		_handle_line_event(String(line.evento))
 	if not (NAME_TOKEN in line.speaker or NAME_TOKEN in line.text):
 		_dialogue_box.show_line(line)
 		return
@@ -475,6 +478,25 @@ func _on_choice_made(tag: StringName) -> void:
 				return
 
 
+func _handle_line_event(evento: String) -> void:
+	if evento.begins_with("sale:"):
+		_llamada.remove_participant(evento.trim_prefix("sale:"))
+	elif evento == "respiracion":
+		_llamada.play_breathing()
+	elif evento == "screamer":
+		_llamada.screamer()
+
+
+func _hide_absent(level: Node3D) -> void:
+	var absent: Array[String] = _day_cycle.current.ausentes.duplicate()
+	for tarea: TareaData in _day_cycle.current.tareas:
+		if tarea.id in _tareas_hechas:
+			absent.append_array(tarea.ausentes_al_terminar)
+	for npc: Npc in get_tree().get_nodes_in_group(Npc.GROUP):
+		if npc.get_parent() == level and String(npc.name) in absent:
+			npc.queue_free()
+
+
 func _focus_speaker(speaker: String) -> void:
 	var npc: Npc = _charla.get(speaker)
 	if npc != null:
@@ -505,6 +527,7 @@ func _sleep() -> void:
 	_day_cycle.advance()
 	_llamada_hecha = false
 	_progreso.clear()
+	_tareas_hechas.clear()
 	_play_day_card(true)
 
 

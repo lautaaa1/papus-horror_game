@@ -305,7 +305,6 @@ script = ExtResource("20_llegar_a")
 task_id = &"volver_depto"
 
 [node name="Area" type="Area3D" parent="VolverAlDepto"]
-unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 10.2, -6.1)
 collision_layer = 0
 collision_mask = 2

@@ -9,15 +9,24 @@ const AVATAR_COLOR: Color = Color(0.35, 0.4, 0.95)
 const BORDER: int = 3
 
 var _tiles: Dictionary[String, StyleBoxFlat] = {}
+var _tile_nodes: Dictionary[String, Control] = {}
+var _fotos: Dictionary[String, Texture2D] = {}
+var _ghost: String = ""
+var _ghost_time: float = 0.0
 
 @onready var _grid: GridContainer = %Grilla
 @onready var _canal: Label = %Canal
 @onready var _ring: AudioStreamPlayer = %Ring
 @onready var _join: AudioStreamPlayer = %Unirse
+@onready var _breath: AudioStreamPlayer = %Respiracion
+@onready var _scream: AudioStreamPlayer = %Grito
+@onready var _screamer: Control = %Screamer
+@onready var _screamer_photo: TextureRect = %FotoScreamer
 
 
 func _ready() -> void:
 	hide()
+	_screamer.hide()
 	(_ring.stream as AudioStreamOggVorbis).loop = true
 
 
@@ -33,7 +42,10 @@ func open(data: LlamadaData, player_name: String) -> void:
 	for child: Node in _grid.get_children():
 		child.queue_free()
 	_tiles.clear()
+	_tile_nodes.clear()
+	_fotos.clear()
 	_canal.text = data.canal
+	_ghost = data.fantasma
 	for participante: ParticipanteLlamada in data.participantes:
 		_add_tile(participante.nombre, participante.foto)
 	_add_tile(player_name, null)
@@ -43,10 +55,55 @@ func open(data: LlamadaData, player_name: String) -> void:
 
 func close() -> void:
 	hide()
+	_ghost = ""
+	_breath.stop()
+	_screamer.hide()
+
+
+func remove_participant(tile_name: String) -> void:
+	if _tile_nodes.has(tile_name):
+		_tile_nodes[tile_name].queue_free()
+		_tile_nodes.erase(tile_name)
+		_tiles.erase(tile_name)
+
+
+## Respiración en loop (si hay audio cargado en el nodo Respiracion).
+func play_breathing() -> void:
+	if _breath.stream != null:
+		_breath.play()
+
+
+## Grito: la cara del fantasma de golpe a pantalla completa, temblando.
+func screamer() -> void:
+	_breath.stop()
+	if _scream.stream != null:
+		_scream.play()
+	_screamer_photo.texture = _fotos.get(_ghost)
+	_screamer.modulate = Color(1, 0.6, 0.6, 1)
+	_screamer_photo.position = Vector2.ZERO
+	_screamer_photo.scale = Vector2.ONE
+	_screamer.show()
+	var tween := create_tween()
+	tween.tween_property(_screamer_photo, "scale", Vector2(1.25, 1.25), 0.56)
+	var shake := create_tween()
+	for i: int in 14:
+		shake.tween_property(_screamer_photo, "position", Vector2(randf_range(-30, 30), randf_range(-30, 30)), 0.04)
+	tween.tween_property(_screamer, "modulate:a", 0.0, 0.5)
+	tween.tween_callback(_screamer.hide)
+
+
+func _process(delta: float) -> void:
+	if _ghost.is_empty() or not _tiles.has(_ghost):
+		return
+	_ghost_time += delta
+	var talking := fmod(_ghost_time, 0.7) < 0.35 or fmod(_ghost_time * 1.7, 1.0) < 0.15
+	_tiles[_ghost].border_color = SPEAKING_COLOR if talking else TILE_COLOR
 
 
 func set_speaker(speaker: String) -> void:
 	for tile_name: String in _tiles:
+		if tile_name == _ghost:
+			continue
 		_tiles[tile_name].border_color = SPEAKING_COLOR if tile_name == speaker else TILE_COLOR
 
 
@@ -103,3 +160,6 @@ func _add_tile(tile_name: String, foto: Texture2D) -> void:
 	content.add_child(name_label)
 	_grid.add_child(tile)
 	_tiles[tile_name] = style
+	_tile_nodes[tile_name] = tile
+	if foto != null:
+		_fotos[tile_name] = foto

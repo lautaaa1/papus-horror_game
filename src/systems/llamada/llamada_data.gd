@@ -8,3 +8,5 @@ extends Resource
 @export var opcion_atender: String = "Atender"
 @export var canal: String = "🔊 general"
 @export_multiline var cierre: String = "Ahora sí, a dormir."
+## Participante que aparece "hablando" todo el tiempo sin decir nada (su cuadro titila).
+@export var fantasma: String = ""
