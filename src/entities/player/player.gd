@@ -9,6 +9,9 @@ const MAX_PITCH_DEG: float = 89.0
 
 var carrying: bool = false
 
+var _default_fov: float = 75.0
+var _focus_tween: Tween = null
+
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _controls_enabled: bool = true
 
@@ -20,6 +23,7 @@ var _controls_enabled: bool = true
 
 
 func _ready() -> void:
+	_default_fov = _camera.fov
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
@@ -63,6 +67,28 @@ func scan_surfaces(level: Node) -> void:
 func set_carrying(value: bool) -> void:
 	carrying = value
 	_carried_box.visible = value
+
+
+## Gira la vista hacia un punto y hace zoom (para charlas en grupo). fov <= 0 vuelve al normal.
+func focus_on(point: Vector3, fov: float = 0.0, duration: float = 0.6) -> void:
+	var direction := (point - _camera.global_position).normalized()
+	var yaw := atan2(-direction.x, -direction.z)
+	var pitch := clampf(asin(direction.y), -deg_to_rad(MAX_PITCH_DEG), deg_to_rad(MAX_PITCH_DEG))
+	_tween_view(yaw, pitch, fov if fov > 0.0 else _default_fov, duration)
+
+
+func clear_focus(duration: float = 0.5) -> void:
+	_tween_view(rotation.y, _head.rotation.x, _default_fov, duration)
+
+
+func _tween_view(yaw: float, pitch: float, fov: float, duration: float) -> void:
+	if _focus_tween != null:
+		_focus_tween.kill()
+	var start_yaw := rotation.y
+	_focus_tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_focus_tween.tween_method(func(t: float) -> void: rotation.y = lerp_angle(start_yaw, yaw, t), 0.0, 1.0, duration)
+	_focus_tween.tween_property(_head, "rotation:x", pitch, duration)
+	_focus_tween.tween_property(_camera, "fov", fov, duration)
 
 
 func make_camera_current() -> void:

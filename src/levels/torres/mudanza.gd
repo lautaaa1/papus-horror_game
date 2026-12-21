@@ -1,13 +1,9 @@
 class_name Mudanza
-extends Node3D
+extends TareaNivel
 ## Día 1: subir las cajas de la parada al depto. Pablo te encara en el palier de PB y te ayuda con una.
 
-signal dialogue_requested(line: DialogueLine, after: Callable)
-signal cut_requested(line: String, action: Callable, after: Callable)
 signal progressed(delivered: int, pablo_helped: bool)
-signal finished
 
-const GROUP: StringName = &"tareas_dia"
 const BOX_IN_CABIN: Vector3 = Vector3(0.3, 0.0, -0.3)
 
 @export var pablo: Npc
@@ -17,7 +13,6 @@ const BOX_IN_CABIN: Vector3 = Vector3(0.3, 0.0, -0.3)
 @export var elevator_dialogue: DialogueLine
 @export var waiting_dialogue: DialogueLine
 @export var elevator_line: String = "Suben en el ascensor..."
-@export_multiline var bed_warning: String = "Todavía me quedan cajas abajo. No me voy a dormir así."
 @export_multiline var done_line: String = "Listo, ya está todo arriba."
 
 var _active: bool = false
@@ -32,8 +27,11 @@ var _stacked: Array[Node] = []
 @onready var _mark: Node3D = %Marca
 
 
+func _init() -> void:
+	task_id = &"mudanza"
+
+
 func _ready() -> void:
-	add_to_group(GROUP)
 	for box: Caja in %Pila.get_children():
 		_boxes.append(box)
 		box.picked.connect(_on_box_picked)
@@ -44,15 +42,20 @@ func _ready() -> void:
 	_palier.body_entered.connect(_on_palier_entered)
 
 
-func setup(active: bool, delivered: int, pablo_helped: bool, player: Player) -> void:
-	_active = active
-	_delivered = delivered if active else _boxes.size()
+func restore(delivered: int, pablo_helped: bool) -> void:
+	_delivered = delivered
 	_pablo_helped = pablo_helped
+
+
+func setup(active: bool, player: Player) -> void:
+	_active = active
+	if not active:
+		_delivered = _boxes.size()
 	_player = player
 	for i: int in _boxes.size():
 		_boxes[i].visible = active and i < _boxes.size() - _delivered
 	if active:
-		if pablo_helped:
+		if _pablo_helped:
 			_send_pablo_home()
 		else:
 			pablo.global_transform = %PabloPalier.global_transform
@@ -60,8 +63,8 @@ func setup(active: bool, delivered: int, pablo_helped: bool, player: Player) -> 
 	_refresh()
 
 
-func pending_text() -> String:
-	return bed_warning if _active and _delivered < _boxes.size() else ""
+func progress_text() -> String:
+	return "%d/%d" % [_delivered, _boxes.size()]
 
 
 func _refresh() -> void:
@@ -89,10 +92,11 @@ func _on_box_delivered() -> void:
 	_delivered += 1
 	_refresh()
 	progressed.emit(_delivered, _pablo_helped)
+	progress_changed.emit(task_id, progress_text())
 	if _delivered == _boxes.size():
 		var line := DialogueLine.new()
 		line.text = done_line
-		dialogue_requested.emit(line, finished.emit)
+		dialogue_requested.emit(line, completed.emit.bind(task_id))
 
 
 func _on_palier_entered(body: Node3D) -> void:

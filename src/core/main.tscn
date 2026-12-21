@@ -38,6 +38,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/calle.ogg" id="37_calle"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/adentro.ogg" id="38_adentro"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/auto_andando.ogg" id="39_auto"]
+[ext_resource type="PackedScene" path="res://src/ui/lista_tareas/lista_tareas.tscn" id="40_lista_tareas"]
 
 [node name="Main" type="Node3D"]
 script = ExtResource("0_main")
@@ -98,3 +99,5 @@ stream = ExtResource("38_adentro")
 
 [node name="AutoViaje" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("39_auto")
+
+[node name="ListaTareas" parent="." instance=ExtResource("40_lista_tareas")]

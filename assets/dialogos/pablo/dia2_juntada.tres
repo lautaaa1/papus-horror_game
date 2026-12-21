@@ -1,0 +1,230 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Bueno, amigos, se hace tarde. A la noche hay Discord, ¿eh? {nombre}, no faltes."
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Bueno, ya está, déjenlo. Pablo es un genio, no le den bola."
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Ja. Sí. Re gracioso."
+next = SubResource("L1")
+
+[sub_resource type="Resource" id="C3"]
+script = ExtResource("2_choice")
+text = "(Reírte) JAJAJA re en el orto, Pablo."
+tag = &"reir"
+next = SubResource("L2")
+
+[sub_resource type="Resource" id="L4"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "...Bueno."
+next = SubResource("L1")
+
+[sub_resource type="Resource" id="C5"]
+script = ExtResource("2_choice")
+text = "(Quedarte callado) ..."
+tag = &"callar"
+next = SubResource("L4")
+
+[sub_resource type="Resource" id="L6"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Gracias, {nombre}. No como estos."
+next = SubResource("L1")
+
+[sub_resource type="Resource" id="C7"]
+script = ExtResource("2_choice")
+text = "(Defenderlo) Dejalo, se entendió."
+tag = &"defender"
+next = SubResource("L6")
+
+[sub_resource type="Resource" id="L8"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "{nombre}, decile algo vos."
+choices = Array[ExtResource("2_choice")]([SubResource("C3"), SubResource("C5"), SubResource("C7")])
+
+[sub_resource type="Resource" id="L9"]
+script = ExtResource("1_line")
+text = "(Pablo te mira fijo.)"
+next = SubResource("L8")
+
+[sub_resource type="Resource" id="L10"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "LO TIENE RE EN EL ORTO. JAJAJAJA ¿Escuchaste, {nombre}?"
+next = SubResource("L9")
+
+[sub_resource type="Resource" id="L11"]
+script = ExtResource("1_line")
+speaker = "Mauri"
+text = "JAJAJAJAJAJAJAJAJAJAJA"
+next = SubResource("L10")
+
+[sub_resource type="Resource" id="L12"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "¡EL JUEGO! Que lo tengo re viciado, digo. Re en el orto de viciado."
+next = SubResource("L11")
+
+[sub_resource type="Resource" id="L13"]
+script = ExtResource("1_line")
+text = "(silencio)"
+next = SubResource("L12")
+
+[sub_resource type="Resource" id="L14"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Y sí, sí... lo tengo re en el orto."
+next = SubResource("L13")
+
+[sub_resource type="Resource" id="L15"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Qué juego de verga ese, amigooo."
+next = SubResource("L14")
+
+[sub_resource type="Resource" id="L16"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Cambiemos de tema, culia. Pablo, ¿seguís jugando al Rob Run? :v"
+next = SubResource("L15")
+
+[sub_resource type="Resource" id="L17"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Igual, técnicamente, sentarse sobre una banana sin querer es imposible. Lo leí, wachin."
+next = SubResource("L16")
+
+[sub_resource type="Resource" id="L18"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "...Ah, bueno. Mirá vos el nuevo."
+next = SubResource("L17")
+
+[sub_resource type="Resource" id="C19"]
+script = ExtResource("2_choice")
+text = "(Reírte) JAJAJA ¿sobre la banana, Pablo?"
+tag = &"reir"
+next = SubResource("L18")
+
+[sub_resource type="Resource" id="L20"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "..."
+next = SubResource("L17")
+
+[sub_resource type="Resource" id="C21"]
+script = ExtResource("2_choice")
+text = "(Quedarte callado) ..."
+tag = &"callar"
+next = SubResource("L20")
+
+[sub_resource type="Resource" id="L22"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Gracias, amigo. Vos sí que entendés."
+next = SubResource("L17")
+
+[sub_resource type="Resource" id="C23"]
+script = ExtResource("2_choice")
+text = "(Defenderlo) Dejalo, se entendió."
+tag = &"defender"
+next = SubResource("L22")
+
+[sub_resource type="Resource" id="L24"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "¿Vos también te vas a reír, {nombre}?"
+choices = Array[ExtResource("2_choice")]([SubResource("C19"), SubResource("C21"), SubResource("C23")])
+
+[sub_resource type="Resource" id="L25"]
+script = ExtResource("1_line")
+text = "(Pablo te mira fijo.)"
+next = SubResource("L24")
+
+[sub_resource type="Resource" id="L26"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "¡Estaba en la silla, boludos! Se me cayó, qué se yo..."
+next = SubResource("L25")
+
+[sub_resource type="Resource" id="L27"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "SE SENTÓ SOBRE LA BANANA. JAJAJAJAJA"
+next = SubResource("L26")
+
+[sub_resource type="Resource" id="L28"]
+script = ExtResource("1_line")
+speaker = "Mauri"
+text = "JAJAJAJAJAJAJAJAJA"
+next = SubResource("L27")
+
+[sub_resource type="Resource" id="L29"]
+script = ExtResource("1_line")
+text = "(silencio)"
+next = SubResource("L28")
+
+[sub_resource type="Resource" id="L30"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "¿Qué? Nada, amigo, normal. Estaba haciendo el licuado y me senté sobre una banana."
+next = SubResource("L29")
+
+[sub_resource type="Resource" id="L31"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "Che, Pablo, contale al nuevo qué hiciste hoy a la mañana JAJAJA"
+next = SubResource("L30")
+
+[sub_resource type="Resource" id="L32"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Esa, che. Las torres son re tranquilas."
+next = SubResource("L31")
+
+[sub_resource type="Resource" id="C33"]
+script = ExtResource("2_choice")
+text = "Bien, tranqui."
+next = SubResource("L32")
+
+[sub_resource type="Resource" id="L34"]
+script = ExtResource("1_line")
+speaker = "Moya"
+text = "Ruidos... JAJAJA seguro era Pablo."
+next = SubResource("L31")
+
+[sub_resource type="Resource" id="L35"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Es el edificio, tonto, cruje todo."
+next = SubResource("L34")
+
+[sub_resource type="Resource" id="C36"]
+script = ExtResource("2_choice")
+text = "Raro, se escuchaban ruidos."
+next = SubResource("L35")
+
+[sub_resource type="Resource" id="L37"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "¡Amigooo! ¿Cómo te trató la primera noche en las torres?"
+choices = Array[ExtResource("2_choice")]([SubResource("C33"), SubResource("C36")])
+
+[resource]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "¡Amigo! Llegaste. Vení, vení, que estamos todos."
+next = SubResource("L37")

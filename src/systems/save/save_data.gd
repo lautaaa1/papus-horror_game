@@ -9,3 +9,4 @@ extends Resource
 @export var pablo_ayudo: bool = false
 @export var llamada_hecha: bool = false
 @export var conocidos: Array[StringName] = []
+@export var tareas_hechas: Array[StringName] = []

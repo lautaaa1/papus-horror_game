@@ -13,7 +13,11 @@ const BED_SLEEP_TAG: StringName = &"cama_dormir"
 const BED_SAVE_TAG: StringName = &"cama_guardar"
 const ARRIVAL_SPAWN: StringName = &"Parada"
 const NAME_TOKEN: String = "{nombre}"
-const MUDANZA_DAY: int = 1
+const TASKS_ACTION: StringName = &"tareas"
+const CALL_TASK_TEXT: String = "Atender la llamada de Discord"
+const SLEEP_TASK_TEXT: String = "Ir a dormir"
+const SPEAKER_FOV: float = 30.0
+const FACE_HEIGHT: float = 0.92
 const MENU_MUSIC_FADE: float = 2.0
 const MUTED_DB: float = -40.0
 
@@ -29,6 +33,10 @@ var _pablo_ayudo: bool = false
 var _llamada_hecha: bool = false
 var _in_call: bool = false
 var _conocidos: Array[StringName] = []
+var _tareas_hechas: Array[StringName] = []
+var _progreso: Dictionary[StringName, String] = {}
+var _in_game: bool = false
+var _charla: Dictionary[String, Npc] = {}
 
 @onready var _level_loader: LevelLoader = $LevelLoader
 @onready var _player: Player = $Player
@@ -46,12 +54,14 @@ var _conocidos: Array[StringName] = []
 @onready var _menu_music: AudioStreamPlayer = $MusicaMenu
 @onready var _ambiente: Ambiente = $Ambiente
 @onready var _car_sound: AudioStreamPlayer = $AutoViaje
+@onready var _lista_tareas: ListaTareas = $ListaTareas
 
 
 func _ready() -> void:
 	_player.interaction_ray.prompt_shown.connect(_hud.show_prompt)
 	_player.interaction_ray.prompt_hidden.connect(_hud.hide_prompt)
 	_connect_dialogue()
+	_add_tasks_action()
 	_menu.continue_requested.connect(_on_continue_requested)
 	_menu.new_game_requested.connect(_on_new_game_requested)
 	_creador_avatar.avatar_confirmed.connect(_on_avatar_confirmed)
@@ -81,6 +91,9 @@ func _on_continue_requested() -> void:
 	_pablo_ayudo = data.pablo_ayudo
 	_llamada_hecha = data.llamada_hecha
 	_conocidos = data.conocidos.duplicate()
+	_tareas_hechas = data.tareas_hechas.duplicate()
+	if _cajas_entregadas >= 5 and not &"mudanza" in _tareas_hechas:
+		_tareas_hechas.append(&"mudanza")
 	_menu.close()
 	_stop_menu_music()
 	_play_day_card(true)
@@ -97,9 +110,44 @@ func _on_avatar_confirmed(data: AvatarData) -> void:
 	_pablo_ayudo = false
 	_llamada_hecha = false
 	_conocidos.clear()
+	_tareas_hechas.clear()
 	_creador_avatar.close()
 	_stop_menu_music()
 	_play_arrival()
+
+
+func _process(_delta: float) -> void:
+	var want := _in_game and not _traveling and not _dialogue_runner.is_running() and Input.is_action_pressed(TASKS_ACTION)
+	if want and not _lista_tareas.visible:
+		_open_task_list()
+	elif not want and _lista_tareas.visible:
+		_lista_tareas.close()
+
+
+func _add_tasks_action() -> void:
+	if InputMap.has_action(TASKS_ACTION):
+		return
+	InputMap.add_action(TASKS_ACTION)
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_TAB
+	InputMap.action_add_event(TASKS_ACTION, key)
+
+
+func _open_task_list() -> void:
+	var day := _day_cycle.current
+	var items: Array[Dictionary] = []
+	for tarea: TareaData in day.tareas:
+		var text := tarea.texto
+		var progress: String = _progreso.get(tarea.id, "")
+		if not progress.is_empty():
+			text += " (%s)" % progress
+		items.append({"texto": text, "hecha": tarea.id in _tareas_hechas})
+	var tasks_done := _pending_task_text().is_empty()
+	if day.llamada != null:
+		items.append({"texto": CALL_TASK_TEXT, "hecha": _llamada_hecha})
+	if tasks_done and (day.llamada == null or _llamada_hecha):
+		items.append({"texto": SLEEP_TASK_TEXT, "hecha": false})
+	_lista_tareas.open("DÍA %d — %s" % [day.numero, day.titulo], items)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -166,6 +214,7 @@ func _finish_arrival() -> void:
 	await _transicion.reveal()
 	_player.set_controls_enabled(true)
 	_traveling = false
+	_in_game = true
 
 
 func _play_day_card(wake_up_in_bed: bool) -> void:
@@ -180,6 +229,9 @@ func _play_day_card(wake_up_in_bed: bool) -> void:
 	_player.set_controls_enabled(true)
 	_ambiente.set_active(true)
 	_traveling = false
+	_in_game = true
+	if day.mensaje_inicio != null and not _pending_task_text().is_empty():
+		_dialogue_runner.start(day.mensaje_inicio)
 
 
 func _save_game() -> void:
@@ -194,6 +246,7 @@ func _save_game() -> void:
 	data.pablo_ayudo = _pablo_ayudo
 	data.llamada_hecha = _llamada_hecha
 	data.conocidos = _conocidos.duplicate()
+	data.tareas_hechas = _tareas_hechas.duplicate()
 	_save_system.save_game(data)
 
 
@@ -238,18 +291,49 @@ func _connect_camas(level: Node3D) -> void:
 
 
 func _connect_tareas(level: Node3D) -> void:
-	for mudanza: Mudanza in get_tree().get_nodes_in_group(Mudanza.GROUP):
-		if level.is_ancestor_of(mudanza):
-			mudanza.dialogue_requested.connect(_on_task_dialogue)
-			mudanza.cut_requested.connect(_cut)
+	for tarea: TareaNivel in get_tree().get_nodes_in_group(TareaNivel.GROUP):
+		if not level.is_ancestor_of(tarea):
+			continue
+		tarea.dialogue_requested.connect(_on_task_dialogue.bind(tarea))
+		tarea.cut_requested.connect(_cut)
+		tarea.progress_changed.connect(_on_task_progress)
+		tarea.completed.connect(_complete_task)
+		var mudanza := tarea as Mudanza
+		if mudanza != null:
 			mudanza.progressed.connect(_on_mudanza_progressed)
-			mudanza.finished.connect(_start_call)
-			mudanza.setup(_day_cycle.current.numero == MUDANZA_DAY, _cajas_entregadas, _pablo_ayudo, _player)
+			mudanza.restore(_cajas_entregadas, _pablo_ayudo)
+		var pending := _is_task_pending(tarea.task_id)
+		tarea.setup(pending, _player)
+		if pending:
+			_progreso[tarea.task_id] = tarea.progress_text()
 
 
-func _on_task_dialogue(line: DialogueLine, after: Callable) -> void:
+## Las tareas van en orden: solo está activa la primera que falta.
+func _is_task_pending(task_id: StringName) -> bool:
+	for tarea: TareaData in _day_cycle.current.tareas:
+		if not tarea.id in _tareas_hechas:
+			return tarea.id == task_id
+	return false
+
+
+func _on_task_progress(task_id: StringName, text: String) -> void:
+	_progreso[task_id] = text
+
+
+func _complete_task(task_id: StringName) -> void:
+	if not task_id in _tareas_hechas:
+		_tareas_hechas.append(task_id)
+	_progreso.erase(task_id)
+	if _pending_task_text().is_empty():
+		_start_call()
+
+
+func _on_task_dialogue(line: DialogueLine, after: Callable, tarea: TareaNivel) -> void:
 	if _dialogue_runner.is_running():
 		return
+	_charla.clear()
+	for npc: Npc in tarea.speakers():
+		_charla[String(npc.name)] = npc
 	_after_dialogue = after
 	_dialogue_runner.start(line)
 
@@ -271,10 +355,9 @@ func _cut(line: String, action: Callable, after: Callable) -> void:
 
 
 func _pending_task_text() -> String:
-	for tarea: Mudanza in get_tree().get_nodes_in_group(Mudanza.GROUP):
-		var text := tarea.pending_text()
-		if not text.is_empty():
-			return text
+	for tarea: TareaData in _day_cycle.current.tareas:
+		if not tarea.id in _tareas_hechas:
+			return tarea.aviso_cama
 	return ""
 
 
@@ -327,6 +410,8 @@ func _show_line(line: DialogueLine) -> void:
 		(_level as Llegada).look_at_driver(line.speaker == "Tomi")
 	if _in_call:
 		_llamada.set_speaker(line.speaker.replace(NAME_TOKEN, avatar.nombre))
+	if not _charla.is_empty():
+		_focus_speaker(line.speaker)
 	if not (NAME_TOKEN in line.speaker or NAME_TOKEN in line.text):
 		_dialogue_box.show_line(line)
 		return
@@ -390,7 +475,25 @@ func _on_choice_made(tag: StringName) -> void:
 				return
 
 
+func _focus_speaker(speaker: String) -> void:
+	var npc: Npc = _charla.get(speaker)
+	if npc != null:
+		_player.focus_on(_face_of(npc), SPEAKER_FOV)
+		return
+	var center := Vector3.ZERO
+	for other: Npc in _charla.values():
+		center += _face_of(other)
+	_player.focus_on(center / _charla.size())
+
+
+func _face_of(npc: Npc) -> Vector3:
+	return npc.global_position + Vector3.UP * npc.height_m * FACE_HEIGHT
+
+
 func _on_dialogue_finished() -> void:
+	if not _charla.is_empty():
+		_charla.clear()
+		_player.clear_focus()
 	if not _after_dialogue.is_valid():
 		return
 	var action := _after_dialogue
@@ -401,6 +504,7 @@ func _on_dialogue_finished() -> void:
 func _sleep() -> void:
 	_day_cycle.advance()
 	_llamada_hecha = false
+	_progreso.clear()
 	_play_day_card(true)
 
 

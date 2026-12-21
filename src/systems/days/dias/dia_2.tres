@@ -1,9 +1,27 @@
-[gd_resource type="Resource" script_class="DayData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="DayData" format=3]
 
 [ext_resource type="Script" path="res://src/systems/days/day_data.gd" id="1_day_data"]
+[ext_resource type="Resource" path="res://assets/dialogos/discord/dia2_llamada.tres" id="2_llamada"]
+[ext_resource type="Script" path="res://src/systems/tasks/tarea_data.gd" id="3_tarea"]
+[ext_resource type="Resource" path="res://assets/dialogos/pablo/dia2_mensaje.tres" id="4_mensaje"]
+
+[sub_resource type="Resource" id="Tarea_juntada"]
+script = ExtResource("3_tarea")
+id = &"juntada"
+texto = "Ir a la juntada en Plaza Racing (Tomi te lleva)"
+aviso_cama = "Todavía no fui a la juntada. Los pibes me esperan en Plaza Racing."
+
+[sub_resource type="Resource" id="Tarea_volver"]
+script = ExtResource("3_tarea")
+id = &"volver_depto"
+texto = "Volver a tu depto"
+aviso_cama = "Primero tengo que volver a casa."
 
 [resource]
 script = ExtResource("1_day_data")
 numero = 2
 titulo = "El grupo"
 uber_habilitado = true
+llamada = ExtResource("2_llamada")
+tareas = Array[ExtResource("3_tarea")]([SubResource("Tarea_juntada"), SubResource("Tarea_volver")])
+mensaje_inicio = ExtResource("4_mensaje")

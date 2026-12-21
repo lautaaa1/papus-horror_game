@@ -19,6 +19,7 @@
 [ext_resource type="Resource" path="res://assets/dialogos/pablo/dia1_palier.tres" id="17_dialogo_palier"]
 [ext_resource type="Resource" path="res://assets/dialogos/pablo/dia1_ascensor.tres" id="18_dialogo_ascensor"]
 [ext_resource type="Resource" path="res://assets/dialogos/pablo/dia1_espera.tres" id="19_dialogo_espera"]
+[ext_resource type="Script" path="res://src/systems/tasks/llegar_a.gd" id="20_llegar_a"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
 sky_top_color = Color(0.01, 0.012, 0.03, 1)
@@ -60,6 +61,9 @@ emission_energy_multiplier = 0.6
 [sub_resource type="PlaneMesh" id="Mesh_marca"]
 material = SubResource("Mat_marca")
 size = Vector2(1.8, 0.9)
+
+[sub_resource type="BoxShape3D" id="Shape_depto"]
+size = Vector3(6.6, 2.2, 11.4)
 
 [sub_resource type="BoxShape3D" id="Shape_palier"]
 size = Vector3(5.6, 2.4, 5.6)
@@ -295,3 +299,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.4, 3, -7.4)
 [node name="PabloSalida2" type="Marker3D" parent="Mudanza"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3, -7.2)
+
+[node name="VolverAlDepto" type="Node3D" parent="."]
+script = ExtResource("20_llegar_a")
+task_id = &"volver_depto"
+
+[node name="Area" type="Area3D" parent="VolverAlDepto"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 10.2, -6.1)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Zona" type="CollisionShape3D" parent="VolverAlDepto/Area"]
+shape = SubResource("Shape_depto")

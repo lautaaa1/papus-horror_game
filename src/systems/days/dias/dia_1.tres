@@ -2,6 +2,13 @@
 
 [ext_resource type="Script" path="res://src/systems/days/day_data.gd" id="1_day_data"]
 [ext_resource type="Resource" path="res://assets/dialogos/discord/dia1_llamada.tres" id="2_llamada"]
+[ext_resource type="Script" path="res://src/systems/tasks/tarea_data.gd" id="3_tarea"]
+
+[sub_resource type="Resource" id="Tarea_mudanza"]
+script = ExtResource("3_tarea")
+id = &"mudanza"
+texto = "Subir las cajas al depto"
+aviso_cama = "Todavía me quedan cajas abajo. No me voy a dormir así."
 
 [resource]
 script = ExtResource("1_day_data")
@@ -9,3 +16,4 @@ numero = 1
 titulo = "La mudanza"
 uber_habilitado = false
 llamada = ExtResource("2_llamada")
+tareas = Array[ExtResource("3_tarea")]([SubResource("Tarea_mudanza")])

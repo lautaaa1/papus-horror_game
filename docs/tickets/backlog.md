@@ -71,4 +71,14 @@ Orden sugerido: T-039 → T-040 → T-041 → T-046 → T-047 → T-042 (incluye
 | T-043 | Llamada de Discord a la noche: presentación y primer moño | Hecho |
 | T-044 | Diálogos de cada amigo en su zona, usando el nombre del avatar | Hecho |
 | T-048 | Música del menú (OST-MENUPAPUS): suena en el menú y el creador de avatar, se apaga antes de la primera cinemática | Hecho |
-| T-049 | Sonidos: ambiente de calle y de adentro, pasos de piso y de pasto, auto de Tomi (viajes y cinemática), Discord (llamada entrante y unirse) e interruptores | En revisión |
+| T-049 | Sonidos: ambiente de calle y de adentro, pasos de piso y de pasto, auto de Tomi (viajes y cinemática), Discord (llamada entrante y unirse) e interruptores | Hecho |
+
+# Backlog — Etapa 5: los días del grupo
+
+| Ticket | Descripción | Estado |
+|---|---|---|
+| T-050 | Tareas del día como datos (`TareaData` en cada `DayData`) y lista de tareas con TAB (día, tareas con progreso, llamada y "Ir a dormir") | En revisión |
+| T-051 | Día 2, "El grupo": mensaje de Pablo, juntada en Plaza Racing con dos moños (Pablo te mira fijo antes de elegir) y llamada de Discord con un moño | En revisión |
+| T-052 | Amistad con cada amigo: una barra por amigo que sube con minijuegos y charlas; menú con una tecla que muestra a cada amigo en un circulito (mini cámara con su modelo 3D) y su nivel de amistad | Pendiente |
+| T-053 | Minijuegos de noche en la zona de cada amigo (fábrica con Mauri, cuartel con Tavo, FaMAF con Supra, cueva con Sosa) que suben la amistad | Pendiente |
+| T-054 | Easter egg del depto de Pablo: olor en su puerta después de que desaparece Moya; si le contás al Sosa y tenés amistad alta, te da el Flipper Zero para entrar; puede abrir un final secreto (sabés de antemano que fue Pablo). Al terminar el diálogo del olor, la vista gira de golpe y Pablo está atrás: "Uy, primo, estaba volviendo a mi casa, ¿todo bien?" (raro, pero no dice nada) | Pendiente |
