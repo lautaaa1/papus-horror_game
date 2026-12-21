@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minijuegos/punto_minijuego.gd" id="1_punto"]
+[ext_resource type="PackedScene" path="res://src/minijuegos/compu/minijuego_compu.tscn" id="2_minijuego"]
+[ext_resource type="Resource" path="res://assets/dialogos/sosa/minijuego_intro.tres" id="3_intro"]
+[ext_resource type="Resource" path="res://assets/dialogos/sosa/minijuego_dia.tres" id="4_dia"]
+[ext_resource type="Resource" path="res://assets/dialogos/sosa/minijuego_ya.tres" id="5_ya"]
+[ext_resource type="Script" path="res://src/systems/interaction/interactable.gd" id="6_interactable"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_gabinete"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+metallic = 0.4
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_placa"]
+albedo_color = Color(0.1, 0.35, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_pieza"]
+albedo_color = Color(0.55, 0.56, 0.6, 1)
+metallic = 0.6
+
+[sub_resource type="BoxShape3D" id="Shape_usar"]
+size = Vector3(0.7, 0.8, 0.7)
+
+[node name="GabineteAbierto" type="Node3D"]
+script = ExtResource("1_punto")
+minijuego = ExtResource("2_minijuego")
+amigo_id = &"sosa"
+intro = ExtResource("3_intro")
+no_es_de_noche = ExtResource("4_dia")
+ya_jugaste = ExtResource("5_ya")
+
+[node name="Modelo" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Gabinete" type="CSGBox3D" parent="Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+size = Vector3(0.22, 0.46, 0.45)
+material = SubResource("Mat_gabinete")
+
+[node name="Abierto" type="CSGBox3D" parent="Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.24, 0)
+operation = 2
+size = Vector3(0.06, 0.42, 0.41)
+
+[node name="Placa" type="CSGBox3D" parent="Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.25, 0)
+size = Vector3(0.01, 0.34, 0.32)
+material = SubResource("Mat_placa")
+
+[node name="PiezaSuelta1" type="CSGBox3D" parent="Modelo"]
+transform = Transform3D(0.94, 0, 0.34, 0, 1, 0, -0.34, 0, 0.94, 0.3, 0.02, 0.15)
+size = Vector3(0.18, 0.04, 0.1)
+material = SubResource("Mat_pieza")
+
+[node name="PiezaSuelta2" type="CSGBox3D" parent="Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.03, -0.12)
+size = Vector3(0.14, 0.06, 0.14)
+material = SubResource("Mat_pieza")
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_interactable")
+prompt_text = "Armar la compu con el Sosa"
+
+[node name="Zona" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.4, 0)
+shape = SubResource("Shape_usar")

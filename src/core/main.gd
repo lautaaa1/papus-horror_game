@@ -20,6 +20,7 @@ const FRIENDS_ACTION: StringName = &"amistad"
 const FRIENDSHIP_FIRST_TALK: int = 5
 const FRIENDSHIP_DAY_TALK: int = 5
 const FRIENDSHIP_RANDOM_TALK: int = 1
+const MINIGAME_YES_TAG: StringName = &"minijuego_si"
 const CALL_TASK_TEXT: String = "Atender la llamada de Discord"
 const SLEEP_TASK_TEXT: String = "Ir a dormir"
 const SPEAKER_FOV: float = 30.0
@@ -50,6 +51,9 @@ var _eventos_hechos: Array[StringName] = []
 var _charlas_hoy: Array[StringName] = []
 var _conteo: Dictionary = {}
 var _amistad: Dictionary = {}
+var _minijuegos_hoy: Array[StringName] = []
+var _pending_minigame: PuntoMinijuego = null
+var _minigame: Minijuego = null
 
 @onready var _level_loader: LevelLoader = $LevelLoader
 @onready var _player: Player = $Player
@@ -111,6 +115,7 @@ func _on_continue_requested() -> void:
 	_charlas_hoy = data.charlas_hoy.duplicate()
 	_conteo = data.conteo_tareas.duplicate()
 	_amistad = data.amistad.duplicate()
+	_minijuegos_hoy = data.minijuegos_hoy.duplicate()
 	if _cajas_entregadas >= 5 and not &"mudanza" in _tareas_hechas:
 		_tareas_hechas.append(&"mudanza")
 	_menu.close()
@@ -135,6 +140,7 @@ func _on_avatar_confirmed(data: AvatarData) -> void:
 	_charlas_hoy.clear()
 	_conteo.clear()
 	_amistad.clear()
+	_minijuegos_hoy.clear()
 	_creador_avatar.close()
 	_stop_menu_music()
 	_play_arrival()
@@ -166,13 +172,16 @@ func _toggle_friends_menu() -> void:
 	if _menu_amistad.visible:
 		_menu_amistad.close()
 		_player.set_controls_enabled(true)
-	elif _in_game and not _traveling and not _dialogue_runner.is_running() and amigos != null:
+	elif _in_game and not _traveling and _minigame == null and not _dialogue_runner.is_running() and amigos != null:
 		_player.set_controls_enabled(false)
 		_menu_amistad.open(amigos, _amistad)
 
 
 func _add_friendship(npc: Npc, amount: int) -> void:
-	var id := StringName(String(npc.name).to_lower())
+	_add_friendship_id(StringName(String(npc.name).to_lower()), amount)
+
+
+func _add_friendship_id(id: StringName, amount: int) -> void:
 	if amigos == null or not amigos.has(id):
 		return
 	var value: int = int(_amistad.get(id, amigos.inicial))
@@ -304,6 +313,7 @@ func _save_game() -> void:
 	data.charlas_hoy = _charlas_hoy.duplicate()
 	data.conteo_tareas = _conteo.duplicate()
 	data.amistad = _amistad.duplicate()
+	data.minijuegos_hoy = _minijuegos_hoy.duplicate()
 	_save_system.save_game(data)
 
 
@@ -317,6 +327,7 @@ func _on_level_loaded(level: Node3D, spawn: Transform3D) -> void:
 	_connect_autos(level)
 	_connect_camas(level)
 	_connect_tareas(level)
+	_connect_minijuegos(level)
 
 
 func _connect_npcs(level: Node3D) -> void:
@@ -575,7 +586,48 @@ func _choice(text: String, tag: StringName = &"") -> DialogueChoice:
 	return choice
 
 
+func _connect_minijuegos(level: Node3D) -> void:
+	for punto: PuntoMinijuego in get_tree().get_nodes_in_group(PuntoMinijuego.GROUP):
+		if level.is_ancestor_of(punto):
+			punto.requested.connect(_on_minigame_requested)
+
+
+## Los minijuegos son de noche: cuando ya hiciste las tareas del día. Uno por amigo por día.
+func _on_minigame_requested(punto: PuntoMinijuego) -> void:
+	if _dialogue_runner.is_running() or _minigame != null:
+		return
+	if not _pending_task_text().is_empty():
+		_dialogue_runner.start(punto.no_es_de_noche)
+	elif punto.amigo_id in _minijuegos_hoy:
+		_dialogue_runner.start(punto.ya_jugaste)
+	else:
+		_pending_minigame = punto
+		_dialogue_runner.start(punto.intro)
+
+
+func _start_minigame(punto: PuntoMinijuego) -> void:
+	_traveling = true
+	_player.set_controls_enabled(false)
+	_minigame = punto.minijuego.instantiate() as Minijuego
+	_minigame.finished.connect(_end_minigame.bind(punto.amigo_id))
+	add_child(_minigame)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _end_minigame(amount: int, amigo_id: StringName) -> void:
+	_minigame.queue_free()
+	_minigame = null
+	_minijuegos_hoy.append(amigo_id)
+	_add_friendship_id(amigo_id, amount)
+	_player.set_controls_enabled(true)
+	_traveling = false
+
+
 func _on_choice_made(tag: StringName) -> void:
+	if tag == MINIGAME_YES_TAG and _pending_minigame != null:
+		_after_dialogue = _start_minigame.bind(_pending_minigame)
+		_pending_minigame = null
+		return
 	if String(tag).begins_with(WARN_TAG_PREFIX):
 		var friend := StringName(String(tag).trim_prefix(WARN_TAG_PREFIX))
 		if not friend in _avisados and _avisados.size() < MAX_WARNINGS:
@@ -644,6 +696,7 @@ func _sleep() -> void:
 	_tareas_hechas.clear()
 	_charlas_hoy.clear()
 	_conteo.clear()
+	_minijuegos_hoy.clear()
 	_play_day_card(true)
 
 

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minijuegos/compu/minijuego_compu.gd" id="1_compu"]
+
+[node name="MinijuegoCompu" type="CanvasLayer"]
+script = ExtResource("1_compu")

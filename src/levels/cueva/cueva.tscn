@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://assets/dialogos/sosa/charlas.tres" id="99_charlas_sosa"]
 [ext_resource type="Script" path="res://src/systems/dialogue/charla_del_dia.gd" id="98_charla_del_dia"]
 [ext_resource type="Resource" path="res://assets/dialogos/sosa/dia4.tres" id="97_dia4_sosa"]
+[ext_resource type="PackedScene" path="res://src/minijuegos/compu/gabinete_abierto.tscn" id="96_gabinete"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/fran.png" id="91_textura_fran"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
@@ -1318,3 +1319,6 @@ character_texture = ExtResource("91_textura_fran")
 charlas = ExtResource("99_charlas_sosa")
 del_dia = Array[ExtResource("98_charla_del_dia")]([SubResource("Dia4_sosa")])
 height_m = 1.71
+
+[node name="GabineteAbierto" parent="." instance=ExtResource("96_gabinete")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -1.35, 0, -9.95)
