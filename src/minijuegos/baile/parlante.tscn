@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minijuegos/punto_minijuego.gd" id="1_punto"]
+[ext_resource type="PackedScene" path="res://src/minijuegos/baile/minijuego_baile.tscn" id="2_minijuego"]
+[ext_resource type="Resource" path="res://assets/dialogos/mauri/baile_intro.tres" id="3_intro"]
+[ext_resource type="Resource" path="res://assets/dialogos/mauri/minijuego_dia.tres" id="4_dia"]
+[ext_resource type="Resource" path="res://assets/dialogos/mauri/minijuego_ya.tres" id="5_ya"]
+[ext_resource type="Script" path="res://src/systems/interaction/interactable.gd" id="6_interactable"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_parlante"]
+albedo_color = Color(0.05, 0.05, 0.06, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_cono"]
+albedo_color = Color(0.3, 0.3, 0.32, 1)
+emission_enabled = true
+emission = Color(0.5, 0.1, 0.6, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_usar"]
+size = Vector3(0.8, 1.2, 0.8)
+
+[node name="Punto" type="Node3D"]
+script = ExtResource("1_punto")
+minijuego = ExtResource("2_minijuego")
+amigo_id = &"mauri"
+intro = ExtResource("3_intro")
+no_es_de_noche = ExtResource("4_dia")
+ya_jugaste = ExtResource("5_ya")
+
+[node name="Parlante" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Caja" type="CSGBox3D" parent="Parlante"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+size = Vector3(0.5, 0.9, 0.4)
+material = SubResource("Mat_parlante")
+
+[node name="Cono" type="CSGBox3D" parent="Parlante"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.201)
+size = Vector3(0.3, 0.3, 0.01)
+material = SubResource("Mat_cono")
+
+[node name="Cono2" type="CSGBox3D" parent="Parlante"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.201)
+size = Vector3(0.18, 0.18, 0.01)
+material = SubResource("Mat_cono")
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_interactable")
+prompt_text = "Bailar con el Mauri"
+
+[node name="Zona" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.1)
+shape = SubResource("Shape_usar")

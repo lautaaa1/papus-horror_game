@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://assets/dialogos/tavo/charlas.tres" id="99_charlas_tavo"]
 [ext_resource type="Script" path="res://src/systems/dialogue/charla_del_dia.gd" id="98_charla_del_dia"]
 [ext_resource type="Resource" path="res://assets/dialogos/tavo/dia4.tres" id="97_dia4_tavo"]
+[ext_resource type="PackedScene" path="res://src/minijuegos/globo/globo.tscn" id="95_globo"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/tavo.png" id="91_textura_tavo"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
@@ -1462,3 +1463,7 @@ height_m = 1.74
 body_shapes = Dictionary[StringName, float]({
 &"BaggyShort": 1.0
 })
+
+[node name="Globo" parent="." node_paths=PackedStringArray("amigo") instance=ExtResource("95_globo")]
+amigo = NodePath("../Tavo")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -2.8)

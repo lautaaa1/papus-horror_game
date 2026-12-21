@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="C0"]
+script = ExtResource("2_choice")
+text = "Dale, bailemos."
+tag = &"minijuego_si"
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = "Mauri"
+text = "JAJAJA miedo. Bueno, otro día."
+
+[sub_resource type="Resource" id="C2"]
+script = ExtResource("2_choice")
+text = "Ahora no."
+next = SubResource("L1")
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = "Mauri"
+text = "Cuando pasa la letra por el círculo, la tocás. ¿Te animás?"
+choices = Array[ExtResource("2_choice")]([SubResource("C0"), SubResource("C2")])
+
+[resource]
+script = ExtResource("1_line")
+speaker = "Mauri"
+text = "¡Eh, boludo! Puse un tema en el parlante. ¿Bailamos como en el boliche del San Andreas?"
+next = SubResource("L3")

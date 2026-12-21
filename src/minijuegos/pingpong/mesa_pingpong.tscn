@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minijuegos/punto_minijuego.gd" id="1_punto"]
+[ext_resource type="PackedScene" path="res://src/minijuegos/pingpong/minijuego_pingpong.tscn" id="2_minijuego"]
+[ext_resource type="Resource" path="res://assets/dialogos/sosa/pingpong_intro.tres" id="3_intro"]
+[ext_resource type="Resource" path="res://assets/dialogos/sosa/minijuego_dia.tres" id="4_dia"]
+[ext_resource type="Resource" path="res://assets/dialogos/sosa/minijuego_ya.tres" id="5_ya"]
+[ext_resource type="Script" path="res://src/systems/interaction/interactable.gd" id="6_interactable"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_mesa"]
+albedo_color = Color(0.05, 0.3, 0.45, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_pata"]
+albedo_color = Color(0.15, 0.15, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_red"]
+albedo_color = Color(0.9, 0.9, 0.9, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_usar"]
+size = Vector3(2.0, 1.2, 1.2)
+
+[node name="Punto" type="Node3D"]
+script = ExtResource("1_punto")
+minijuego = ExtResource("2_minijuego")
+amigo_id = &"sosa"
+intro = ExtResource("3_intro")
+no_es_de_noche = ExtResource("4_dia")
+ya_jugaste = ExtResource("5_ya")
+
+[node name="Mesa" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Tabla" type="CSGBox3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
+size = Vector3(1.8, 0.04, 1.0)
+material = SubResource("Mat_mesa")
+
+[node name="Pata0" type="CSGBox3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.36, -0.4)
+size = Vector3(0.05, 0.72, 0.05)
+material = SubResource("Mat_pata")
+
+[node name="Pata1" type="CSGBox3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.36, -0.4)
+size = Vector3(0.05, 0.72, 0.05)
+material = SubResource("Mat_pata")
+
+[node name="Pata2" type="CSGBox3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.36, 0.4)
+size = Vector3(0.05, 0.72, 0.05)
+material = SubResource("Mat_pata")
+
+[node name="Pata3" type="CSGBox3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.36, 0.4)
+size = Vector3(0.05, 0.72, 0.05)
+material = SubResource("Mat_pata")
+
+[node name="Red" type="CSGBox3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+size = Vector3(0.02, 0.16, 1.04)
+material = SubResource("Mat_red")
+
+[node name="Paleta1" type="CSGBox3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.77, 0.25)
+size = Vector3(0.15, 0.02, 0.15)
+material = SubResource("Mat_pata")
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_interactable")
+prompt_text = "Jugar al ping pong con el Sosa"
+
+[node name="Zona" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Shape_usar")

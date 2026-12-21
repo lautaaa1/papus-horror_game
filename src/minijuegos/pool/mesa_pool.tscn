@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minijuegos/punto_minijuego.gd" id="1_punto"]
+[ext_resource type="PackedScene" path="res://src/minijuegos/pool/minijuego_pool.tscn" id="2_minijuego"]
+[ext_resource type="Resource" path="res://assets/dialogos/supra/pool_intro.tres" id="3_intro"]
+[ext_resource type="Resource" path="res://assets/dialogos/supra/minijuego_dia.tres" id="4_dia"]
+[ext_resource type="Resource" path="res://assets/dialogos/supra/minijuego_ya.tres" id="5_ya"]
+[ext_resource type="Script" path="res://src/systems/interaction/interactable.gd" id="6_interactable"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_pano"]
+albedo_color = Color(0.05, 0.4, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_madera"]
+albedo_color = Color(0.3, 0.15, 0.07, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_usar"]
+size = Vector3(2.4, 1.4, 1.4)
+
+[node name="Punto" type="Node3D"]
+script = ExtResource("1_punto")
+minijuego = ExtResource("2_minijuego")
+amigo_id = &"supra"
+intro = ExtResource("3_intro")
+no_es_de_noche = ExtResource("4_dia")
+ya_jugaste = ExtResource("5_ya")
+
+[node name="Mesa" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Base" type="CSGBox3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+size = Vector3(1.7, 0.7, 0.8)
+material = SubResource("Mat_madera")
+
+[node name="Pano" type="CSGBox3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+size = Vector3(2.0, 0.1, 1.0)
+material = SubResource("Mat_pano")
+
+[node name="BordeN" type="CSGBox3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, -0.56)
+size = Vector3(2.24, 0.06, 0.12)
+material = SubResource("Mat_madera")
+
+[node name="BordeS" type="CSGBox3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.56)
+size = Vector3(2.24, 0.06, 0.12)
+material = SubResource("Mat_madera")
+
+[node name="BordeE" type="CSGBox3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.06, 0.82, 0)
+size = Vector3(0.12, 0.06, 1.0)
+material = SubResource("Mat_madera")
+
+[node name="BordeO" type="CSGBox3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.06, 0.82, 0)
+size = Vector3(0.12, 0.06, 1.0)
+material = SubResource("Mat_madera")
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_interactable")
+prompt_text = "Jugar al pool con el Supra"
+
+[node name="Zona" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("Shape_usar")

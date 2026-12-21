@@ -5,7 +5,6 @@ extends Minijuego
 const TIME_LIMIT: float = 60.0
 const WRONG_PENALTY: float = 5.0
 const TRIVIA_EVERY: float = 15.0
-const END_WAIT: float = 2.5
 const AMOUNT_PERFECT: int = 15
 const AMOUNT_ERRORS: int = 10
 const AMOUNT_FAILED: int = 5

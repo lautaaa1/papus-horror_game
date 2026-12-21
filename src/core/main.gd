@@ -592,16 +592,24 @@ func _connect_minijuegos(level: Node3D) -> void:
 			punto.requested.connect(_on_minigame_requested)
 
 
-## Los minijuegos son de noche: cuando ya hiciste las tareas del día. Uno por amigo por día.
+## Los minijuegos se juegan cuando quieras, uno por amigo por día.
 func _on_minigame_requested(punto: PuntoMinijuego) -> void:
 	if _dialogue_runner.is_running() or _minigame != null:
 		return
-	if not _pending_task_text().is_empty():
-		_dialogue_runner.start(punto.no_es_de_noche)
-	elif punto.amigo_id in _minijuegos_hoy:
+	if punto.amigo_id in _minijuegos_hoy:
 		_dialogue_runner.start(punto.ya_jugaste)
 	else:
 		_pending_minigame = punto
+		_traveling = true
+		_player.set_controls_enabled(false)
+		if punto.amigo != null:
+			_player.focus_on(_face_of(punto.amigo))
+		await punto.approach(_player)
+		_traveling = false
+		_player.set_controls_enabled(true)
+		_charla.clear()
+		if punto.amigo != null:
+			_charla[String(punto.amigo.name)] = punto.amigo
 		_dialogue_runner.start(punto.intro)
 
 
@@ -610,6 +618,7 @@ func _start_minigame(punto: PuntoMinijuego) -> void:
 	_player.set_controls_enabled(false)
 	_minigame = punto.minijuego.instantiate() as Minijuego
 	_minigame.finished.connect(_end_minigame.bind(punto.amigo_id))
+	_minigame.player_avatar = avatar
 	add_child(_minigame)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 

@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://assets/dialogos/mauri/charlas.tres" id="99_charlas_mauri"]
 [ext_resource type="Script" path="res://src/systems/dialogue/charla_del_dia.gd" id="98_charla_del_dia"]
 [ext_resource type="Resource" path="res://assets/dialogos/mauri/dia4.tres" id="97_dia4_mauri"]
+[ext_resource type="PackedScene" path="res://src/minijuegos/baile/parlante.tscn" id="95_parlante"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/mauri.png" id="91_textura_mauri"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/peluca_rulos.tscn" id="92_peluca_rulos"]
 
@@ -2244,3 +2245,7 @@ use_external_skeleton = true
 external_skeleton = NodePath("../Modelo/Esqueleto/Skeleton3D")
 
 [node name="PelucaRulos" parent="Mauri/Cabeza" instance=ExtResource("92_peluca_rulos")]
+
+[node name="Parlante" parent="." node_paths=PackedStringArray("amigo") instance=ExtResource("95_parlante")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.4, 0, 2.8)
+amigo = NodePath("../Mauri")

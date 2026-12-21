@@ -4,6 +4,7 @@
 [ext_resource type="Resource" path="res://src/entities/auto_tomi/tomi_frases.tres" id="2_frases"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/npc.tscn" id="3_npc"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/tomi.png" id="4_textura_tomi"]
+[ext_resource type="PackedScene" path="res://src/minijuegos/cronometro/punto_cronometro.tscn" id="5_cronometro"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_auto"]
 albedo_color = Color(0.55, 0.56, 0.58, 1)
@@ -67,3 +68,7 @@ height_m = 1.8
 body_shapes = Dictionary[StringName, float]({
 &"Gordito": 1.0
 })
+
+[node name="Cronometro" parent="." node_paths=PackedStringArray("amigo") instance=ExtResource("5_cronometro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, -1.1)
+amigo = NodePath("../Tomi")

@@ -26,6 +26,10 @@ const WALK_BLEND_SPEED: float = 4.0
 @export var look_at_player: bool = true
 ## Sentado manejando: piernas dobladas y brazos al volante.
 @export var sitting: bool = false
+## 0 a 1: estira los brazos hacia adelante aunque esté parado (por ejemplo, para inflar un globo).
+@export_range(0.0, 1.0, 0.01) var reach: float = 0.0
+## Cuánto se inclina hacia adelante parado (por ejemplo, apoyado en la mesa de pool).
+@export_range(0.0, 60.0, 1.0, "suffix:°") var lean: float = 0.0
 
 @export_group("Respiración")
 @export var breath_speed: float = 1.7
@@ -121,9 +125,10 @@ func _apply_pose() -> void:
 	var sit := 1.0 if sitting else 0.0
 	var thigh := -deg_to_rad(sit_thigh_angle) * sit
 	var knee := deg_to_rad(sit_knee_angle) * sit
-	var arm := Quaternion(Vector3.RIGHT, -deg_to_rad(sit_arm_angle) * sit)
-	var inward := deg_to_rad(sit_arm_inward) * sit
-	_rotate(SPINE, Quaternion(Vector3.RIGHT, -deg_to_rad(sit_lean_back) * sit) * Quaternion(Vector3.FORWARD, sway))
+	var arms := maxf(sit, reach)
+	var arm := Quaternion(Vector3.RIGHT, -deg_to_rad(sit_arm_angle) * arms)
+	var inward := deg_to_rad(sit_arm_inward) * arms
+	_rotate(SPINE, Quaternion(Vector3.RIGHT, deg_to_rad(lean) - deg_to_rad(sit_lean_back) * sit) * Quaternion(Vector3.FORWARD, sway))
 	_rotate(CHEST, Quaternion(Vector3.RIGHT, breath))
 	_rotate(NECK, _look_rotation(NECK_SHARE))
 	_rotate(HEAD, _look_rotation(1.0 - NECK_SHARE) * Quaternion(Vector3.RIGHT, -breath * 0.5))

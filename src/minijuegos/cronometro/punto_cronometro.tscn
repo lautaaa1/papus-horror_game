@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minijuegos/punto_minijuego.gd" id="1_punto"]
+[ext_resource type="PackedScene" path="res://src/minijuegos/cronometro/minijuego_cronometro.tscn" id="2_minijuego"]
+[ext_resource type="Resource" path="res://assets/dialogos/tomi/cronometro_intro.tres" id="3_intro"]
+[ext_resource type="Resource" path="res://assets/dialogos/tomi/minijuego_dia.tres" id="4_dia"]
+[ext_resource type="Resource" path="res://assets/dialogos/tomi/minijuego_ya.tres" id="5_ya"]
+[ext_resource type="Script" path="res://src/systems/interaction/interactable.gd" id="6_interactable"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_mesa"]
+albedo_color = Color(0.4, 0.28, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_boton"]
+albedo_color = Color(0.85, 0.1, 0.1, 1)
+emission_enabled = true
+emission = Color(0.6, 0.05, 0.05, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_boton_tomi"]
+albedo_color = Color(0.1, 0.3, 0.85, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_usar"]
+size = Vector3(0.6, 1.0, 1.4)
+
+[node name="Punto" type="Node3D"]
+script = ExtResource("1_punto")
+minijuego = ExtResource("2_minijuego")
+amigo_id = &"tomi"
+intro = ExtResource("3_intro")
+no_es_de_noche = ExtResource("4_dia")
+ya_jugaste = ExtResource("5_ya")
+
+[node name="Mesa" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Tabla" type="CSGBox3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+size = Vector3(0.8, 0.75, 0.6)
+material = SubResource("Mat_mesa")
+
+[node name="Boton" type="CSGCylinder3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.775, 0.14)
+radius = 0.07
+height = 0.05
+sides = 16
+material = SubResource("Mat_boton")
+
+[node name="BotonTomi" type="CSGCylinder3D" parent="Mesa"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.775, -0.14)
+radius = 0.07
+height = 0.05
+sides = 16
+material = SubResource("Mat_boton_tomi")
+
+[node name="Cartel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+billboard = 1
+text = "CRONÓMETRO"
+font_size = 40
+outline_size = 10
+pixel_size = 0.004
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_interactable")
+prompt_text = "Jugar al cronómetro con Tomi"
+
+[node name="Zona" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("Shape_usar")
