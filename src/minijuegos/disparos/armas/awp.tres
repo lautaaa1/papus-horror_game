@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ArmaData" format=3]
+
+[ext_resource type="Script" path="res://src/minijuegos/disparos/armas/arma_data.gd" id="1_arma"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/disparos/awp.ogg" id="2_sonido"]
+
+[resource]
+script = ExtResource("1_arma")
+id = &"awp"
+nombre = "AWP"
+tecla = 3
+cargador = 5
+reserva = 20
+cadencia = 1.45
+recarga = 3.2
+danio_cabeza = 100
+danio_pecho = 85
+danio_piernas = 45
+dispersion = 0.001
+dispersion_movimiento = 0.05
+velocidad = 3.9
+mira = true
+dispersion_sin_mira = 0.08
+sonido = ExtResource("2_sonido")

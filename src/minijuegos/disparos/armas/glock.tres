@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ArmaData" format=3]
+
+[ext_resource type="Script" path="res://src/minijuegos/disparos/armas/arma_data.gd" id="1_arma"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/disparos/pistola.ogg" id="2_sonido"]
+
+[resource]
+script = ExtResource("1_arma")
+id = &"glock"
+nombre = "Glock"
+tecla = 1
+cargador = 20
+reserva = 100
+cadencia = 0.15
+recarga = 2.0
+danio_cabeza = 100
+danio_pecho = 26
+danio_piernas = 12
+dispersion = 0.012
+dispersion_movimiento = 0.025
+velocidad = 5.0
+sonido = ExtResource("2_sonido")

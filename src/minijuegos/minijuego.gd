@@ -93,6 +93,7 @@ func build_stage(floor_color: Color, sky_color: Color) -> Node3D:
 	add_child(container)
 	var viewport := SubViewport.new()
 	viewport.own_world_3d = true
+	viewport.audio_listener_enable_3d = true
 	container.add_child(viewport)
 	stage = Node3D.new()
 	viewport.add_child(stage)

@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://src/systems/dialogue/charla_del_dia.gd" id="98_charla_del_dia"]
 [ext_resource type="Resource" path="res://assets/dialogos/supra/dia4.tres" id="97_dia4_supra"]
 [ext_resource type="PackedScene" path="res://src/minijuegos/pool/mesa_pool.tscn" id="95_pool"]
+[ext_resource type="PackedScene" path="res://src/minijuegos/disparos/compu_counter.tscn" id="96_counter"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/supra.png" id="91_textura_supra"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/gorra.tscn" id="92_gorra"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/accesorios/gorra_gap.png" id="93_textura_gorra_gap"]
@@ -2343,3 +2344,8 @@ cap_texture = ExtResource("93_textura_gorra_gap")
 [node name="MesaPool" parent="." node_paths=PackedStringArray("amigo") instance=ExtResource("95_pool")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, -3.8)
 amigo = NodePath("../Supra")
+
+[node name="CompuCounter" parent="." node_paths=PackedStringArray("amigo") instance=ExtResource("96_counter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, -3.4)
+amigo = NodePath("../Supra")
+recorrido = PackedVector3Array(10.3, 0, -4.6, 10.6, 0, -2.8)

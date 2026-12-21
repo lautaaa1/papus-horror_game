@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ArmaData" format=3]
+
+[ext_resource type="Script" path="res://src/minijuegos/disparos/armas/arma_data.gd" id="1_arma"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/disparos/ak_rafaga.ogg" id="2_sonido"]
+
+[resource]
+script = ExtResource("1_arma")
+id = &"ak47"
+nombre = "AK-47"
+tecla = 2
+cargador = 30
+reserva = 90
+cadencia = 0.1
+automatica = true
+recarga = 2.5
+danio_cabeza = 100
+danio_pecho = 34
+danio_piernas = 16
+dispersion = 0.008
+dispersion_movimiento = 0.045
+dispersion_rafaga = 0.006
+velocidad = 4.4
+sonido = ExtResource("2_sonido")
+sonido_rafaga = true

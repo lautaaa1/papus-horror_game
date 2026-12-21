@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/minijuegos/punto_minijuego.gd" id="1_punto"]
+[ext_resource type="PackedScene" path="res://src/minijuegos/disparos/minijuego_disparos.tscn" id="2_minijuego"]
+[ext_resource type="Resource" path="res://assets/dialogos/supra/disparos_intro.tres" id="3_intro"]
+[ext_resource type="Resource" path="res://assets/dialogos/supra/minijuego_dia.tres" id="4_dia"]
+[ext_resource type="Resource" path="res://assets/dialogos/supra/minijuego_ya.tres" id="5_ya"]
+[ext_resource type="Script" path="res://src/systems/interaction/interactable.gd" id="6_interactable"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_mesa"]
+albedo_color = Color(0.35, 0.25, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_negro"]
+albedo_color = Color(0.06, 0.06, 0.07, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_pantalla"]
+albedo_color = Color(0.35, 0.3, 0.2, 1)
+emission_enabled = true
+emission = Color(0.85, 0.7, 0.45, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="BoxShape3D" id="Shape_usar"]
+size = Vector3(1.4, 1.4, 1.0)
+
+[node name="Punto" type="Node3D"]
+script = ExtResource("1_punto")
+minijuego = ExtResource("2_minijuego")
+amigo_id = &"supra"
+intro = ExtResource("3_intro")
+no_es_de_noche = ExtResource("4_dia")
+ya_jugaste = ExtResource("5_ya")
+
+[node name="Compu" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Mesa" type="CSGBox3D" parent="Compu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+size = Vector3(1.2, 0.05, 0.6)
+material = SubResource("Mat_mesa")
+
+[node name="Pata1" type="CSGBox3D" parent="Compu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.36, 0)
+size = Vector3(0.05, 0.72, 0.55)
+material = SubResource("Mat_mesa")
+
+[node name="Pata2" type="CSGBox3D" parent="Compu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.36, 0)
+size = Vector3(0.05, 0.72, 0.55)
+material = SubResource("Mat_mesa")
+
+[node name="Monitor" type="CSGBox3D" parent="Compu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.15)
+size = Vector3(0.6, 0.38, 0.04)
+material = SubResource("Mat_negro")
+
+[node name="Pantalla" type="CSGBox3D" parent="Compu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.128)
+size = Vector3(0.54, 0.32, 0.01)
+material = SubResource("Mat_pantalla")
+
+[node name="Pie" type="CSGBox3D" parent="Compu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.15)
+size = Vector3(0.08, 0.12, 0.08)
+material = SubResource("Mat_negro")
+
+[node name="Teclado" type="CSGBox3D" parent="Compu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.755, 0.12)
+size = Vector3(0.42, 0.02, 0.14)
+material = SubResource("Mat_negro")
+
+[node name="Mouse" type="CSGBox3D" parent="Compu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, 0.755, 0.12)
+size = Vector3(0.06, 0.02, 0.09)
+material = SubResource("Mat_negro")
+
+[node name="Gabinete" type="CSGBox3D" parent="Compu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.25, -0.05)
+size = Vector3(0.2, 0.5, 0.45)
+material = SubResource("Mat_negro")
+
+[node name="Cartel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.12)
+pixel_size = 0.002
+text = "COUNTER"
+font_size = 48
+modulate = Color(0.2, 0.15, 0.05, 1)
+outline_size = 0
+
+[node name="Interactable" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("6_interactable")
+prompt_text = "Jugar al Counter con el Supra"
+
+[node name="Zona" type="CollisionShape3D" parent="Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.1)
+shape = SubResource("Shape_usar")
