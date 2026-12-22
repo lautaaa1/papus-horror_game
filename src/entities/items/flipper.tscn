@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_cuerpo"]
+albedo_color = Color(0.2, 0.21, 0.23, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_borde"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_pantalla"]
+albedo_color = Color(0.15, 0.55, 0.3, 1)
+emission_enabled = true
+emission = Color(0.2, 0.9, 0.45, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_boton"]
+albedo_color = Color(0.85, 0.2, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_cruz"]
+albedo_color = Color(0.1, 0.1, 0.11, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_0"]
+material = SubResource("Mat_cuerpo")
+size = Vector3(0.1, 0.04, 0.018)
+
+[sub_resource type="BoxMesh" id="Mesh_1"]
+material = SubResource("Mat_borde")
+size = Vector3(0.104, 0.044, 0.008)
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("Mat_pantalla")
+size = Vector3(0.042, 0.026, 0.002)
+
+[sub_resource type="CylinderMesh" id="Mesh_3"]
+material = SubResource("Mat_cruz")
+top_radius = 0.011
+bottom_radius = 0.011
+height = 0.004
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Mesh_4"]
+material = SubResource("Mat_boton")
+top_radius = 0.004
+bottom_radius = 0.004
+height = 0.006
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="Mesh_5"]
+material = SubResource("Mat_boton")
+size = Vector3(0.006, 0.006, 0.004)
+
+[sub_resource type="CylinderMesh" id="Mesh_6"]
+material = SubResource("Mat_borde")
+top_radius = 0.0025
+bottom_radius = 0.0025
+height = 0.035
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Mesh_7"]
+material = SubResource("Mat_boton")
+top_radius = 0.004
+bottom_radius = 0.004
+height = 0.006
+radial_segments = 16
+
+[node name="Flipper" type="Node3D"]
+
+[node name="Parte0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_0")
+
+[node name="Parte1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.008)
+mesh = SubResource("Mesh_1")
+
+[node name="Parte2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018, 0.002, 0.0095)
+mesh = SubResource("Mesh_2")
+
+[node name="Parte3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 6.123233995736766e-17, -1.0, 0, 1.0, 6.123233995736766e-17, 0.03, 0, 0.0095)
+mesh = SubResource("Mesh_3")
+
+[node name="Parte4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 6.123233995736766e-17, -1.0, 0, 1.0, 6.123233995736766e-17, 0.03, 0, 0.011)
+mesh = SubResource("Mesh_4")
+
+[node name="Parte5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.046, -0.014, 0.0095)
+mesh = SubResource("Mesh_5")
+
+[node name="Parte6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.036, 0)
+mesh = SubResource("Mesh_6")
+
+[node name="Parte7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.055, 0)
+mesh = SubResource("Mesh_7")

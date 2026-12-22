@@ -17,6 +17,8 @@ var _ended: bool = false
 var stage: Node3D
 ## El avatar del jugador (lo pone main), para los minijuegos donde se ve tu personaje.
 var player_avatar: AvatarData
+## Si ganaste (lo marca cada minijuego antes de terminar); sirve para premios como el Flipper.
+var won: bool = false
 var music_player: AudioStreamPlayer
 var stage_camera: Camera3D
 

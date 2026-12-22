@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://w37vrtpqal24"
+path="res://.godot/imported/sonidopablolargo.mp3-04ab2ba5a2d6c952f6c6b69769731cbe.mp3str"
+
+[deps]
+
+source_file="res://COSAS QUE QUIERO QUE AGREGUES AHORA/sonidopablolargo.mp3"
+dest_files=["res://.godot/imported/sonidopablolargo.mp3-04ab2ba5a2d6c952f6c6b69769731cbe.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

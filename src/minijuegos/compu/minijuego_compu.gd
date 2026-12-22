@@ -108,6 +108,7 @@ func _finish(success: bool) -> void:
 	var amount := AMOUNT_FAILED
 	if success:
 		amount = AMOUNT_PERFECT if _errors == 0 else AMOUNT_ERRORS
+		won = true
 		_say("¡Prendió! A este lo banco...giendo. JAJA mentira, quedó joya.")
 	else:
 		_say("Se acabó el tiempo. Bueno, wachin, otra noche le seguimos.")

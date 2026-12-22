@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dljuvvlmkip5g"
+path="res://.godot/imported/sonidodebosque_pablopesadilla.mp3-ee598b5727266039ebd41efcbb4a5ae4.mp3str"
+
+[deps]
+
+source_file="res://COSAS QUE QUIERO QUE AGREGUES AHORA/sonidodebosque_pablopesadilla.mp3"
+dest_files=["res://.godot/imported/sonidodebosque_pablopesadilla.mp3-ee598b5727266039ebd41efcbb4a5ae4.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

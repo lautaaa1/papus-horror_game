@@ -4,6 +4,9 @@ extends Node3D
 
 const BUMP_FAST: float = 17.0
 const BUMP_SLOW: float = 7.3
+## Tema que suena bajito en el auto del Tomi (arranca en el segundo 2,55 del original y sigue hasta el final).
+const MUSIC: AudioStream = preload("res://assets/audio/music/auto_tomi.ogg")
+const MUSIC_VOLUME_DB: float = -16.0
 
 @export var dialogue: DialogueLine
 @export_range(1.0, 20.0, 0.5, "suffix:m/s") var speed: float = 9.0
@@ -50,6 +53,11 @@ func start() -> void:
 	set_process(true)
 	(_motor.stream as AudioStreamOggVorbis).loop = true
 	_motor.play()
+	var music := AudioStreamPlayer.new()
+	music.stream = MUSIC
+	music.volume_db = MUSIC_VOLUME_DB
+	add_child(music)
+	music.play()
 
 
 func look_at_driver(enabled: bool) -> void:

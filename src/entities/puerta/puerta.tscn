@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/entities/puerta/puerta.gd" id="1_puerta"]
+[ext_resource type="Script" path="res://src/systems/interaction/interactable.gd" id="2_interactable"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_madera"]
+albedo_color = Color(0.42, 0.27, 0.15, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_picaporte"]
+albedo_color = Color(0.75, 0.68, 0.45, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="Mesh_hoja"]
+material = SubResource("Mat_madera")
+size = Vector3(0.05, 2.05, 0.88)
+
+[sub_resource type="BoxMesh" id="Mesh_picaporte"]
+material = SubResource("Mat_picaporte")
+size = Vector3(0.14, 0.03, 0.03)
+
+[sub_resource type="BoxShape3D" id="Shape_hoja"]
+size = Vector3(0.05, 2.05, 0.88)
+
+[sub_resource type="BoxShape3D" id="Shape_usar"]
+size = Vector3(0.3, 2.05, 0.9)
+
+[sub_resource type="BoxShape3D" id="Shape_sensor"]
+size = Vector3(2.4, 2, 1.4)
+
+[node name="Puerta" type="Node3D"]
+script = ExtResource("1_puerta")
+
+[node name="Bisagra" type="Node3D" parent="."]
+
+[node name="Hoja" type="AnimatableBody3D" parent="Bisagra"]
+sync_to_physics = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0.44)
+
+[node name="Malla" type="MeshInstance3D" parent="Bisagra/Hoja"]
+mesh = SubResource("Mesh_hoja")
+
+[node name="Picaporte" type="MeshInstance3D" parent="Bisagra/Hoja"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.33)
+mesh = SubResource("Mesh_picaporte")
+
+[node name="Choque" type="CollisionShape3D" parent="Bisagra/Hoja"]
+shape = SubResource("Shape_hoja")
+
+[node name="Interactable" type="Area3D" parent="Bisagra/Hoja"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_interactable")
+prompt_text = "Abrir puerta"
+
+[node name="Zona" type="CollisionShape3D" parent="Bisagra/Hoja/Interactable"]
+shape = SubResource("Shape_usar")
+
+[node name="SensorNpc" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.44)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="Zona" type="CollisionShape3D" parent="SensorNpc"]
+shape = SubResource("Shape_sensor")

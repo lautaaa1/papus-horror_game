@@ -16,3 +16,8 @@ extends Resource
 @export var conteo_tareas: Dictionary = {}
 @export var amistad: Dictionary = {}
 @export var minijuegos_hoy: Array[StringName] = []
+@export var inventario: Array[StringName] = []
+## Minijuegos ganados, como "minijuego_compu@1" (cuál y en qué día).
+@export var victorias: Array[StringName] = []
+## Pesadillas que ya te tocaron (para no repetir hasta ver todas).
+@export var pesadillas_vistas: Array[StringName] = []

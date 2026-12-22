@@ -1,6 +1,8 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/core/main.gd" id="0_main"]
+[ext_resource type="PackedScene" path="res://src/ui/inventario/objeto_nuevo.tscn" id="50_objeto_nuevo"]
+[ext_resource type="PackedScene" path="res://src/ui/inventario/inventario.tscn" id="51_inventario"]
 [ext_resource type="PackedScene" path="res://src/entities/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://src/ui/hud/hud.tscn" id="3_hud"]
 [ext_resource type="Script" path="res://src/systems/dialogue/dialogue_runner.gd" id="4_dialogue_runner"]
@@ -106,3 +108,7 @@ stream = ExtResource("39_auto")
 [node name="ListaTareas" parent="." instance=ExtResource("40_lista_tareas")]
 
 [node name="MenuAmistad" parent="." instance=ExtResource("42_menu_amistad")]
+
+[node name="ObjetoNuevo" parent="." instance=ExtResource("50_objeto_nuevo")]
+
+[node name="Inventario" parent="." instance=ExtResource("51_inventario")]

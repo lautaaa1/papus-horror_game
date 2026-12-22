@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b28n2in8yrl67"
+path="res://.godot/imported/pablocabezagigantesonidopersecucion.mp3-19446b75f2181077b26a00faa34813d1.mp3str"
+
+[deps]
+
+source_file="res://COSAS QUE QUIERO QUE AGREGUES AHORA/pablocabezagigantesonidopersecucion.mp3"
+dest_files=["res://.godot/imported/pablocabezagigantesonidopersecucion.mp3-19446b75f2181077b26a00faa34813d1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

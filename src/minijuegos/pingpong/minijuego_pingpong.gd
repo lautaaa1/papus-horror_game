@@ -128,6 +128,7 @@ func _update_score() -> void:
 
 func _finish() -> void:
 	if _score_player > _score_sosa:
+		won = true
 		end_game(AMOUNT_WIN, "Bueno... ganaste. Seguro la paleta tuya era mejor. Pero bien, wachin.")
 	elif _score_player == _score_sosa:
 		end_game(AMOUNT_TIE, "Empate. Técnicamente gané yo, pero te lo dejo.")

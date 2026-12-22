@@ -69,7 +69,7 @@ size = Vector2(1.8, 0.9)
 size = Vector3(2.6, 2.4, 1.4)
 
 [sub_resource type="BoxShape3D" id="Shape_depto"]
-size = Vector3(6.6, 2.2, 11.4)
+size = Vector3(6.4, 2.2, 3.8)
 
 [sub_resource type="BoxShape3D" id="Shape_palier"]
 size = Vector3(5.6, 2.4, 5.6)
@@ -219,12 +219,6 @@ transform = Transform3D(0.9962, 0, -0.0872, 0, 1, 0, 0.0872, 0, 0.9962, -2.65, 0
 [node name="Caja3" parent="Mudanza/Pila" instance=ExtResource("15_caja")]
 transform = Transform3D(0.9986, 0, 0.0523, 0, 1, 0, -0.0523, 0, 0.9986, -2.1, 0, 14.8)
 
-[node name="Caja4" parent="Mudanza/Pila" instance=ExtResource("15_caja")]
-transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, -2.9, 0, 15.35)
-
-[node name="Caja5" parent="Mudanza/Pila" instance=ExtResource("15_caja")]
-transform = Transform3D(0.9945, 0, 0.1045, 0, 1, 0, -0.1045, 0, 0.9945, -2.35, 0, 15.35)
-
 [node name="Entrega" type="Area3D" parent="Mudanza"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 9, -3.65)
@@ -269,12 +263,6 @@ transform = Transform3D(0.9986, 0, -0.0523, 0, 1, 0, 0.0523, 0, 0.9986, 7.1, 9, 
 [node name="Caja3" parent="Mudanza/Apiladas" instance=ExtResource("15_caja")]
 transform = Transform3D(0.9976, 0, 0.0698, 0, 1, 0, -0.0698, 0, 0.9976, 7.6, 9, -3.65)
 
-[node name="Caja4" parent="Mudanza/Apiladas" instance=ExtResource("15_caja")]
-transform = Transform3D(0.9945, 0, -0.1045, 0, 1, 0, 0.1045, 0, 0.9945, 6.85, 9.4, -3.65)
-
-[node name="Caja5" parent="Mudanza/Apiladas" instance=ExtResource("15_caja")]
-transform = Transform3D(0.9962, 0, 0.0872, 0, 1, 0, -0.0872, 0, 0.9962, 7.35, 9.4, -3.65)
-
 [node name="PalierPB" type="Area3D" parent="Mudanza"]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4, 0, -6.7)
@@ -311,7 +299,7 @@ script = ExtResource("20_llegar_a")
 task_id = &"volver_depto"
 
 [node name="Area" type="Area3D" parent="VolverAlDepto"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 10.2, -6.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 10.2, -2.3)
 collision_layer = 0
 collision_mask = 2
 monitorable = false

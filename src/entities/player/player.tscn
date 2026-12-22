@@ -3,18 +3,6 @@
 [ext_resource type="Script" uid="uid://dnww3y7ynccb2" path="res://src/entities/player/player.gd" id="1_player"]
 [ext_resource type="Script" uid="uid://dpmg4ldhdv5hu" path="res://src/systems/interaction/interaction_ray.gd" id="2_interaction_ray"]
 [ext_resource type="Script" path="res://src/systems/audio/pasos.gd" id="3_pasos"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/pasos/piso_1.wav" id="11_piso1"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/pasos/piso_2.wav" id="12_piso2"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/pasos/piso_3.wav" id="13_piso3"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/pasos/piso_4.wav" id="14_piso4"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/pasos/piso_5.wav" id="15_piso5"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/pasos/piso_6.wav" id="16_piso6"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/pasos/pasto_1.wav" id="17_pasto1"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/pasos/pasto_2.wav" id="18_pasto2"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/pasos/pasto_3.wav" id="19_pasto3"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/pasos/pasto_4.wav" id="20_pasto4"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/pasos/pasto_5.wav" id="21_pasto5"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/pasos/pasto_6.wav" id="22_pasto6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.35
@@ -62,8 +50,6 @@ mesh = SubResource("Mesh_caja")
 unique_name_in_owner = true
 script = ExtResource("3_pasos")
 body = NodePath("..")
-floor_steps = Array[AudioStream]([ExtResource("11_piso1"), ExtResource("12_piso2"), ExtResource("13_piso3"), ExtResource("14_piso4"), ExtResource("15_piso5"), ExtResource("16_piso6")])
-grass_steps = Array[AudioStream]([ExtResource("17_pasto1"), ExtResource("18_pasto2"), ExtResource("19_pasto3"), ExtResource("20_pasto4"), ExtResource("21_pasto5"), ExtResource("22_pasto6")])
 
 [node name="Reproductor" type="AudioStreamPlayer" parent="Pasos"]
 unique_name_in_owner = true

@@ -608,7 +608,7 @@ character_texture = ExtResource("105_textura_fran")
 height_m = 1.71
 
 [node name="Acercarse" type="Area3D" parent="JuntadaRacing"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 1, 0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, 0.6)
 collision_layer = 0
 collision_mask = 2
 monitorable = false

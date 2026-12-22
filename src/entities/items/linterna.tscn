@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_cuerpo"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+metallic = 0.5
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_goma"]
+albedo_color = Color(0.15, 0.15, 0.16, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_vidrio"]
+albedo_color = Color(1, 0.95, 0.75, 1)
+emission_enabled = true
+emission = Color(1, 0.92, 0.65, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_boton"]
+albedo_color = Color(0.75, 0.12, 0.1, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_0"]
+material = SubResource("Mat_cuerpo")
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.16
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Mesh_1"]
+material = SubResource("Mat_goma")
+top_radius = 0.019
+bottom_radius = 0.019
+height = 0.06
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Mesh_2"]
+material = SubResource("Mat_cuerpo")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.05
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Mesh_3"]
+material = SubResource("Mat_vidrio")
+top_radius = 0.027
+bottom_radius = 0.027
+height = 0.005
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="Mesh_4"]
+material = SubResource("Mat_boton")
+size = Vector3(0.012, 0.008, 0.012)
+
+[node name="Linterna" type="Node3D"]
+
+[node name="Parte0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+mesh = SubResource("Mesh_0")
+
+[node name="Parte1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+mesh = SubResource("Mesh_1")
+
+[node name="Parte2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("Mesh_2")
+
+[node name="Parte3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.106, 0)
+mesh = SubResource("Mesh_3")
+
+[node name="Parte4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.018)
+mesh = SubResource("Mesh_4")

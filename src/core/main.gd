@@ -27,6 +27,24 @@ const SPEAKER_FOV: float = 30.0
 const FACE_HEIGHT: float = 0.92
 const WARN_TAG_PREFIX: String = "avisar:"
 const MAX_WARNINGS: int = 2
+const INVENTORY_ACTION: StringName = &"inventario"
+const FLASHLIGHT_ACTION: StringName = &"linterna"
+const ITEMS: Dictionary = {
+	&"linterna": preload("res://src/systems/inventario/items/linterna.tres"),
+	&"flipper": preload("res://src/systems/inventario/items/flipper.tres"),
+}
+const TOMI_FLASHLIGHT: DialogueLine = preload("res://assets/dialogos/tomi/linterna.tres")
+const SOSA_FLIPPER: DialogueLine = preload("res://assets/dialogos/sosa/flipper.tres")
+## El Sosa te da el Flipper el día 4 si le ganaste sus dos juegos en las primeras dos noches.
+const FLIPPER_DAY: int = 4
+const FLIPPER_LAST_WIN_DAY: int = 2
+const FLIPPER_WINS: Array[StringName] = [&"minijuego_compu", &"minijuego_pingpong"]
+## Antes de cada día te toca una pesadilla al azar (primero las que todavía no viste).
+const NIGHTMARES: Array[PackedScene] = [
+	preload("res://src/pesadillas/bosque/pesadilla_bosque.tscn"),
+]
+## Al dormir se va a negro de a poco (sin texto) antes y después de la pesadilla.
+const NIGHTMARE_FADE_TEXT: String = " "
 const MENU_MUSIC_FADE: float = 2.0
 const MUTED_DB: float = -40.0
 
@@ -37,6 +55,9 @@ var _after_dialogue: Callable = Callable()
 var _bed: Cama = null
 var _level: Node3D = null
 var _in_arrival: bool = false
+## Cajas de la mudanza del día 1.
+const BOXES: int = 3
+
 var _cajas_entregadas: int = 0
 var _pablo_ayudo: bool = false
 var _llamada_hecha: bool = false
@@ -54,6 +75,9 @@ var _amistad: Dictionary = {}
 var _minijuegos_hoy: Array[StringName] = []
 var _pending_minigame: PuntoMinijuego = null
 var _minigame: Minijuego = null
+var _inventario: Array[StringName] = []
+var _victorias: Array[StringName] = []
+var _pesadillas_vistas: Array[StringName] = []
 
 @onready var _level_loader: LevelLoader = $LevelLoader
 @onready var _player: Player = $Player
@@ -73,15 +97,19 @@ var _minigame: Minijuego = null
 @onready var _car_sound: AudioStreamPlayer = $AutoViaje
 @onready var _lista_tareas: ListaTareas = $ListaTareas
 @onready var _menu_amistad: MenuAmistad = $MenuAmistad
+@onready var _objeto_nuevo: ObjetoNuevo = $ObjetoNuevo
+@onready var _inventario_ui: Inventario = $Inventario
 
 
 func _ready() -> void:
 	_player.interaction_ray.prompt_shown.connect(_hud.show_prompt)
 	_player.interaction_ray.prompt_hidden.connect(_hud.hide_prompt)
+	_player.stamina_changed.connect(_hud.set_stamina)
 	_connect_dialogue()
 	_add_tasks_action()
 	_menu.continue_requested.connect(_on_continue_requested)
 	_menu.new_game_requested.connect(_on_new_game_requested)
+	_menu.day_requested.connect(_on_day_requested)
 	_creador_avatar.avatar_confirmed.connect(_on_avatar_confirmed)
 	_level_loader.level_loaded.connect(_on_level_loaded)
 	_level_loader.load_zone(start_zone)
@@ -94,7 +122,7 @@ func _start_game() -> void:
 		_play_day_card(false)
 		return
 	_play_menu_music()
-	_menu.open(_save_system.has_save())
+	_menu.open(_save_system.has_save(), _save_system.saved_days())
 
 
 func _on_continue_requested() -> void:
@@ -102,6 +130,29 @@ func _on_continue_requested() -> void:
 	if data == null:
 		push_error("No se pudo leer la partida guardada.")
 		return
+	_load_save(data)
+	_menu.close()
+	_stop_menu_music()
+	_play_day_card(true)
+
+
+## Vuelve a arrancar desde el principio de un día que ya jugaste.
+func _on_day_requested(day: int) -> void:
+	var data := _save_system.load_day(day)
+	if data == null:
+		push_error("No se pudo leer el día %d." % day)
+		return
+	_load_save(data)
+	_menu.close()
+	_stop_menu_music()
+	if day == 1:
+		_level_loader.load_zone(start_zone, ARRIVAL_SPAWN)
+		_play_day_card(false)
+	else:
+		_play_day_card(true)
+
+
+func _load_save(data: SaveData) -> void:
 	avatar = data.avatar
 	_day_cycle.set_day(data.dia)
 	_pablo_meters.restore(data.resentimiento, data.apego)
@@ -116,11 +167,11 @@ func _on_continue_requested() -> void:
 	_conteo = data.conteo_tareas.duplicate()
 	_amistad = data.amistad.duplicate()
 	_minijuegos_hoy = data.minijuegos_hoy.duplicate()
-	if _cajas_entregadas >= 5 and not &"mudanza" in _tareas_hechas:
+	_inventario = data.inventario.duplicate()
+	_victorias = data.victorias.duplicate()
+	_pesadillas_vistas = data.pesadillas_vistas.duplicate()
+	if _cajas_entregadas >= BOXES and not &"mudanza" in _tareas_hechas:
 		_tareas_hechas.append(&"mudanza")
-	_menu.close()
-	_stop_menu_music()
-	_play_day_card(true)
 
 
 func _on_new_game_requested() -> void:
@@ -141,6 +192,10 @@ func _on_avatar_confirmed(data: AvatarData) -> void:
 	_conteo.clear()
 	_amistad.clear()
 	_minijuegos_hoy.clear()
+	_inventario.clear()
+	_victorias.clear()
+	_pesadillas_vistas.clear()
+	_save_system.clear_days()
 	_creador_avatar.close()
 	_stop_menu_music()
 	_play_arrival()
@@ -157,6 +212,8 @@ func _process(_delta: float) -> void:
 func _add_tasks_action() -> void:
 	_add_key_action(TASKS_ACTION, KEY_TAB)
 	_add_key_action(FRIENDS_ACTION, KEY_F)
+	_add_key_action(INVENTORY_ACTION, KEY_I)
+	_add_key_action(FLASHLIGHT_ACTION, KEY_L)
 
 
 func _add_key_action(action: StringName, keycode: Key) -> void:
@@ -212,6 +269,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_toggle_friends_menu()
 		return
+	if event.is_action_pressed(INVENTORY_ACTION) or (_inventario_ui.visible and event.is_action_pressed("ui_cancel")):
+		get_viewport().set_input_as_handled()
+		_toggle_inventory()
+		return
+	if event.is_action_pressed(FLASHLIGHT_ACTION) and _can_use_items() and &"linterna" in _inventario:
+		get_viewport().set_input_as_handled()
+		_player.toggle_flashlight()
+		return
 	if _in_arrival and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_dialogue_runner.stop()
@@ -265,13 +330,17 @@ func _play_arrival() -> void:
 
 
 func _finish_arrival() -> void:
+	if not &"linterna" in _inventario:
+		_after_dialogue = _arrival_gift
+		_dialogue_runner.start(TOMI_FLASHLIGHT)
+		return
 	_in_arrival = false
 	_player.set_controls_enabled(false)
 	await _transicion.cover(start_zone.nombre)
 	_level_loader.load_zone(start_zone, ARRIVAL_SPAWN)
 	_player.make_camera_current()
 	_ambiente.set_active(true)
-	_save_game()
+	_save_game(true)
 	await _transicion.reveal()
 	_player.set_controls_enabled(true)
 	_traveling = false
@@ -285,7 +354,7 @@ func _play_day_card(wake_up_in_bed: bool) -> void:
 	await _cartel_dia.cover(day.numero, day.titulo)
 	if wake_up_in_bed:
 		_level_loader.load_zone(_level_loader.current_zone, BED_SPAWN)
-	_save_game()
+	_save_game(true)
 	await _cartel_dia.reveal()
 	_player.set_controls_enabled(true)
 	_ambiente.set_active(true)
@@ -295,7 +364,8 @@ func _play_day_card(wake_up_in_bed: bool) -> void:
 		_dialogue_runner.start(day.mensaje_inicio)
 
 
-func _save_game() -> void:
+## day_start: además guarda la copia de este día, para poder volver a arrancarlo desde el menú.
+func _save_game(day_start: bool = false) -> void:
 	if skip_menus_for_testing:
 		return
 	var data := SaveData.new()
@@ -314,14 +384,18 @@ func _save_game() -> void:
 	data.conteo_tareas = _conteo.duplicate()
 	data.amistad = _amistad.duplicate()
 	data.minijuegos_hoy = _minijuegos_hoy.duplicate()
+	data.inventario = _inventario.duplicate()
+	data.victorias = _victorias.duplicate()
+	data.pesadillas_vistas = _pesadillas_vistas.duplicate()
 	_save_system.save_game(data)
+	if day_start:
+		_save_system.save_day(data)
 
 
 func _on_level_loaded(level: Node3D, spawn: Transform3D) -> void:
 	_level = level
 	_player.global_transform = spawn
 	_player.set_carrying(false)
-	_player.scan_surfaces(level)
 	_hide_absent(level)
 	_connect_npcs(level)
 	_connect_autos(level)
@@ -353,9 +427,17 @@ func _line_for(npc: Npc) -> DialogueLine:
 		if del_dia.dia == _day_cycle.current.numero and not key in _charlas_hoy:
 			_charlas_hoy.append(key)
 			_add_friendship(npc, FRIENDSHIP_DAY_TALK)
+			var after := Callable()
 			if not del_dia.tarea.is_empty():
-				_after_dialogue = _count_task.bind(del_dia.tarea)
+				after = _count_task.bind(del_dia.tarea)
+			if _flipper_ready(npc):
+				after = _offer_flipper.bind(npc, after)
+			if after.is_valid():
+				_after_dialogue = after
 			return del_dia.charla
+	if _flipper_ready(npc):
+		_after_dialogue = _give_item_now.bind(&"flipper")
+		return SOSA_FLIPPER
 	var charlas := npc.charlas
 	if charlas != null:
 		if charlas.id in _conocidos:
@@ -624,6 +706,8 @@ func _start_minigame(punto: PuntoMinijuego) -> void:
 
 
 func _end_minigame(amount: int, amigo_id: StringName) -> void:
+	if _minigame.won:
+		_victorias.append(StringName("%s@%d" % [_minigame.scene_file_path.get_file().get_basename(), _day_cycle.current.numero]))
 	_minigame.queue_free()
 	_minigame = null
 	_minijuegos_hoy.append(amigo_id)
@@ -706,6 +790,7 @@ func _sleep() -> void:
 	_charlas_hoy.clear()
 	_conteo.clear()
 	_minijuegos_hoy.clear()
+	await _play_nightmare()
 	_play_day_card(true)
 
 
@@ -736,3 +821,83 @@ func _destinations() -> Array[ZoneData]:
 		if zone != null and zone != _level_loader.current_zone:
 			result.append(zone)
 	return result
+
+
+func _can_use_items() -> bool:
+	return _in_game and not _traveling and _minigame == null
+
+
+func _toggle_inventory() -> void:
+	if _inventario_ui.visible:
+		_inventario_ui.close()
+	elif _can_use_items() and not _dialogue_runner.is_running():
+		var items: Array[ItemData] = []
+		for id: StringName in _inventario:
+			if ITEMS.has(id):
+				items.append(ITEMS[id])
+		_inventario_ui.open(items)
+
+
+## Muestra el objeto dando vueltas en el medio; cuando lo aceptás queda en el inventario.
+func _give_item(id: StringName) -> void:
+	_inventario_ui.close()
+	await _objeto_nuevo.present(ITEMS[id])
+	if not id in _inventario:
+		_inventario.append(id)
+
+
+func _give_item_now(id: StringName) -> void:
+	_player.set_controls_enabled(false)
+	await _give_item(id)
+	_player.set_controls_enabled(true)
+
+
+func _arrival_gift() -> void:
+	await _give_item(&"linterna")
+	_finish_arrival()
+
+
+func _flipper_ready(npc: Npc) -> bool:
+	if npc.name != &"Sosa" or _day_cycle.current.numero != FLIPPER_DAY or &"flipper" in _inventario:
+		return false
+	for game: StringName in FLIPPER_WINS:
+		var won := false
+		for day: int in range(1, FLIPPER_LAST_WIN_DAY + 1):
+			won = won or StringName("%s@%d" % [game, day]) in _victorias
+		if not won:
+			return false
+	return true
+
+
+func _offer_flipper(npc: Npc, after: Callable) -> void:
+	if after.is_valid():
+		after.call()
+	_charla[String(npc.name)] = npc
+	_after_dialogue = _give_item_now.bind(&"flipper")
+	_dialogue_runner.start(SOSA_FLIPPER)
+
+
+func _play_nightmare() -> void:
+	if NIGHTMARES.is_empty():
+		return
+	var pending := NIGHTMARES.filter(func(scene: PackedScene) -> bool: return not StringName(scene.resource_path) in _pesadillas_vistas)
+	if pending.is_empty():
+		_pesadillas_vistas.clear()
+		pending = NIGHTMARES.duplicate()
+	var scene: PackedScene = pending.pick_random()
+	_pesadillas_vistas.append(StringName(scene.resource_path))
+	_traveling = true
+	_player.set_controls_enabled(false)
+	_player.set_flashlight(false)
+	await _transicion.cover("", NIGHTMARE_FADE_TEXT)
+	_ambiente.set_active(false)
+	_minigame = scene.instantiate() as Minijuego
+	_minigame.player_avatar = avatar
+	add_child(_minigame)
+	await _transicion.reveal()
+	await _minigame.finished
+	await _transicion.cover("", NIGHTMARE_FADE_TEXT)
+	_minigame.queue_free()
+	_minigame = null
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_transicion.reveal()
