@@ -24,6 +24,11 @@
 [ext_resource type="Resource" path="res://assets/dialogos/pablo/dia4_olor.tres" id="22_dialogo_olor"]
 [ext_resource type="Resource" path="res://assets/dialogos/pablo/dia4_susto.tres" id="23_dialogo_susto"]
 
+[ext_resource type="Script" path="res://src/systems/dialogue/charla_del_dia.gd" id="85_charla_del_dia"]
+[ext_resource type="Resource" path="res://assets/dialogos/pablo/dia5_neutral.tres" id="84_pablo_neutral"]
+[ext_resource type="Resource" path="res://assets/dialogos/pablo/dia5_burlon.tres" id="83_pablo_burlon"]
+[ext_resource type="Resource" path="res://assets/dialogos/pablo/dia5_defensor.tres" id="82_pablo_defensor"]
+
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
 sky_top_color = Color(0.01, 0.012, 0.03, 1)
 sky_horizon_color = Color(0.06, 0.05, 0.07, 1)
@@ -73,6 +78,13 @@ size = Vector3(6.4, 2.2, 3.8)
 
 [sub_resource type="BoxShape3D" id="Shape_palier"]
 size = Vector3(5.6, 2.4, 5.6)
+
+[sub_resource type="Resource" id="Dia5_pablo"]
+script = ExtResource("85_charla_del_dia")
+dia = 5
+charla = ExtResource("84_pablo_neutral")
+charla_burlon = ExtResource("83_pablo_burlon")
+charla_defensor = ExtResource("82_pablo_defensor")
 
 [node name="Torres" type="Node3D"]
 
@@ -198,6 +210,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.2, 3, -7.3)
 character_texture = ExtResource("12_cara_pablo")
 height_m = 1.6
 dialogue = ExtResource("13_dialogo_pablo")
+del_dia = Array[ExtResource("85_charla_del_dia")]([SubResource("Dia5_pablo")])
 
 [node name="Mudanza" type="Node3D" parent="." node_paths=PackedStringArray("pablo", "ascensor")]
 script = ExtResource("14_mudanza")

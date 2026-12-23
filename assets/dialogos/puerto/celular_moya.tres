@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+text = "Mejor se lo cuento a los pibes."
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+text = "Después de eso, nada. Cuarenta llamadas perdidas del Valen."
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_line")
+text = "Enviado a las 03:12. Visto."
+next = SubResource("L1")
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+text = "Último mensaje, de \"Drakuks\": \"amigo vení al puerto que te tengo que mostrar algo, qué sé yo\"."
+next = SubResource("L2")
+
+[resource]
+script = ExtResource("1_line")
+text = "La pantalla está toda rajada. Todavía le queda un poco de batería."
+next = SubResource("L3")

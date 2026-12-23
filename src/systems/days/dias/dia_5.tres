@@ -1,10 +1,41 @@
 [gd_resource type="Resource" script_class="DayData" format=3]
 
 [ext_resource type="Script" path="res://src/systems/days/day_data.gd" id="1_day_data"]
+[ext_resource type="Resource" path="res://assets/dialogos/discord/dia5_llamada.tres" id="2_llamada"]
+[ext_resource type="Script" path="res://src/systems/tasks/tarea_data.gd" id="3_tarea"]
+[ext_resource type="Resource" path="res://assets/dialogos/tavo/dia5_mensaje.tres" id="4_mensaje"]
+
+[sub_resource type="Resource" id="Tarea_buscar"]
+script = ExtResource("3_tarea")
+id = &"buscar_110"
+texto = "Buscar la 110 del Moya en el puerto de Dock Sud (Tomi te lleva)"
+aviso_cama = "Primero tengo que ir al puerto a ver lo de la moto."
+
+[sub_resource type="Resource" id="Tarea_celular"]
+script = ExtResource("3_tarea")
+id = &"revisar_celular"
+texto = "Revisar el celular que está al lado de la moto"
+aviso_cama = "El celular del Moya quedó en el puerto. Tengo que verlo."
+
+[sub_resource type="Resource" id="Tarea_contar"]
+script = ExtResource("3_tarea")
+id = &"contar_pibes"
+texto = "Contarle a los pibes lo de la 110"
+aviso_cama = "Tengo que contarle a los pibes lo que encontré."
+requeridos = 3
+
+[sub_resource type="Resource" id="Tarea_volver"]
+script = ExtResource("3_tarea")
+id = &"volver_depto"
+texto = "Volver a tu depto"
+aviso_cama = "Primero tengo que volver a casa."
 
 [resource]
 script = ExtResource("1_day_data")
 numero = 5
 titulo = "Las grietas"
 uber_habilitado = true
+llamada = ExtResource("2_llamada")
+tareas = Array[ExtResource("3_tarea")]([SubResource("Tarea_buscar"), SubResource("Tarea_celular"), SubResource("Tarea_contar"), SubResource("Tarea_volver")])
+mensaje_inicio = ExtResource("4_mensaje")
 ausentes = Array[String](["Moya"])

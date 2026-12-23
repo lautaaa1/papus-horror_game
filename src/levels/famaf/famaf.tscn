@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/gorra.tscn" id="92_gorra"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/accesorios/gorra_gap.png" id="93_textura_gorra_gap"]
 
+[ext_resource type="Resource" path="res://assets/dialogos/supra/dia5.tres" id="89_dia5_supra"]
+
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
 sky_top_color = Color(0.01, 0.012, 0.03, 1)
 sky_horizon_color = Color(0.07, 0.06, 0.09, 1)
@@ -114,6 +116,12 @@ script = ExtResource("98_charla_del_dia")
 dia = 4
 charla = ExtResource("97_dia4_supra")
 tarea = &"preguntar_moya"
+
+[sub_resource type="Resource" id="Dia5_supra"]
+script = ExtResource("98_charla_del_dia")
+dia = 5
+charla = ExtResource("89_dia5_supra")
+tarea = &"contar_pibes"
 
 [node name="Famaf" type="Node3D"]
 
@@ -2327,7 +2335,7 @@ omni_range = 6
 transform = Transform3D(0.41, 0, -0.9121, 0, 1, 0, 0.9121, 0, 0.41, 9.35, 0, -5.7)
 character_texture = ExtResource("91_textura_supra")
 charlas = ExtResource("99_charlas_supra")
-del_dia = Array[ExtResource("98_charla_del_dia")]([SubResource("Dia4_supra")])
+del_dia = Array[ExtResource("98_charla_del_dia")]([SubResource("Dia4_supra"), SubResource("Dia5_supra")])
 height_m = 1.74
 body_shapes = Dictionary[StringName, float]({
 &"Baggy": 1.0

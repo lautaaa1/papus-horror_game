@@ -12,3 +12,5 @@ extends Resource
 @export var fantasma: String = ""
 ## Diálogo alternativo si avisaste a alguien sobre Pablo (si está vacío, se usa dialogue).
 @export var dialogo_si_avisaste: DialogueLine
+## Gente que se une en el medio de la llamada (con el evento "entra:Nombre" en una línea).
+@export var se_unen: Array[ParticipanteLlamada] = []

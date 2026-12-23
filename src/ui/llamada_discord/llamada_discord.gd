@@ -60,6 +60,14 @@ func close() -> void:
 	_screamer.hide()
 
 
+## Alguien entra a la llamada en el medio (suena el "unirse").
+func add_participant(tile_name: String, foto: Texture2D) -> void:
+	if _tile_nodes.has(tile_name):
+		return
+	_add_tile(tile_name, foto)
+	_join.play()
+
+
 func remove_participant(tile_name: String) -> void:
 	if _tile_nodes.has(tile_name):
 		_tile_nodes[tile_name].queue_free()

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/systems/travel/zone_data.gd" id="1_zone_data"]
+[ext_resource type="PackedScene" path="res://src/levels/puerto/puerto.tscn" id="2_escena"]
+
+[resource]
+script = ExtResource("1_zone_data")
+id = &"puerto"
+nombre = "Puerto de Dock Sud"
+escena = ExtResource("2_escena")
+desde_dia = 5

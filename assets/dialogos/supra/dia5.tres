@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "No sé, papu. Me da cosa decirlo. Pero no le cuentes nada a Pablo todavía :v"
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "..."
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="C2"]
+script = ExtResource("2_choice")
+text = "El último mensaje era de Drakuks."
+next = SubResource("L1")
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Bueno... capaz se fue a lo del Valen. Igual me quedo con la duda :v"
+
+[sub_resource type="Resource" id="C4"]
+script = ExtResource("2_choice")
+text = "No vi nada raro."
+next = SubResource("L3")
+
+[sub_resource type="Resource" id="L5"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "¿Y el celular? ¿Viste algo? :v"
+choices = Array[ExtResource("2_choice")]([SubResource("C2"), SubResource("C4")])
+
+[resource]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "¿La 110 tirada en el puerto? Pará, papu..."
+next = SubResource("L5")

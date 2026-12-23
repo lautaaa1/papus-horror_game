@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_soga"]
+albedo_color = Color(0.72, 0.6, 0.35, 1)
+roughness = 1.0
+
+[sub_resource type="TorusMesh" id="Mesh_vuelta"]
+material = SubResource("Mat_soga")
+inner_radius = 0.13
+outer_radius = 0.17
+rings = 24
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_punta"]
+material = SubResource("Mat_soga")
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.28
+radial_segments = 8
+
+[node name="Soga" type="Node3D"]
+
+[node name="Vuelta0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.000, 0)
+mesh = SubResource("Mesh_vuelta")
+
+[node name="Vuelta1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 0.034, 0)
+mesh = SubResource("Mesh_vuelta")
+
+[node name="Vuelta2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008, 0.068, 0)
+mesh = SubResource("Mesh_vuelta")
+
+[node name="Vuelta3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012, 0.102, 0)
+mesh = SubResource("Mesh_vuelta")
+
+[node name="Vuelta4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0.136, 0)
+mesh = SubResource("Mesh_vuelta")
+
+[node name="Punta" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.26, 0.02, 0.05)
+mesh = SubResource("Mesh_punta")

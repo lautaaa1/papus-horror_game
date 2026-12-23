@@ -2,6 +2,9 @@ class_name LlegarA
 extends TareaNivel
 ## Tarea de llegar a un lugar: se cumple apenas el jugador entra al área hija (Area3D).
 
+## Si tiene diálogo, al llegar se muestra y la tarea se cumple al terminarlo.
+@export var dialogue: DialogueLine
+
 var _active: bool = false
 var _player: Player = null
 
@@ -28,4 +31,7 @@ func _finish() -> void:
 	if not _active:
 		return
 	_active = false
-	completed.emit(task_id)
+	if dialogue != null:
+		dialogue_requested.emit(dialogue, completed.emit.bind(task_id))
+	else:
+		completed.emit(task_id)

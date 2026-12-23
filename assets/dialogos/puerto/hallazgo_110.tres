@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+text = "Hay algo brillando en el piso, al lado de la rueda. Es su celular."
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+text = "El Moya no deja la moto ni para dormir... ¿qué hace acá, al lado del agua?"
+next = SubResource("L0")
+
+[resource]
+script = ExtResource("1_line")
+text = "Es la 110 del Moya. Tirada de costado, con la llave puesta."
+next = SubResource("L1")

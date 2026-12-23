@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Y si vas a andar diciendo cosas de Pablo, a mí no me hablés."
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "El Moya seguro se fue de joda y dejó la moto ahí por pelotudo."
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Pablo es un pan de Dios, boludo. Lo conozco de chiquito."
+next = SubResource("L1")
+
+[resource]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "No, no, no. Ni se te ocurra."
+next = SubResource("L2")

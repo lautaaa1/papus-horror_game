@@ -32,6 +32,7 @@ const FLASHLIGHT_ACTION: StringName = &"linterna"
 const ITEMS: Dictionary = {
 	&"linterna": preload("res://src/systems/inventario/items/linterna.tres"),
 	&"flipper": preload("res://src/systems/inventario/items/flipper.tres"),
+	&"soga": preload("res://src/systems/inventario/items/soga.tres"),
 }
 const TOMI_FLASHLIGHT: DialogueLine = preload("res://assets/dialogos/tomi/linterna.tres")
 const SOSA_FLIPPER: DialogueLine = preload("res://assets/dialogos/sosa/flipper.tres")
@@ -45,6 +46,8 @@ const NIGHTMARES: Array[PackedScene] = [
 ]
 ## Al dormir se va a negro de a poco (sin texto) antes y después de la pesadilla.
 const NIGHTMARE_FADE_TEXT: String = " "
+## Cómo te trata Pablo según lo que elegiste con sus moños (diferencia entre resentimiento y apego).
+const PABLO_PATH_GAP: int = 15
 const MENU_MUSIC_FADE: float = 2.0
 const MUTED_DB: float = -40.0
 
@@ -402,6 +405,7 @@ func _on_level_loaded(level: Node3D, spawn: Transform3D) -> void:
 	_connect_camas(level)
 	_connect_tareas(level)
 	_connect_minijuegos(level)
+	_connect_recogibles(level)
 
 
 func _connect_npcs(level: Node3D) -> void:
@@ -427,6 +431,7 @@ func _line_for(npc: Npc) -> DialogueLine:
 		if del_dia.dia == _day_cycle.current.numero and not key in _charlas_hoy:
 			_charlas_hoy.append(key)
 			_add_friendship(npc, FRIENDSHIP_DAY_TALK)
+			var line := _charla_for_path(del_dia)
 			var after := Callable()
 			if not del_dia.tarea.is_empty():
 				after = _count_task.bind(del_dia.tarea)
@@ -434,7 +439,7 @@ func _line_for(npc: Npc) -> DialogueLine:
 				after = _offer_flipper.bind(npc, after)
 			if after.is_valid():
 				_after_dialogue = after
-			return del_dia.charla
+			return line
 	if _flipper_ready(npc):
 		_after_dialogue = _give_item_now.bind(&"flipper")
 		return SOSA_FLIPPER
@@ -513,8 +518,19 @@ func _complete_task(task_id: StringName) -> void:
 	if not task_id in _tareas_hechas:
 		_tareas_hechas.append(task_id)
 	_progreso.erase(task_id)
+	_activate_next_task()
 	if _pending_task_text().is_empty():
 		_start_call()
+
+
+## Si la próxima tarea está en el mismo nivel (por ejemplo, el celular al lado de la moto), se activa al toque.
+func _activate_next_task() -> void:
+	if _level == null:
+		return
+	for tarea: TareaNivel in get_tree().get_nodes_in_group(TareaNivel.GROUP):
+		if _level.is_ancestor_of(tarea) and _is_task_pending(tarea.task_id):
+			tarea.setup(true, _player)
+			_progreso[tarea.task_id] = tarea.progress_text()
 
 
 func _on_task_dialogue(line: DialogueLine, after: Callable, tarea: TareaNivel) -> void:
@@ -740,6 +756,12 @@ func _on_choice_made(tag: StringName) -> void:
 func _handle_line_event(evento: String) -> void:
 	if evento.begins_with("sale:"):
 		_llamada.remove_participant(evento.trim_prefix("sale:"))
+	elif evento.begins_with("entra:"):
+		var who := evento.trim_prefix("entra:")
+		var call := _day_cycle.current.llamada
+		for participante: ParticipanteLlamada in call.se_unen if call != null else []:
+			if participante.nombre == who:
+				_llamada.add_participant(who, participante.foto)
 	elif evento == "respiracion":
 		_llamada.play_breathing()
 	elif evento == "screamer":
@@ -818,7 +840,7 @@ func _travel(zone: ZoneData) -> void:
 func _destinations() -> Array[ZoneData]:
 	var result: Array[ZoneData] = []
 	for zone: ZoneData in zones:
-		if zone != null and zone != _level_loader.current_zone:
+		if zone != null and zone != _level_loader.current_zone and zone.desde_dia <= _day_cycle.current.numero:
 			result.append(zone)
 	return result
 
@@ -901,3 +923,39 @@ func _play_nightmare() -> void:
 	_minigame = null
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_transicion.reveal()
+
+
+## burlon: te reíste de sus moños; defensor: lo defendiste; neutral: ni una cosa ni la otra.
+func _pablo_path() -> StringName:
+	var gap := _pablo_meters.resentment - _pablo_meters.attachment
+	if gap >= PABLO_PATH_GAP:
+		return &"burlon"
+	if gap <= -PABLO_PATH_GAP:
+		return &"defensor"
+	return &"neutral"
+
+
+func _charla_for_path(del_dia: CharlaDelDia) -> DialogueLine:
+	match _pablo_path():
+		&"burlon":
+			if del_dia.charla_burlon != null:
+				return del_dia.charla_burlon
+		&"defensor":
+			if del_dia.charla_defensor != null:
+				return del_dia.charla_defensor
+	return del_dia.charla
+
+
+func _connect_recogibles(level: Node3D) -> void:
+	for objeto: ObjetoRecogible in get_tree().get_nodes_in_group(ObjetoRecogible.GROUP):
+		if not level.is_ancestor_of(objeto):
+			continue
+		objeto.set_available(objeto.desde_dia <= _day_cycle.current.numero and not objeto.item.id in _inventario)
+		objeto.picked.connect(_on_recogible_picked)
+
+
+func _on_recogible_picked(objeto: ObjetoRecogible) -> void:
+	if _dialogue_runner.is_running() or objeto.item.id in _inventario:
+		return
+	objeto.set_available(false)
+	_give_item_now(objeto.item.id)

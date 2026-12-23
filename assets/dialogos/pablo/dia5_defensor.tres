@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Te garcho, amigo. Es un chiste. ¿O no?"
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "El otro día me la diste toda, amigo... la razón, digo. Me diste la razón."
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Los otros... qué sé yo. Ya van a ver."
+next = SubResource("L1")
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Vos sos el único que no se ríe de mí, ¿sabías?"
+next = SubResource("L2")
+
+[sub_resource type="Resource" id="L4"]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "Te compré una coca, ¿querés? Es para vos, nomás para vos."
+next = SubResource("L3")
+
+[resource]
+script = ExtResource("1_line")
+speaker = "Pablo"
+text = "¡Amigo! Te estaba esperando acá en el palier."
+next = SubResource("L4")
