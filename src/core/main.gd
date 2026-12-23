@@ -1005,7 +1005,7 @@ func _travel(zone: ZoneData) -> void:
 	await _transicion.reveal()
 	_ambiente.set_active(true)
 	_fade_out(_car_sound)
-	_player.set_controls_enabled(true)
+	_player.set_controls_enabled(not _dialogue_runner.is_running())
 	_traveling = false
 
 
@@ -1236,6 +1236,9 @@ func _on_recogible_picked(objeto: ObjetoRecogible) -> void:
 
 ## Lo que la tarea necesita saber antes de arrancar (por ahora: cómo trataste a Pablo).
 func _prepare_tarea(tarea: TareaNivel) -> void:
+	var previa := tarea as Previa
+	if previa != null:
+		previa.objetos = _inventario.duplicate()
 	var adentro := tarea as PabloAdentro
 	if adentro != null:
 		adentro.camino = _pablo_path()
