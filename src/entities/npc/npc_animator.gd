@@ -34,6 +34,8 @@ const WALK_BLEND_SPEED: float = 4.0
 @export_range(0.0, 1.0, 0.01) var run: float = 0.0
 ## 0 a 1: brazo derecho levantado arriba de la cabeza (por ejemplo, con un cuchillo).
 @export_range(0.0, 1.0, 0.01) var knife_arm: float = 0.0
+## 0 a 1: los dos brazos arriba (por ejemplo, saltando en el boliche).
+@export_range(0.0, 1.0, 0.01) var arms_up: float = 0.0
 
 @export_group("Respiración")
 @export var breath_speed: float = 1.7
@@ -143,10 +145,12 @@ func _apply_pose() -> void:
 	_rotate(RIGHT_UPPER_LEG, Quaternion(Vector3.RIGHT, thigh + step * legs))
 	_rotate(LEFT_LOWER_LEG, Quaternion(Vector3.RIGHT, knee + knee_left * knees))
 	_rotate(RIGHT_LOWER_LEG, Quaternion(Vector3.RIGHT, knee + knee_right * knees))
-	_rotate(LEFT_UPPER_ARM, Quaternion(Vector3.UP, -inward) * arm * Quaternion(Vector3.RIGHT, step * swing))
+	var left_arm := Quaternion(Vector3.UP, -inward) * arm * Quaternion(Vector3.RIGHT, step * swing)
+	var both_up := Quaternion(Vector3.RIGHT, -deg_to_rad(160.0))
+	_rotate(LEFT_UPPER_ARM, left_arm.slerp(both_up, arms_up))
 	var right_arm := Quaternion(Vector3.UP, inward) * arm * Quaternion(Vector3.RIGHT, -step * swing)
 	var raised := Quaternion(Vector3.RIGHT, -deg_to_rad(165.0)) * Quaternion(Vector3.RIGHT, sin(_time * 9.0) * 0.12 * run)
-	_rotate(RIGHT_UPPER_ARM, right_arm.slerp(raised, knife_arm))
+	_rotate(RIGHT_UPPER_ARM, right_arm.slerp(both_up, arms_up).slerp(raised, knife_arm))
 
 
 func _look_rotation(share: float) -> Quaternion:

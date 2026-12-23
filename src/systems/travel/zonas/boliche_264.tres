@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ZoneData" format=3]
+
+[ext_resource type="Script" path="res://src/systems/travel/zone_data.gd" id="1_zone_data"]
+[ext_resource type="PackedScene" path="res://src/levels/boliche_264/boliche_264.tscn" id="2_escena"]
+
+[resource]
+script = ExtResource("1_zone_data")
+id = &"boliche_264"
+nombre = "Boliche 264"
+escena = ExtResource("2_escena")
+desde_dia = 7
