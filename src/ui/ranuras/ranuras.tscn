@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/ui/ranuras/ranuras.gd" id="1_ranuras"]
+
+[node name="Ranuras" type="CanvasLayer"]
+script = ExtResource("1_ranuras")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Si yo te digo \"nos vamos\", nos vamos. Sin preguntar."
+
+[resource]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Mañana no te separes del grupo, wachin. Por nada del mundo."
+next = SubResource("L0")

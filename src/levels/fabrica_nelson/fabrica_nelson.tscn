@@ -13,6 +13,15 @@
 
 [ext_resource type="Resource" path="res://assets/dialogos/mauri/dia5.tres" id="89_dia5_mauri"]
 
+[ext_resource type="PackedScene" path="res://src/entities/items/objeto_recogible.tscn" id="88_recogible"]
+[ext_resource type="Resource" path="res://src/systems/inventario/items/aceite.tres" id="75_item_aceite"]
+[ext_resource type="PackedScene" path="res://src/entities/items/aceite.tscn" id="74_modelo_aceite"]
+
+[ext_resource type="Resource" path="res://src/systems/inventario/items/luces.tres" id="72_item_luces"]
+[ext_resource type="PackedScene" path="res://src/entities/items/luces.tscn" id="71_modelo_luces"]
+
+[ext_resource type="Resource" path="res://assets/dialogos/mauri/dia6.tres" id="70_dia6_mauri"]
+
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
 sky_top_color = Color(0.01, 0.012, 0.03, 1)
 sky_horizon_color = Color(0.07, 0.06, 0.09, 1)
@@ -170,6 +179,12 @@ script = ExtResource("98_charla_del_dia")
 dia = 5
 charla = ExtResource("89_dia5_mauri")
 tarea = &"contar_pibes"
+
+[sub_resource type="Resource" id="Dia6_mauri"]
+script = ExtResource("98_charla_del_dia")
+dia = 6
+charla = ExtResource("70_dia6_mauri")
+tarea = &"ver_pibes"
 
 [node name="FabricaNelson" type="Node3D"]
 
@@ -2244,7 +2259,7 @@ omni_range = 5
 transform = Transform3D(0.0629, 0, 0.998, 0, 1, 0, -0.998, 0, 0.0629, -5.6, 0, 1.5)
 character_texture = ExtResource("91_textura_mauri")
 charlas = ExtResource("99_charlas_mauri")
-del_dia = Array[ExtResource("98_charla_del_dia")]([SubResource("Dia4_mauri"), SubResource("Dia5_mauri")])
+del_dia = Array[ExtResource("98_charla_del_dia")]([SubResource("Dia4_mauri"), SubResource("Dia5_mauri"), SubResource("Dia6_mauri")])
 height_m = 1.65
 
 [node name="Cabeza" type="BoneAttachment3D" parent="Mauri"]
@@ -2257,3 +2272,44 @@ external_skeleton = NodePath("../Modelo/Esqueleto/Skeleton3D")
 [node name="Parlante" parent="." node_paths=PackedStringArray("amigo") instance=ExtResource("95_parlante")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.4, 0, 2.8)
 amigo = NodePath("../Mauri")
+
+[node name="TrampaAceite" parent="." instance=ExtResource("88_recogible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, 2.9)
+item = ExtResource("75_item_aceite")
+amigo = &"mauri"
+requisito = 2
+escondite = 0
+
+
+[node name="Modelo" parent="TrampaAceite" instance=ExtResource("74_modelo_aceite")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
+
+[node name="TrampaAceiteEscondite1" parent="." instance=ExtResource("88_recogible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.0, 0, 5.8)
+item = ExtResource("75_item_aceite")
+amigo = &"mauri"
+requisito = 2
+escondite = 1
+
+[node name="Modelo" parent="TrampaAceiteEscondite1" instance=ExtResource("74_modelo_aceite")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0.02, 0)
+
+[node name="TrampaAceiteEscondite2" parent="." instance=ExtResource("88_recogible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.0, 0, 17.4)
+item = ExtResource("75_item_aceite")
+amigo = &"mauri"
+requisito = 2
+escondite = 2
+
+[node name="Modelo" parent="TrampaAceiteEscondite2" instance=ExtResource("74_modelo_aceite")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0.02, 0)
+
+[node name="FiestaLuces" parent="." instance=ExtResource("88_recogible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 0, 2.2)
+item = ExtResource("72_item_luces")
+desde_dia = 6
+amigo = &"mauri"
+requisito = 1
+
+[node name="Modelo" parent="FiestaLuces" instance=ExtResource("71_modelo_luces")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)

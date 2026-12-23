@@ -44,6 +44,38 @@ func load_day(day: int) -> SaveData:
 	return ResourceLoader.load(DAY_PATH % day, "", ResourceLoader.CACHE_MODE_IGNORE) as SaveData
 
 
+## Ranuras que elige el jugador (desde la cama), aparte del guardado automático.
+const SLOTS: int = 6
+const SLOT_PATH: String = "user://ranura_%d.tres"
+
+
+func save_slot(slot: int, data: SaveData) -> void:
+	var error := ResourceSaver.save(data, SLOT_PATH % slot)
+	if error != OK:
+		push_error("No se pudo guardar en la ranura %d (error %d)." % [slot + 1, error])
+
+
+func load_slot(slot: int) -> SaveData:
+	if not FileAccess.file_exists(SLOT_PATH % slot):
+		return null
+	return ResourceLoader.load(SLOT_PATH % slot, "", ResourceLoader.CACHE_MODE_IGNORE) as SaveData
+
+
+## Una SaveData (o null si está vacía) por ranura.
+func slots() -> Array:
+	var result: Array = []
+	for slot: int in SLOTS:
+		result.append(load_slot(slot))
+	return result
+
+
+func has_slots() -> bool:
+	for slot: int in SLOTS:
+		if FileAccess.file_exists(SLOT_PATH % slot):
+			return true
+	return false
+
+
 ## Al empezar una partida nueva se borran los días de la anterior.
 func clear_days() -> void:
 	for day: int in range(1, 8):

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Y el que quiera, que se lleve algo de lo de cada uno. Pero no se olviden: Pablo también va. Pórtense bien."
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = "Mauri"
+text = "Yo llevo las luces, boludo. Va a quedar una joya."
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Pasen hoy por lo de cada uno, que hay que ver quién lleva qué."
+next = SubResource("L1")
+
+[resource]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Mañana es la fiesta del 264, papu. Vamos todos, hay que despejarse :v"
+next = SubResource("L2")

@@ -12,6 +12,8 @@ const BUTTON_SPACING: float = 0.15
 var _current_floor: int = 0
 var _moving: bool = false
 var _paradas: Array[ParadaAscensor] = []
+var _broken: bool = false
+var _cabin_buttons: Array[Interactable] = []
 
 @onready var _cabin: AnimatableBody3D = %Cabina
 @onready var _interior: Area3D = %Interior
@@ -27,8 +29,19 @@ func _ready() -> void:
 	_update_doors()
 
 
+## Ascensor roto (por ejemplo, el día 6): los botones no hacen nada.
+func set_broken(broken: bool) -> void:
+	_broken = broken
+	for i: int in _cabin_buttons.size():
+		_cabin_buttons[i].prompt_text = "No anda" if broken else _button_prompt(i)
+	for parada: ParadaAscensor in _paradas:
+		var call_button := parada.get_node_or_null(^"BotonLlamada") as Interactable
+		if call_button != null:
+			call_button.prompt_text = "No anda" if broken else "Llamar ascensor"
+
+
 func go_to(index: int) -> void:
-	if _moving or index == _current_floor:
+	if _broken or _moving or index == _current_floor:
 		return
 	var distance: float = absf(floor_heights[index] - _cabin.position.y)
 	_moving = true
@@ -68,6 +81,7 @@ func _add_cabin_button(index: int) -> void:
 	button.position.y = index * BUTTON_SPACING
 	button.prompt_text = _button_prompt(index)
 	_botonera.add_child(button)
+	_cabin_buttons.append(button)
 	button.interacted.connect(_on_cabin_button_interacted.bind(index))
 
 

@@ -21,3 +21,12 @@ extends Resource
 @export var victorias: Array[StringName] = []
 ## Pesadillas que ya te tocaron (para no repetir hasta ver todas).
 @export var pesadillas_vistas: Array[StringName] = []
+## En qué noche toca cada pesadilla (se sortea al empezar la partida): ruta de la escena → noche.
+@export var noches_pesadilla: Dictionary = {}
+## Cuántas veces jugaste con cada amigo (id → veces).
+@export var jugados: Dictionary = {}
+## Escondite elegido para cada trampa (id del objeto → número de escondite).
+@export var escondites: Dictionary = {}
+## Para mostrar en las ranuras.
+@export var titulo_dia: String = ""
+@export var guardado_el: String = ""

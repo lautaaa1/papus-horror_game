@@ -16,7 +16,7 @@ next = SubResource("L0")
 [sub_resource type="Resource" id="L2"]
 script = ExtResource("1_line")
 speaker = "Pablo"
-text = "...Yo también me voy, amigos. Estoy cansado."
+text = "...Me voy, amigos. Estoy cansado."
 next = SubResource("L1")
 
 [sub_resource type="Resource" id="L3"]
@@ -35,7 +35,7 @@ next = SubResource("L3")
 script = ExtResource("1_line")
 speaker = "Pablo"
 text = "Ah. Bueno. Ya veo."
-next = SubResource("L4")
+next = SubResource("L2")
 
 [sub_resource type="Resource" id="C6"]
 script = ExtResource("2_choice")
@@ -47,7 +47,7 @@ next = SubResource("L5")
 script = ExtResource("1_line")
 speaker = "Pablo"
 text = "..."
-next = SubResource("L4")
+next = SubResource("L2")
 
 [sub_resource type="Resource" id="C8"]
 script = ExtResource("2_choice")
@@ -59,7 +59,7 @@ next = SubResource("L7")
 script = ExtResource("1_line")
 speaker = "Pablo"
 text = "Gracias, amigo. Vos no sos como ellos."
-next = SubResource("L4")
+next = SubResource("L2")
 
 [sub_resource type="Resource" id="C10"]
 script = ExtResource("2_choice")

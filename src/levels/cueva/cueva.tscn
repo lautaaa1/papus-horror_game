@@ -13,6 +13,15 @@
 
 [ext_resource type="Resource" path="res://assets/dialogos/sosa/dia5.tres" id="89_dia5_sosa"]
 
+[ext_resource type="PackedScene" path="res://src/entities/items/objeto_recogible.tscn" id="88_recogible"]
+[ext_resource type="Resource" path="res://src/systems/inventario/items/precintos.tres" id="75_item_precintos"]
+[ext_resource type="PackedScene" path="res://src/entities/items/precintos.tscn" id="74_modelo_precintos"]
+
+[ext_resource type="Resource" path="res://src/systems/inventario/items/fernet.tres" id="72_item_fernet"]
+[ext_resource type="PackedScene" path="res://src/entities/items/fernet.tscn" id="71_modelo_fernet"]
+
+[ext_resource type="Resource" path="res://assets/dialogos/sosa/dia6.tres" id="70_dia6_sosa"]
+
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
 sky_top_color = Color(0.01, 0.012, 0.03, 1)
 sky_horizon_color = Color(0.06, 0.06, 0.08, 1)
@@ -121,6 +130,12 @@ script = ExtResource("98_charla_del_dia")
 dia = 5
 charla = ExtResource("89_dia5_sosa")
 tarea = &"contar_pibes"
+
+[sub_resource type="Resource" id="Dia6_sosa"]
+script = ExtResource("98_charla_del_dia")
+dia = 6
+charla = ExtResource("70_dia6_sosa")
+tarea = &"ver_pibes"
 
 [node name="Cueva" type="Node3D"]
 
@@ -1326,7 +1341,7 @@ omni_range = 2
 transform = Transform3D(-0.8087, 0, -0.5882, 0, 1, 0, 0.5882, 0, -0.8087, 0.7, 0, -8.55)
 character_texture = ExtResource("91_textura_fran")
 charlas = ExtResource("99_charlas_sosa")
-del_dia = Array[ExtResource("98_charla_del_dia")]([SubResource("Dia4_sosa"), SubResource("Dia5_sosa")])
+del_dia = Array[ExtResource("98_charla_del_dia")]([SubResource("Dia4_sosa"), SubResource("Dia5_sosa"), SubResource("Dia6_sosa")])
 height_m = 1.71
 
 [node name="GabineteAbierto" parent="." node_paths=PackedStringArray("amigo") instance=ExtResource("96_gabinete")]
@@ -1339,3 +1354,44 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 5)
 amigo = NodePath("../Sosa")
 recorrido = PackedVector3Array(0.4, 0, -6.5, 0, 0, -1.2, -3, 0, 3.9)
 corre = true
+
+[node name="TrampaPrecintos" parent="." instance=ExtResource("88_recogible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0, -7.6)
+item = ExtResource("75_item_precintos")
+amigo = &"sosa"
+requisito = 2
+escondite = 0
+
+
+[node name="Modelo" parent="TrampaPrecintos" instance=ExtResource("74_modelo_precintos")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
+
+[node name="TrampaPrecintosEscondite1" parent="." instance=ExtResource("88_recogible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, 5.6)
+item = ExtResource("75_item_precintos")
+amigo = &"sosa"
+requisito = 2
+escondite = 1
+
+[node name="Modelo" parent="TrampaPrecintosEscondite1" instance=ExtResource("74_modelo_precintos")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0.02, 0)
+
+[node name="TrampaPrecintosEscondite2" parent="." instance=ExtResource("88_recogible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0, 5.0)
+item = ExtResource("75_item_precintos")
+amigo = &"sosa"
+requisito = 2
+escondite = 2
+
+[node name="Modelo" parent="TrampaPrecintosEscondite2" instance=ExtResource("74_modelo_precintos")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0.02, 0)
+
+[node name="FiestaFernet" parent="." instance=ExtResource("88_recogible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, -8.9)
+item = ExtResource("72_item_fernet")
+desde_dia = 6
+amigo = &"sosa"
+requisito = 1
+
+[node name="Modelo" parent="FiestaFernet" instance=ExtResource("71_modelo_fernet")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)

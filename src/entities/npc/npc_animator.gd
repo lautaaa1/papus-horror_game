@@ -30,6 +30,10 @@ const WALK_BLEND_SPEED: float = 4.0
 @export_range(0.0, 1.0, 0.01) var reach: float = 0.0
 ## Cuánto se inclina hacia adelante parado (por ejemplo, apoyado en la mesa de pool).
 @export_range(0.0, 60.0, 1.0, "suffix:°") var lean: float = 0.0
+## 0 a 1: corre (pasos y brazos más largos, inclinado hacia adelante).
+@export_range(0.0, 1.0, 0.01) var run: float = 0.0
+## 0 a 1: brazo derecho levantado arriba de la cabeza (por ejemplo, con un cuchillo).
+@export_range(0.0, 1.0, 0.01) var knife_arm: float = 0.0
 
 @export_group("Respiración")
 @export var breath_speed: float = 1.7
@@ -128,16 +132,21 @@ func _apply_pose() -> void:
 	var arms := maxf(sit, reach)
 	var arm := Quaternion(Vector3.RIGHT, -deg_to_rad(sit_arm_angle) * arms)
 	var inward := deg_to_rad(sit_arm_inward) * arms
-	_rotate(SPINE, Quaternion(Vector3.RIGHT, deg_to_rad(lean) - deg_to_rad(sit_lean_back) * sit) * Quaternion(Vector3.FORWARD, sway))
+	var legs := deg_to_rad(leg_angle) * (1.0 + 0.9 * run)
+	var knees := deg_to_rad(knee_angle) * (1.0 + 0.8 * run)
+	var swing := deg_to_rad(arm_angle) * (1.0 + 1.6 * run)
+	_rotate(SPINE, Quaternion(Vector3.RIGHT, deg_to_rad(lean + 14.0 * run) - deg_to_rad(sit_lean_back) * sit) * Quaternion(Vector3.FORWARD, sway))
 	_rotate(CHEST, Quaternion(Vector3.RIGHT, breath))
 	_rotate(NECK, _look_rotation(NECK_SHARE))
 	_rotate(HEAD, _look_rotation(1.0 - NECK_SHARE) * Quaternion(Vector3.RIGHT, -breath * 0.5))
-	_rotate(LEFT_UPPER_LEG, Quaternion(Vector3.RIGHT, thigh - step * deg_to_rad(leg_angle)))
-	_rotate(RIGHT_UPPER_LEG, Quaternion(Vector3.RIGHT, thigh + step * deg_to_rad(leg_angle)))
-	_rotate(LEFT_LOWER_LEG, Quaternion(Vector3.RIGHT, knee + knee_left * deg_to_rad(knee_angle)))
-	_rotate(RIGHT_LOWER_LEG, Quaternion(Vector3.RIGHT, knee + knee_right * deg_to_rad(knee_angle)))
-	_rotate(LEFT_UPPER_ARM, Quaternion(Vector3.UP, -inward) * arm * Quaternion(Vector3.RIGHT, step * deg_to_rad(arm_angle)))
-	_rotate(RIGHT_UPPER_ARM, Quaternion(Vector3.UP, inward) * arm * Quaternion(Vector3.RIGHT, -step * deg_to_rad(arm_angle)))
+	_rotate(LEFT_UPPER_LEG, Quaternion(Vector3.RIGHT, thigh - step * legs))
+	_rotate(RIGHT_UPPER_LEG, Quaternion(Vector3.RIGHT, thigh + step * legs))
+	_rotate(LEFT_LOWER_LEG, Quaternion(Vector3.RIGHT, knee + knee_left * knees))
+	_rotate(RIGHT_LOWER_LEG, Quaternion(Vector3.RIGHT, knee + knee_right * knees))
+	_rotate(LEFT_UPPER_ARM, Quaternion(Vector3.UP, -inward) * arm * Quaternion(Vector3.RIGHT, step * swing))
+	var right_arm := Quaternion(Vector3.UP, inward) * arm * Quaternion(Vector3.RIGHT, -step * swing)
+	var raised := Quaternion(Vector3.RIGHT, -deg_to_rad(165.0)) * Quaternion(Vector3.RIGHT, sin(_time * 9.0) * 0.12 * run)
+	_rotate(RIGHT_UPPER_ARM, right_arm.slerp(raised, knife_arm))
 
 
 func _look_rotation(share: float) -> Quaternion:

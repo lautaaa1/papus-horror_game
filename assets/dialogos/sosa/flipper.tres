@@ -10,11 +10,17 @@ text = "No le digas a nadie que te lo di, eh. Y menos a Pablo."
 [sub_resource type="Resource" id="L1"]
 script = ExtResource("1_line")
 speaker = "Sosa"
-text = "Tomá, te lo ganaste: el Flipper. Abre puertas, portones, lo que quieras."
+text = "Tomá, el Flipper. Abre puertas, portones, lo que quieras. Si Pablo esconde algo, con esto lo vas a encontrar."
 next = SubResource("L0")
+
+[sub_resource type="Resource" id="L2"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Y me ganaste en la compu y en el ping pong. A mí nadie me gana dos veces, wachin. Sos de confianza."
+next = SubResource("L1")
 
 [resource]
 script = ExtResource("1_line")
 speaker = "Sosa"
-text = "Ey, {nombre}. Me ganaste en la compu y en el ping pong. A mí nadie me gana dos veces, wachin."
-next = SubResource("L1")
+text = "...¿Pablo atrás tuyo? Te creo. Yo también lo vi rondando."
+next = SubResource("L2")

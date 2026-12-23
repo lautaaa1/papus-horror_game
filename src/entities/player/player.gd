@@ -22,6 +22,9 @@ var _focus_tween: Tween = null
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var _controls_enabled: bool = true
 var _stamina: float = 5.0
+## Si se vacía la estamina, no se puede volver a correr hasta recuperar una parte.
+var _exhausted: bool = false
+const STAMINA_RECOVER: float = 0.35
 var _flashlight: SpotLight3D
 var _flashlight_sound: AudioStreamPlayer
 
@@ -57,7 +60,11 @@ func _physics_process(delta: float) -> void:
 	if _controls_enabled:
 		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction: Vector3 = (transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
-	var sprinting := _controls_enabled and not carrying and input_dir != Vector2.ZERO and Input.is_physical_key_pressed(KEY_SHIFT) and _stamina > 0.0
+	if _stamina <= 0.0:
+		_exhausted = true
+	elif _exhausted and _stamina >= stamina_max * STAMINA_RECOVER:
+		_exhausted = false
+	var sprinting := _controls_enabled and not carrying and input_dir != Vector2.ZERO and Input.is_physical_key_pressed(KEY_SHIFT) and not _exhausted
 	var stamina := clampf(_stamina + (-delta if sprinting else delta * stamina_regen), 0.0, stamina_max)
 	if not is_equal_approx(stamina, _stamina):
 		_stamina = stamina

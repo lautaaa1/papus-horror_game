@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Mauri"
+text = "Si bailaste conmigo, llevate unas. Y si me ganaste... buscá por la fábrica, te dejé otra cosa."
+
+[resource]
+script = ExtResource("1_line")
+speaker = "Mauri"
+text = "¡Luces de colores, boludo! El 264 va a parecer un casamiento JAJA."
+next = SubResource("L0")

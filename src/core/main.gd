@@ -13,6 +13,7 @@ const TRAVEL_TAG_PREFIX: String = "viaje_"
 const BED_SPAWN: StringName = &"Cama"
 const BED_SLEEP_TAG: StringName = &"cama_dormir"
 const BED_SAVE_TAG: StringName = &"cama_guardar"
+const RANURAS_SCENE: PackedScene = preload("res://src/ui/ranuras/ranuras.tscn")
 const ARRIVAL_SPAWN: StringName = &"Parada"
 const NAME_TOKEN: String = "{nombre}"
 const TASKS_ACTION: StringName = &"tareas"
@@ -33,12 +34,55 @@ const ITEMS: Dictionary = {
 	&"linterna": preload("res://src/systems/inventario/items/linterna.tres"),
 	&"flipper": preload("res://src/systems/inventario/items/flipper.tres"),
 	&"soga": preload("res://src/systems/inventario/items/soga.tres"),
+	&"cables": preload("res://src/systems/inventario/items/cables.tres"),
+	&"aceite": preload("res://src/systems/inventario/items/aceite.tres"),
+	&"precintos": preload("res://src/systems/inventario/items/precintos.tres"),
+	&"birras": preload("res://src/systems/inventario/items/birras.tres"),
+	&"fernet": preload("res://src/systems/inventario/items/fernet.tres"),
+	&"luces": preload("res://src/systems/inventario/items/luces.tres"),
+	&"hielo": preload("res://src/systems/inventario/items/hielo.tres"),
 }
+## Los juegos de cada amigo (nombre de la escena del minijuego).
+const FRIEND_GAMES: Dictionary = {
+	&"sosa": [&"minijuego_compu", &"minijuego_pingpong"],
+	&"supra": [&"minijuego_pool", &"minijuego_disparos"],
+	&"mauri": [&"minijuego_baile"],
+	&"tavo": [&"minijuego_globo"],
+	&"tomi": [&"minijuego_cronometro"],
+}
+## La trampa de cada amigo y dónde puede estar (una pista por escondite, en el mismo orden).
+const TRAPS: Dictionary = {
+	&"supra": &"cables",
+	&"sosa": &"precintos",
+	&"mauri": &"aceite",
+	&"tavo": &"soga",
+}
+const TRAP_HINTS: Dictionary = {
+	&"cables": ["Fijate cerca de donde me siento yo, papu :v", "Buscá al lado de la mesa de pool, por el piso :v", "Está al fondo, por donde están las compus :v"],
+	&"precintos": ["Al lado de mi silla, wachin. No la viste porque no mirás.", "Atrás del Golem. Nadie se mete ahí.", "Por la mesa de ping pong, tirado al costado."],
+	&"aceite": ["Está acá nomás, al lado mío, boludo JAJA.", "Fijate al lado del auto estacionado.", "Cruzá a la vereda de enfrente, por los árboles."],
+	&"soga": ["Al lado de la autobomba, adentro del cuartel.", "Fijate al lado de la camioneta.", "Afuera, por el árbol de la esquina."],
+}
+## Cuando ya te dijo todo lo de hoy, una despedida corta (no repite charlas).
+const GOODBYES: Dictionary = {
+	&"supra": "Dale, papu. Nos vemos a la noche en el Discord :v",
+	&"sosa": "Ya está, wachin. Andá, que tengo cosas que hacer.",
+	&"mauri": "Bueno, boludo, después hablamos JAJA.",
+	&"tavo": "Dale, amigooo. Cuidate.",
+}
+const FLIPPER_TALKED: StringName = &"flipper_charlado"
+const FLIPPER_TALK_TAG: StringName = &"flipper_charla"
 const TOMI_FLASHLIGHT: DialogueLine = preload("res://assets/dialogos/tomi/linterna.tres")
 const SOSA_FLIPPER: DialogueLine = preload("res://assets/dialogos/sosa/flipper.tres")
+const SOSA_PRUEBAS: DialogueLine = preload("res://assets/dialogos/sosa/pruebas.tres")
+const FLIPPER_TAG: StringName = &"dar_flipper"
+## El Flipper se pide contándole al Sosa lo del olor en la puerta de Pablo (evento del día 4).
+const FLIPPER_EVENT: StringName = &"olor_pablo"
+## Los dos juegos del Sosa hay que ganarlos entre el día 2 y el 3 (uno cada día).
+const FLIPPER_WIN_DAYS: Vector2i = Vector2i(2, 3)
 ## El Sosa te da el Flipper el día 4 si le ganaste sus dos juegos en las primeras dos noches.
 const FLIPPER_DAY: int = 4
-const FLIPPER_LAST_WIN_DAY: int = 2
+## Las victorias cuentan hasta el día en que le hablás al Sosa (las revanchas también valen).
 const FLIPPER_WINS: Array[StringName] = [&"minijuego_compu", &"minijuego_pingpong"]
 ## Antes de cada día te toca una pesadilla al azar (primero las que todavía no viste).
 const NIGHTMARES: Array[PackedScene] = [
@@ -81,6 +125,12 @@ var _minigame: Minijuego = null
 var _inventario: Array[StringName] = []
 var _victorias: Array[StringName] = []
 var _pesadillas_vistas: Array[StringName] = []
+var _noches_pesadilla: Dictionary = {}
+var _jugados: Dictionary = {}
+var _escondites: Dictionary = {}
+## Cuánto dura el grito antes de que se corte la llamada sola.
+const SCREAMER_CALL_END: float = 1.2
+const LAST_NIGHT: int = 6
 
 @onready var _level_loader: LevelLoader = $LevelLoader
 @onready var _player: Player = $Player
@@ -102,6 +152,8 @@ var _pesadillas_vistas: Array[StringName] = []
 @onready var _menu_amistad: MenuAmistad = $MenuAmistad
 @onready var _objeto_nuevo: ObjetoNuevo = $ObjetoNuevo
 @onready var _inventario_ui: Inventario = $Inventario
+var _ranuras: Ranuras
+var _ranuras_modo: Ranuras.Modo = Ranuras.Modo.GUARDAR
 
 
 func _ready() -> void:
@@ -112,7 +164,11 @@ func _ready() -> void:
 	_add_tasks_action()
 	_menu.continue_requested.connect(_on_continue_requested)
 	_menu.new_game_requested.connect(_on_new_game_requested)
-	_menu.day_requested.connect(_on_day_requested)
+	_menu.load_requested.connect(_on_load_requested)
+	_ranuras = RANURAS_SCENE.instantiate()
+	add_child(_ranuras)
+	_ranuras.slot_chosen.connect(_on_slot_chosen)
+	_ranuras.closed.connect(_on_slots_closed)
 	_creador_avatar.avatar_confirmed.connect(_on_avatar_confirmed)
 	_level_loader.level_loaded.connect(_on_level_loaded)
 	_level_loader.load_zone(start_zone)
@@ -125,7 +181,7 @@ func _start_game() -> void:
 		_play_day_card(false)
 		return
 	_play_menu_music()
-	_menu.open(_save_system.has_save(), _save_system.saved_days())
+	_menu.open(_save_system.has_save(), _save_system.has_slots())
 
 
 func _on_continue_requested() -> void:
@@ -137,22 +193,6 @@ func _on_continue_requested() -> void:
 	_menu.close()
 	_stop_menu_music()
 	_play_day_card(true)
-
-
-## Vuelve a arrancar desde el principio de un día que ya jugaste.
-func _on_day_requested(day: int) -> void:
-	var data := _save_system.load_day(day)
-	if data == null:
-		push_error("No se pudo leer el día %d." % day)
-		return
-	_load_save(data)
-	_menu.close()
-	_stop_menu_music()
-	if day == 1:
-		_level_loader.load_zone(start_zone, ARRIVAL_SPAWN)
-		_play_day_card(false)
-	else:
-		_play_day_card(true)
 
 
 func _load_save(data: SaveData) -> void:
@@ -173,6 +213,9 @@ func _load_save(data: SaveData) -> void:
 	_inventario = data.inventario.duplicate()
 	_victorias = data.victorias.duplicate()
 	_pesadillas_vistas = data.pesadillas_vistas.duplicate()
+	_noches_pesadilla = data.noches_pesadilla.duplicate()
+	_jugados = data.jugados.duplicate()
+	_escondites = data.escondites.duplicate()
 	if _cajas_entregadas >= BOXES and not &"mudanza" in _tareas_hechas:
 		_tareas_hechas.append(&"mudanza")
 
@@ -198,6 +241,10 @@ func _on_avatar_confirmed(data: AvatarData) -> void:
 	_inventario.clear()
 	_victorias.clear()
 	_pesadillas_vistas.clear()
+	_noches_pesadilla.clear()
+	_assign_nightmare_nights(1)
+	_jugados.clear()
+	_escondites.clear()
 	_save_system.clear_days()
 	_creador_avatar.close()
 	_stop_menu_music()
@@ -371,6 +418,13 @@ func _play_day_card(wake_up_in_bed: bool) -> void:
 func _save_game(day_start: bool = false) -> void:
 	if skip_menus_for_testing:
 		return
+	var data := _build_save()
+	_save_system.save_game(data)
+	if day_start:
+		_save_system.save_day(data)
+
+
+func _build_save() -> SaveData:
 	var data := SaveData.new()
 	data.avatar = avatar
 	data.dia = _day_cycle.current.numero
@@ -390,9 +444,13 @@ func _save_game(day_start: bool = false) -> void:
 	data.inventario = _inventario.duplicate()
 	data.victorias = _victorias.duplicate()
 	data.pesadillas_vistas = _pesadillas_vistas.duplicate()
-	_save_system.save_game(data)
-	if day_start:
-		_save_system.save_day(data)
+	data.noches_pesadilla = _noches_pesadilla.duplicate()
+	data.jugados = _jugados.duplicate()
+	data.escondites = _escondites.duplicate()
+	data.titulo_dia = _day_cycle.current.titulo
+	var now := Time.get_datetime_dict_from_system()
+	data.guardado_el = "%02d/%02d %02d:%02d" % [now.day, now.month, now.hour, now.minute]
+	return data
 
 
 func _on_level_loaded(level: Node3D, spawn: Transform3D) -> void:
@@ -400,6 +458,8 @@ func _on_level_loaded(level: Node3D, spawn: Transform3D) -> void:
 	_player.global_transform = spawn
 	_player.set_carrying(false)
 	_hide_absent(level)
+	_hide_idle_pablo(level)
+	_apply_por_dia(level)
 	_connect_npcs(level)
 	_connect_autos(level)
 	_connect_camas(level)
@@ -435,23 +495,61 @@ func _line_for(npc: Npc) -> DialogueLine:
 			var after := Callable()
 			if not del_dia.tarea.is_empty():
 				after = _count_task.bind(del_dia.tarea)
-			if _flipper_ready(npc):
-				after = _offer_flipper.bind(npc, after)
 			if after.is_valid():
 				_after_dialogue = after
 			return line
-	if _flipper_ready(npc):
-		_after_dialogue = _give_item_now.bind(&"flipper")
-		return SOSA_FLIPPER
 	var charlas := npc.charlas
-	if charlas != null:
-		if charlas.id in _conocidos:
-			_add_friendship(npc, FRIENDSHIP_RANDOM_TALK)
-			return charlas.random_line()
+	if charlas != null and not charlas.id in _conocidos:
 		_conocidos.append(charlas.id)
 		_add_friendship(npc, FRIENDSHIP_FIRST_TALK)
 		return charlas.primera
-	return npc.dialogue
+	if _can_ask_flipper(npc):
+		return _flipper_question()
+	var friend := StringName(String(npc.name).to_lower())
+	var hint_key := StringName(String(npc.name) + "#pista")
+	var hint := _trap_hint(friend) if not hint_key in _charlas_hoy else null
+	if hint != null:
+		_charlas_hoy.append(hint_key)
+		return hint
+	if charlas == null:
+		return npc.dialogue
+	return _day_talk(npc, friend)
+
+
+## Charlas nuevas cada día: assets/dialogos/<amigo>/dia<N>_extra<K>.tres, una por vez y sin repetir.
+## Cuando ya dijo todas las de hoy, se despide corto.
+func _day_talk(npc: Npc, friend: StringName) -> DialogueLine:
+	var key := String(npc.name)
+	var said := 0
+	for entry: StringName in _charlas_hoy:
+		if String(entry).begins_with(key + "#") and not String(entry).ends_with("#pista"):
+			said += 1
+	var path := "res://assets/dialogos/%s/dia%d_extra%d.tres" % [friend, _day_cycle.current.numero, said + 1]
+	if ResourceLoader.exists(path):
+		_charlas_hoy.append(StringName("%s#%d" % [key, said + 1]))
+		_add_friendship(npc, FRIENDSHIP_RANDOM_TALK)
+		return load(path) as DialogueLine
+	var line := DialogueLine.new()
+	line.speaker = key
+	line.text = GOODBYES.get(friend, "Nos vemos, {nombre}.")
+	return line
+
+
+## Si ya le ganaste todo y todavía no encontraste su trampa, te tira una pista de dónde está.
+func _trap_hint(friend: StringName) -> DialogueLine:
+	if not TRAPS.has(friend) or not _won_all(friend) or _level == null:
+		return null
+	var item_id: StringName = TRAPS[friend]
+	if item_id in _inventario:
+		return null
+	var hints: Array = TRAP_HINTS.get(item_id, [])
+	var spot := _hiding_spot(item_id, _level)
+	if spot >= hints.size():
+		return null
+	var line := DialogueLine.new()
+	line.speaker = String(friend).capitalize()
+	line.text = "¿Todavía no encontraste lo que te dejé? " + String(hints[spot])
+	return line
 
 
 func _count_task(task_id: StringName) -> void:
@@ -489,6 +587,7 @@ func _connect_tareas(level: Node3D) -> void:
 			mudanza.progressed.connect(_on_mudanza_progressed)
 			mudanza.restore(_cajas_entregadas, _pablo_ayudo)
 		var pending := _is_task_pending(tarea.task_id) or _is_event_pending(tarea.task_id)
+		_prepare_tarea(tarea)
 		tarea.setup(pending, _player)
 		if pending:
 			_progreso[tarea.task_id] = tarea.progress_text()
@@ -529,6 +628,7 @@ func _activate_next_task() -> void:
 		return
 	for tarea: TareaNivel in get_tree().get_nodes_in_group(TareaNivel.GROUP):
 		if _level.is_ancestor_of(tarea) and _is_task_pending(tarea.task_id):
+			_prepare_tarea(tarea)
 			tarea.setup(true, _player)
 			_progreso[tarea.task_id] = tarea.progress_text()
 
@@ -598,6 +698,8 @@ func _end_call(data: LlamadaData) -> void:
 	var line := DialogueLine.new()
 	line.speaker = NAME_TOKEN
 	line.text = data.cierre
+	if data.dormir_al_terminar:
+		_after_dialogue = _sleep
 	_dialogue_runner.start(line)
 
 
@@ -722,17 +824,29 @@ func _start_minigame(punto: PuntoMinijuego) -> void:
 
 
 func _end_minigame(amount: int, amigo_id: StringName) -> void:
-	if _minigame.won:
+	var won := _minigame.won
+	if won:
 		_victorias.append(StringName("%s@%d" % [_minigame.scene_file_path.get_file().get_basename(), _day_cycle.current.numero]))
 	_minigame.queue_free()
 	_minigame = null
 	_minijuegos_hoy.append(amigo_id)
 	_add_friendship_id(amigo_id, amount)
+	_jugados[amigo_id] = int(_jugados.get(amigo_id, 0)) + 1
 	_player.set_controls_enabled(true)
 	_traveling = false
+	if _level != null:
+		_update_recogibles(_level)
+	if won and _won_all(amigo_id) and not amigo_id in _trampas_avisadas():
+		_announce_trap(amigo_id)
 
 
 func _on_choice_made(tag: StringName) -> void:
+	if tag == FLIPPER_TAG or tag == FLIPPER_TALK_TAG:
+		if not FLIPPER_TALKED in _eventos_hechos:
+			_eventos_hechos.append(FLIPPER_TALKED)
+		if tag == FLIPPER_TAG:
+			_after_dialogue = _give_item_now.bind(&"flipper")
+		return
 	if tag == MINIGAME_YES_TAG and _pending_minigame != null:
 		_after_dialogue = _start_minigame.bind(_pending_minigame)
 		_pending_minigame = null
@@ -766,6 +880,30 @@ func _handle_line_event(evento: String) -> void:
 		_llamada.play_breathing()
 	elif evento == "screamer":
 		_llamada.screamer()
+		_end_call_after_scream()
+
+
+## Después del grito la llamada se corta sola, sin tener que hacer clic.
+func _end_call_after_scream() -> void:
+	await get_tree().create_timer(SCREAMER_CALL_END).timeout
+	if _in_call and _dialogue_runner.is_running():
+		_dialogue_runner.stop()
+
+
+## Pablo no se queda parado en su piso todos los días: solo está si hoy tiene algo que decir o una tarea lo usa.
+func _hide_idle_pablo(level: Node3D) -> void:
+	for npc: Npc in get_tree().get_nodes_in_group(Npc.GROUP):
+		if not level.is_ancestor_of(npc) or npc.name != &"Pablo" or npc.get_parent().name != &"Personajes":
+			continue
+		var keep := false
+		for del_dia: CharlaDelDia in npc.del_dia:
+			keep = keep or del_dia.dia == _day_cycle.current.numero
+		for tarea: TareaNivel in get_tree().get_nodes_in_group(TareaNivel.GROUP):
+			if level.is_ancestor_of(tarea) and &"pablo" in tarea and tarea.get(&"pablo") == npc:
+				keep = keep or _is_task_pending(tarea.task_id) or _is_event_pending(tarea.task_id)
+		if not keep:
+			npc.visible = false
+			npc.process_mode = Node.PROCESS_MODE_DISABLED
 
 
 func _hide_absent(level: Node3D) -> void:
@@ -818,9 +956,43 @@ func _sleep() -> void:
 
 func _save_from_bed() -> void:
 	_save_game()
-	var line := DialogueLine.new()
-	line.text = _bed.aviso_guardado
-	_dialogue_runner.start(line)
+	_open_slots.call_deferred(Ranuras.Modo.GUARDAR)
+
+
+func _on_load_requested() -> void:
+	_menu.close()
+	_open_slots(Ranuras.Modo.CARGAR)
+
+
+func _open_slots(modo: Ranuras.Modo) -> void:
+	_ranuras_modo = modo
+	_player.set_controls_enabled(false)
+	_ranuras.open(modo, _save_system.slots())
+
+
+func _on_slot_chosen(slot: int) -> void:
+	if _ranuras_modo == Ranuras.Modo.GUARDAR:
+		_save_system.save_slot(slot, _build_save())
+		_player.set_controls_enabled(true)
+		var line := DialogueLine.new()
+		line.text = "Partida guardada en la ranura %d." % (slot + 1)
+		_dialogue_runner.start(line)
+		return
+	var data := _save_system.load_slot(slot)
+	if data == null:
+		_on_slots_closed()
+		return
+	_load_save(data)
+	_save_system.save_game(data)
+	_stop_menu_music()
+	_play_day_card(true)
+
+
+func _on_slots_closed() -> void:
+	if _in_game:
+		_player.set_controls_enabled(true)
+	else:
+		_menu.open(_save_system.has_save(), _save_system.has_slots())
 
 
 func _travel(zone: ZoneData) -> void:
@@ -879,34 +1051,61 @@ func _arrival_gift() -> void:
 	_finish_arrival()
 
 
-func _flipper_ready(npc: Npc) -> bool:
-	if npc.name != &"Sosa" or _day_cycle.current.numero != FLIPPER_DAY or &"flipper" in _inventario:
-		return false
+## Desde el día 4, si ya pasaste por el olor en la puerta de Pablo, le podés contar al Sosa.
+func _can_ask_flipper(npc: Npc) -> bool:
+	return npc.name == &"Sosa" and _day_cycle.current.numero >= FLIPPER_DAY \
+		and FLIPPER_EVENT in _eventos_hechos and not &"flipper" in _inventario \
+		and not FLIPPER_TALKED in _eventos_hechos
+
+
+## Le ganaste los dos juegos (compu y ping pong) entre el día 2 y el 3.
+func _won_flipper_games() -> bool:
 	for game: StringName in FLIPPER_WINS:
 		var won := false
-		for day: int in range(1, FLIPPER_LAST_WIN_DAY + 1):
+		for day: int in range(FLIPPER_WIN_DAYS.x, FLIPPER_WIN_DAYS.y + 1):
 			won = won or StringName("%s@%d" % [game, day]) in _victorias
 		if not won:
 			return false
 	return true
 
 
-func _offer_flipper(npc: Npc, after: Callable) -> void:
-	if after.is_valid():
-		after.call()
-	_charla[String(npc.name)] = npc
-	_after_dialogue = _give_item_now.bind(&"flipper")
-	_dialogue_runner.start(SOSA_FLIPPER)
+func _flipper_question() -> DialogueLine:
+	var line := DialogueLine.new()
+	line.speaker = "Sosa"
+	line.text = "¿Qué onda, {nombre}? Tenés cara de haber visto un fantasma."
+	var tell := _choice("Fui a la casa de Pablo. Había un olor horrible... y Pablo apareció atrás mío.", FLIPPER_TAG if _won_flipper_games() else FLIPPER_TALK_TAG)
+	tell.next = SOSA_FLIPPER if _won_flipper_games() else SOSA_PRUEBAS
+	line.choices.append(tell)
+	line.choices.append(_choice("Nada, nada."))
+	return line
+
+
+## Cada pesadilla toca una sola noche, sorteada entre las que quedan (y no dos la misma noche).
+func _assign_nightmare_nights(from_night: int) -> void:
+	for scene: PackedScene in NIGHTMARES:
+		var key := StringName(scene.resource_path)
+		if _noches_pesadilla.has(key) or key in _pesadillas_vistas:
+			continue
+		var free: Array[int] = []
+		for night: int in range(maxi(from_night, 1), LAST_NIGHT + 1):
+			if not night in _noches_pesadilla.values():
+				free.append(night)
+		if not free.is_empty():
+			_noches_pesadilla[key] = free.pick_random()
 
 
 func _play_nightmare() -> void:
 	if NIGHTMARES.is_empty():
 		return
-	var pending := NIGHTMARES.filter(func(scene: PackedScene) -> bool: return not StringName(scene.resource_path) in _pesadillas_vistas)
-	if pending.is_empty():
-		_pesadillas_vistas.clear()
-		pending = NIGHTMARES.duplicate()
-	var scene: PackedScene = pending.pick_random()
+	var night := _day_cycle.current.numero - 1
+	_assign_nightmare_nights(night)
+	var scene: PackedScene = null
+	for candidate: PackedScene in NIGHTMARES:
+		var key := StringName(candidate.resource_path)
+		if int(_noches_pesadilla.get(key, -1)) == night and not key in _pesadillas_vistas:
+			scene = candidate
+	if scene == null:
+		return
 	_pesadillas_vistas.append(StringName(scene.resource_path))
 	_traveling = true
 	_player.set_controls_enabled(false)
@@ -950,12 +1149,113 @@ func _connect_recogibles(level: Node3D) -> void:
 	for objeto: ObjetoRecogible in get_tree().get_nodes_in_group(ObjetoRecogible.GROUP):
 		if not level.is_ancestor_of(objeto):
 			continue
-		objeto.set_available(objeto.desde_dia <= _day_cycle.current.numero and not objeto.item.id in _inventario)
 		objeto.picked.connect(_on_recogible_picked)
+	_update_recogibles(level)
+
+
+func _update_recogibles(level: Node3D) -> void:
+	for objeto: ObjetoRecogible in get_tree().get_nodes_in_group(ObjetoRecogible.GROUP):
+		if level.is_ancestor_of(objeto):
+			objeto.set_available(_recogible_available(objeto, level))
+
+
+func _recogible_available(objeto: ObjetoRecogible, level: Node3D) -> bool:
+	if objeto.desde_dia > _day_cycle.current.numero or objeto.item.id in _inventario:
+		return false
+	if objeto.requisito == 1 and not _played_with(objeto.amigo):
+		return false
+	if objeto.requisito == 2 and not _won_all(objeto.amigo):
+		return false
+	if objeto.escondite >= 0:
+		return objeto.escondite == _hiding_spot(objeto.item.id, level)
+	return true
+
+
+## Escondite de una trampa: se sortea una vez entre los lugares posibles de su zona y queda guardado.
+func _hiding_spot(item_id: StringName, level: Node3D) -> int:
+	if _escondites.has(item_id):
+		return int(_escondites[item_id])
+	var spots := 0
+	for objeto: ObjetoRecogible in get_tree().get_nodes_in_group(ObjetoRecogible.GROUP):
+		if level.is_ancestor_of(objeto) and objeto.item.id == item_id:
+			spots = maxi(spots, objeto.escondite + 1)
+	_escondites[item_id] = randi_range(0, maxi(spots - 1, 0))
+	return int(_escondites[item_id])
+
+
+func _played_with(amigo_id: StringName) -> bool:
+	if int(_jugados.get(amigo_id, 0)) > 0:
+		return true
+	for game: StringName in FRIEND_GAMES.get(amigo_id, []):
+		for win: StringName in _victorias:
+			if String(win).begins_with(String(game) + "@"):
+				return true
+	return false
+
+
+## Le ganaste todos sus juegos al menos una vez (cualquier noche).
+func _won_all(amigo_id: StringName) -> bool:
+	var games: Array = FRIEND_GAMES.get(amigo_id, [])
+	if games.is_empty():
+		return false
+	for game: StringName in games:
+		var won := false
+		for win: StringName in _victorias:
+			won = won or String(win).begins_with(String(game) + "@")
+		if not won:
+			return false
+	return true
+
+
+## Amigos cuya trampa ya se avisó (la ganaste antes de esta partida de minijuego).
+func _trampas_avisadas() -> Array[StringName]:
+	var result: Array[StringName] = []
+	for amigo_id: StringName in _escondites.get(&"avisadas", []):
+		result.append(amigo_id)
+	return result
+
+
+func _announce_trap(amigo_id: StringName) -> void:
+	var avisadas: Array = _escondites.get(&"avisadas", [])
+	avisadas.append(amigo_id)
+	_escondites[&"avisadas"] = avisadas
+	var line := DialogueLine.new()
+	line.speaker = String(amigo_id).capitalize()
+	line.text = "Me ganaste todo, wachin. Te dejé algo escondido por acá... buscalo, que para el boliche te va a servir."
+	_dialogue_runner.start(line)
 
 
 func _on_recogible_picked(objeto: ObjetoRecogible) -> void:
 	if _dialogue_runner.is_running() or objeto.item.id in _inventario:
 		return
 	objeto.set_available(false)
-	_give_item_now(objeto.item.id)
+	await _give_item_now(objeto.item.id)
+	if not objeto.tarea.is_empty():
+		_count_task(objeto.tarea)
+
+
+## Lo que la tarea necesita saber antes de arrancar (por ahora: cómo trataste a Pablo).
+func _prepare_tarea(tarea: TareaNivel) -> void:
+	var adentro := tarea as PabloAdentro
+	if adentro != null:
+		adentro.camino = _pablo_path()
+		for data: TareaData in _day_cycle.current.tareas:
+			if data.id == adentro.task_id and not data.id in _tareas_hechas:
+				adentro.ocultar_pablo()
+		if not adentro.caught.is_connected(_restart_day):
+			adentro.caught.connect(_restart_day)
+
+
+func _apply_por_dia(level: Node3D) -> void:
+	for node: VisiblePorDia in get_tree().get_nodes_in_group(VisiblePorDia.GROUP):
+		if level.is_ancestor_of(node):
+			node.apply(_day_cycle.current.numero, _pablo_path(), _tareas_hechas)
+
+
+## Si te agarran antes del boliche, el día vuelve a empezar desde la mañana.
+func _restart_day() -> void:
+	var data := _save_system.load_day(_day_cycle.current.numero)
+	if data != null:
+		_load_save(data)
+	_progreso.clear()
+	_play_day_card(true)

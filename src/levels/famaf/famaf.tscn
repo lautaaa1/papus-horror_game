@@ -16,6 +16,15 @@
 
 [ext_resource type="Resource" path="res://assets/dialogos/supra/dia5.tres" id="89_dia5_supra"]
 
+[ext_resource type="PackedScene" path="res://src/entities/items/objeto_recogible.tscn" id="88_recogible"]
+[ext_resource type="Resource" path="res://src/systems/inventario/items/cables.tres" id="75_item_cables"]
+[ext_resource type="PackedScene" path="res://src/entities/items/cables.tscn" id="74_modelo_cables"]
+
+[ext_resource type="Resource" path="res://src/systems/inventario/items/birras.tres" id="72_item_birras"]
+[ext_resource type="PackedScene" path="res://src/entities/items/birras.tscn" id="71_modelo_birras"]
+
+[ext_resource type="Resource" path="res://assets/dialogos/supra/dia6.tres" id="70_dia6_supra"]
+
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
 sky_top_color = Color(0.01, 0.012, 0.03, 1)
 sky_horizon_color = Color(0.07, 0.06, 0.09, 1)
@@ -122,6 +131,12 @@ script = ExtResource("98_charla_del_dia")
 dia = 5
 charla = ExtResource("89_dia5_supra")
 tarea = &"contar_pibes"
+
+[sub_resource type="Resource" id="Dia6_supra"]
+script = ExtResource("98_charla_del_dia")
+dia = 6
+charla = ExtResource("70_dia6_supra")
+tarea = &"ver_pibes"
 
 [node name="Famaf" type="Node3D"]
 
@@ -2335,7 +2350,7 @@ omni_range = 6
 transform = Transform3D(0.41, 0, -0.9121, 0, 1, 0, 0.9121, 0, 0.41, 9.35, 0, -5.7)
 character_texture = ExtResource("91_textura_supra")
 charlas = ExtResource("99_charlas_supra")
-del_dia = Array[ExtResource("98_charla_del_dia")]([SubResource("Dia4_supra"), SubResource("Dia5_supra")])
+del_dia = Array[ExtResource("98_charla_del_dia")]([SubResource("Dia4_supra"), SubResource("Dia5_supra"), SubResource("Dia6_supra")])
 height_m = 1.74
 body_shapes = Dictionary[StringName, float]({
 &"Baggy": 1.0
@@ -2357,3 +2372,44 @@ amigo = NodePath("../Supra")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0, -3.4)
 amigo = NodePath("../Supra")
 recorrido = PackedVector3Array(10.3, 0, -4.6, 10.6, 0, -2.8)
+
+[node name="TrampaCables" parent="." instance=ExtResource("88_recogible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, -6.6)
+item = ExtResource("75_item_cables")
+amigo = &"supra"
+requisito = 2
+escondite = 0
+
+
+[node name="Modelo" parent="TrampaCables" instance=ExtResource("74_modelo_cables")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
+
+[node name="TrampaCablesEscondite1" parent="." instance=ExtResource("88_recogible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0, 0, -2.4)
+item = ExtResource("75_item_cables")
+amigo = &"supra"
+requisito = 2
+escondite = 1
+
+[node name="Modelo" parent="TrampaCablesEscondite1" instance=ExtResource("74_modelo_cables")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0.02, 0)
+
+[node name="TrampaCablesEscondite2" parent="." instance=ExtResource("88_recogible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, -7.2)
+item = ExtResource("75_item_cables")
+amigo = &"supra"
+requisito = 2
+escondite = 2
+
+[node name="Modelo" parent="TrampaCablesEscondite2" instance=ExtResource("74_modelo_cables")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0.02, 0)
+
+[node name="FiestaBirras" parent="." instance=ExtResource("88_recogible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 0, -6.3)
+item = ExtResource("72_item_birras")
+desde_dia = 6
+amigo = &"supra"
+requisito = 1
+
+[node name="Modelo" parent="FiestaBirras" instance=ExtResource("71_modelo_birras")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)

@@ -1,0 +1,201 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_cable"]
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_luz0"]
+albedo_color = Color(1, 0.15, 0.15, 1)
+emission_enabled = true
+emission = Color(1, 0.15, 0.15, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_luz1"]
+albedo_color = Color(0.15, 1, 0.2, 1)
+emission_enabled = true
+emission = Color(0.15, 1, 0.2, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_luz2"]
+albedo_color = Color(0.2, 0.4, 1, 1)
+emission_enabled = true
+emission = Color(0.2, 0.4, 1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_luz3"]
+albedo_color = Color(1, 0.85, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.1, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_luz4"]
+albedo_color = Color(0.9, 0.2, 0.9, 1)
+emission_enabled = true
+emission = Color(0.9, 0.2, 0.9, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="CylinderMesh" id="M0"]
+material = SubResource("Mat_cable")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.02
+radial_segments = 10
+
+[sub_resource type="SphereMesh" id="M1"]
+material = SubResource("Mat_luz0")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="M2"]
+material = SubResource("Mat_luz1")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="M3"]
+material = SubResource("Mat_luz2")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="M4"]
+material = SubResource("Mat_luz3")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="M5"]
+material = SubResource("Mat_luz4")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="M6"]
+material = SubResource("Mat_luz0")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="M7"]
+material = SubResource("Mat_luz1")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="M8"]
+material = SubResource("Mat_luz2")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="M9"]
+material = SubResource("Mat_luz3")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="M10"]
+material = SubResource("Mat_luz4")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="M11"]
+material = SubResource("Mat_luz0")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="M12"]
+material = SubResource("Mat_luz1")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="M13"]
+material = SubResource("Mat_luz2")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="M14"]
+material = SubResource("Mat_luz3")
+radius = 0.022
+height = 0.044
+radial_segments = 8
+rings = 4
+
+[node name="Luces" type="Node3D"]
+
+[node name="P0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("M0")
+
+[node name="P1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.03, 0.0)
+mesh = SubResource("M1")
+
+[node name="P2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095, 0.03, 0.083)
+mesh = SubResource("M2")
+
+[node name="P3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0.03, 0.121)
+mesh = SubResource("M3")
+
+[node name="P4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.065, 0.03, 0.098)
+mesh = SubResource("M4")
+
+[node name="P5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.03, 0.03)
+mesh = SubResource("M5")
+
+[node name="P6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.099, 0.03, -0.048)
+mesh = SubResource("M6")
+
+[node name="P7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.042, 0.03, -0.097)
+mesh = SubResource("M7")
+
+[node name="P8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.032, 0.03, -0.097)
+mesh = SubResource("M8")
+
+[node name="P9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.084, 0.03, -0.05)
+mesh = SubResource("M9")
+
+[node name="P10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.092, 0.041999999999999996, 0.017)
+mesh = SubResource("M10")
+
+[node name="P11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.056, 0.041999999999999996, 0.07)
+mesh = SubResource("M11")
+
+[node name="P12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004, 0.041999999999999996, 0.086)
+mesh = SubResource("M12")
+
+[node name="P13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.057, 0.041999999999999996, 0.059)
+mesh = SubResource("M13")
+
+[node name="P14" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.078, 0.041999999999999996, 0.007)
+mesh = SubResource("M14")

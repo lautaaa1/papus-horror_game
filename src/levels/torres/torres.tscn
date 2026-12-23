@@ -29,6 +29,37 @@
 [ext_resource type="Resource" path="res://assets/dialogos/pablo/dia5_burlon.tres" id="83_pablo_burlon"]
 [ext_resource type="Resource" path="res://assets/dialogos/pablo/dia5_defensor.tres" id="82_pablo_defensor"]
 
+[ext_resource type="Script" path="res://src/systems/tasks/pablo_adentro.gd" id="81_pablo_adentro"]
+[ext_resource type="Resource" path="res://assets/dialogos/pablo/dia6_adentro_neutral.tres" id="80_adentro_neutral"]
+[ext_resource type="Resource" path="res://assets/dialogos/pablo/dia6_adentro_burlon.tres" id="79_adentro_burlon"]
+[ext_resource type="Resource" path="res://assets/dialogos/pablo/dia6_adentro_defensor.tres" id="78_adentro_defensor"]
+[ext_resource type="Resource" path="res://assets/dialogos/pablo/dia6_atrapado.tres" id="77_atrapado"]
+[ext_resource type="Resource" path="res://assets/dialogos/pablo/dia6_escapaste.tres" id="76_escapaste"]
+
+[ext_resource type="Script" path="res://src/systems/interaction/interactable.gd" id="75_interactable"]
+
+
+[sub_resource type="StandardMaterial3D" id="Mat_carton"]
+albedo_color = Color(0.5, 0.36, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_mueble"]
+albedo_color = Color(0.3, 0.2, 0.12, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_colchon"]
+albedo_color = Color(0.72, 0.7, 0.62, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="Shape_mirar_pared"]
+size = Vector3(0.5, 1.6, 3.4)
+
+[sub_resource type="BoxShape3D" id="Shape_mirar_mesa"]
+size = Vector3(1.6, 0.4, 0.9)
+
+[sub_resource type="BoxShape3D" id="Shape_salida_edificio"]
+size = Vector3(10, 3, 5)
+
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
 sky_top_color = Color(0.01, 0.012, 0.03, 1)
 sky_horizon_color = Color(0.06, 0.05, 0.07, 1)
@@ -85,6 +116,69 @@ dia = 5
 charla = ExtResource("84_pablo_neutral")
 charla_burlon = ExtResource("83_pablo_burlon")
 charla_defensor = ExtResource("82_pablo_defensor")
+
+[sub_resource type="BoxShape3D" id="Shape_obs0"]
+size = Vector3(0.60, 0.90, 0.40)
+
+[sub_resource type="BoxMesh" id="Mesh_obs0"]
+material = SubResource("Mat_carton")
+size = Vector3(0.60, 0.90, 0.40)
+
+[sub_resource type="BoxShape3D" id="Shape_obs1"]
+size = Vector3(0.45, 0.55, 0.40)
+
+[sub_resource type="BoxMesh" id="Mesh_obs1"]
+material = SubResource("Mat_mueble")
+size = Vector3(0.45, 0.55, 0.40)
+
+[sub_resource type="BoxShape3D" id="Shape_obs2"]
+size = Vector3(1.30, 1.70, 0.20)
+
+[sub_resource type="BoxMesh" id="Mesh_obs2"]
+material = SubResource("Mat_colchon")
+size = Vector3(1.30, 1.70, 0.20)
+
+[sub_resource type="BoxShape3D" id="Shape_obs3"]
+size = Vector3(0.60, 0.70, 0.40)
+
+[sub_resource type="BoxMesh" id="Mesh_obs3"]
+material = SubResource("Mat_carton")
+size = Vector3(0.60, 0.70, 0.40)
+
+[sub_resource type="BoxShape3D" id="Shape_obs4"]
+size = Vector3(0.60, 0.80, 0.40)
+
+[sub_resource type="BoxMesh" id="Mesh_obs4"]
+material = SubResource("Mat_carton")
+size = Vector3(0.60, 0.80, 0.40)
+
+[sub_resource type="BoxShape3D" id="Shape_obs5"]
+size = Vector3(0.60, 0.70, 0.40)
+
+[sub_resource type="BoxMesh" id="Mesh_obs5"]
+material = SubResource("Mat_carton")
+size = Vector3(0.60, 0.70, 0.40)
+
+[sub_resource type="BoxShape3D" id="Shape_obs6"]
+size = Vector3(0.60, 0.90, 0.40)
+
+[sub_resource type="BoxMesh" id="Mesh_obs6"]
+material = SubResource("Mat_carton")
+size = Vector3(0.60, 0.90, 0.40)
+
+[sub_resource type="BoxShape3D" id="Shape_obs7"]
+size = Vector3(0.80, 0.75, 0.60)
+
+[sub_resource type="BoxMesh" id="Mesh_obs7"]
+material = SubResource("Mat_mueble")
+size = Vector3(0.80, 0.75, 0.60)
+
+[sub_resource type="BoxShape3D" id="Shape_obs8"]
+size = Vector3(0.75, 1.10, 0.60)
+
+[sub_resource type="BoxMesh" id="Mesh_obs8"]
+material = SubResource("Mat_carton")
+size = Vector3(0.75, 1.10, 0.60)
 
 [node name="Torres" type="Node3D"]
 
@@ -216,6 +310,7 @@ del_dia = Array[ExtResource("85_charla_del_dia")]([SubResource("Dia5_pablo")])
 script = ExtResource("14_mudanza")
 pablo = NodePath("../Personajes/Pablo")
 ascensor = NodePath("../Nucleo/Ascensor")
+obstaculos = NodePath("../ObstaculosDia6")
 palier_dialogue = ExtResource("17_dialogo_palier")
 elevator_dialogue = ExtResource("18_dialogo_ascensor")
 waiting_dialogue = ExtResource("19_dialogo_espera")
@@ -334,3 +429,172 @@ monitorable = false
 
 [node name="Zona" type="CollisionShape3D" parent="PuertaPablo/Area"]
 shape = SubResource("Shape_olor")
+
+[node name="PabloAdentro" type="Node3D" parent="." node_paths=PackedStringArray("pablo", "spawn", "luces", "ascensor", "obstaculos")]
+script = ExtResource("81_pablo_adentro")
+task_id = &"escapar_depto"
+pablo = NodePath("../Personajes/Pablo")
+spawn = NodePath("Aparece")
+luces = NodePath("../DeptoJugador/Luces")
+ascensor = NodePath("../Nucleo/Ascensor")
+obstaculos = NodePath("../ObstaculosDia6")
+intro = ExtResource("80_adentro_neutral")
+intro_burlon = ExtResource("79_adentro_burlon")
+intro_defensor = ExtResource("78_adentro_defensor")
+atrapado = ExtResource("77_atrapado")
+escapaste = ExtResource("76_escapaste")
+focos_neutral = PackedVector3Array(4.300, 9.754, -2.500, 4.300, 9.754, -2.500, 4.200, 9.220, -1.000)
+textos_neutral = PackedStringArray("Arriba de la mesa hay una nota, escrita en mayúsculas.", "\"MAÑANA EN EL 264 VAS A TENER QUE ELEGIR DE QUÉ LADO ESTÁS. ELEGÍ BIEN. — P\"", "La silla está tirada. Los cajones, abiertos. Alguien revolvió todo.")
+focos_burlon = PackedVector3Array(2.140, 10.000, -3.800, 2.143, 10.050, -3.600, 2.140, 10.000, -2.100, 2.143, 10.500, -2.750, 2.140, 10.450, -2.950, 2.140, 10.000, -1.250, 2.143, 10.500, -1.050, 2.152, 11.350, -2.100)
+textos_burlon = PackedStringArray("\"8:00. SALE.\" Es mi horario. Exacto.", "Una foto mía saliendo del edificio. No me di cuenta de nada.", "\"19:30. VUELVE. CIERRA CON DOS VUELTAS.\"", "Esta es desde la plaza. Estoy sentado en el banco, con los pibes.", "\"DUERME DEL LADO IZQUIERDO.\" ¿Cómo sabe eso?", "\"23:00. APAGA LA LUZ.\"", "Esta es de anoche. Desde la ventana de mi pieza.", "\"SÉ TODO DE VOS.\"")
+focos_defensor = PackedVector3Array(2.150, 10.200, -3.530, 2.150, 10.700, -2.430, 2.150, 10.200, -1.330, 2.155, 11.400, -2.400, 5.000, 9.000, -2.400)
+textos_defensor = PackedStringArray("Fotos. Pablo y yo. No me acuerdo de haberme sacado esta.", "Pablo y yo en Racing. Yo nunca fui a Racing con él.", "En esta estoy dormido. Es mi cama.", "\"AMIGOS PARA SIEMPRE\", con marcador rojo.", "Hay pétalos rojos por todo el piso.")
+
+[node name="Aparece" type="Marker3D" parent="PabloAdentro"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 9, -0.7)
+
+[node name="Salida" type="Area3D" parent="PabloAdentro"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 15.5)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Zona" type="CollisionShape3D" parent="PabloAdentro/Salida"]
+shape = SubResource("Shape_salida_edificio")
+
+[node name="MirarPared" type="Area3D" parent="PabloAdentro"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35, 10.4, -2.3)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("75_interactable")
+prompt_text = "Mirar"
+
+[node name="Zona" type="CollisionShape3D" parent="PabloAdentro/MirarPared"]
+shape = SubResource("Shape_mirar_pared")
+
+[node name="MirarMesa" type="Area3D" parent="PabloAdentro"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 9.9, -2.6)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("75_interactable")
+prompt_text = "Mirar"
+
+[node name="Zona" type="CollisionShape3D" parent="PabloAdentro/MirarMesa"]
+shape = SubResource("Shape_mirar_mesa")
+
+[node name="PuertaNucleoCerrada" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.4, 0, -3.58)
+
+[node name="Hoja" type="CSGBox3D" parent="PuertaNucleoCerrada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+use_collision = true
+size = Vector3(1.62, 2.22, 0.08)
+material = SubResource("Mat_puerta")
+
+[node name="Picaporte" type="CSGBox3D" parent="PuertaNucleoCerrada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.05, 0.07)
+size = Vector3(0.12, 0.03, 0.04)
+material = SubResource("Mat_puerta")
+
+[node name="ObstaculosDia6" type="Node3D" parent="."]
+
+[node name="CajaPiso3a" type="StaticBody3D" parent="ObstaculosDia6"]
+transform = Transform3D(0.9976, 0, 0.0698, 0, 1, 0, -0.0698, 0, 0.9976, 0.300, 9.450, -7.680)
+collision_layer = 32
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="ObstaculosDia6/CajaPiso3a"]
+shape = SubResource("Shape_obs0")
+
+[node name="Malla" type="MeshInstance3D" parent="ObstaculosDia6/CajaPiso3a"]
+mesh = SubResource("Mesh_obs0")
+
+[node name="SillaPiso3" type="StaticBody3D" parent="ObstaculosDia6"]
+transform = Transform3D(0.9962, 0, 0.0872, 0, 1, 0, -0.0872, 0, 0.9962, -2.200, 9.275, -6.720)
+collision_layer = 32
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="ObstaculosDia6/SillaPiso3"]
+shape = SubResource("Shape_obs1")
+
+[node name="Malla" type="MeshInstance3D" parent="ObstaculosDia6/SillaPiso3"]
+mesh = SubResource("Mesh_obs1")
+
+[node name="ColchonPiso3" type="StaticBody3D" parent="ObstaculosDia6"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -4.300, 9.850, -7.780)
+collision_layer = 32
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="ObstaculosDia6/ColchonPiso3"]
+shape = SubResource("Shape_obs2")
+
+[node name="Malla" type="MeshInstance3D" parent="ObstaculosDia6/ColchonPiso3"]
+mesh = SubResource("Mesh_obs2")
+
+[node name="CajaPiso3b" type="StaticBody3D" parent="ObstaculosDia6"]
+transform = Transform3D(0.9976, 0, -0.0698, 0, 1, 0, 0.0698, 0, 0.9976, -6.700, 9.350, -6.720)
+collision_layer = 32
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="ObstaculosDia6/CajaPiso3b"]
+shape = SubResource("Shape_obs3")
+
+[node name="Malla" type="MeshInstance3D" parent="ObstaculosDia6/CajaPiso3b"]
+mesh = SubResource("Mesh_obs3")
+
+[node name="CajaPasarela3" type="StaticBody3D" parent="ObstaculosDia6"]
+transform = Transform3D(0.9986, 0, 0.0523, 0, 1, 0, -0.0523, 0, 0.9986, -10.800, 9.400, -7.680)
+collision_layer = 32
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="ObstaculosDia6/CajaPasarela3"]
+shape = SubResource("Shape_obs4")
+
+[node name="Malla" type="MeshInstance3D" parent="ObstaculosDia6/CajaPasarela3"]
+mesh = SubResource("Mesh_obs4")
+
+[node name="CajaPasarelaPB" type="StaticBody3D" parent="ObstaculosDia6"]
+transform = Transform3D(0.9986, 0, -0.0523, 0, 1, 0, 0.0523, 0, 0.9986, -10.200, 0.350, -6.720)
+collision_layer = 32
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="ObstaculosDia6/CajaPasarelaPB"]
+shape = SubResource("Shape_obs5")
+
+[node name="Malla" type="MeshInstance3D" parent="ObstaculosDia6/CajaPasarelaPB"]
+mesh = SubResource("Mesh_obs5")
+
+[node name="CajaPasilloPB" type="StaticBody3D" parent="ObstaculosDia6"]
+transform = Transform3D(0.9994, 0, 0.0349, 0, 1, 0, -0.0349, 0, 0.9994, -6.000, 0.450, -7.680)
+collision_layer = 32
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="ObstaculosDia6/CajaPasilloPB"]
+shape = SubResource("Shape_obs6")
+
+[node name="Malla" type="MeshInstance3D" parent="ObstaculosDia6/CajaPasilloPB"]
+mesh = SubResource("Mesh_obs6")
+
+[node name="MesitaHall" type="StaticBody3D" parent="ObstaculosDia6"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -3.550, 0.375, -4.500)
+collision_layer = 32
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="ObstaculosDia6/MesitaHall"]
+shape = SubResource("Shape_obs7")
+
+[node name="Malla" type="MeshInstance3D" parent="ObstaculosDia6/MesitaHall"]
+mesh = SubResource("Mesh_obs7")
+
+[node name="CajasHall" type="StaticBody3D" parent="ObstaculosDia6"]
+transform = Transform3D(0.9976, 0, 0.0698, 0, 1, 0, -0.0698, 0, 0.9976, -2.400, 0.550, -2.000)
+collision_layer = 32
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape3D" parent="ObstaculosDia6/CajasHall"]
+shape = SubResource("Shape_obs8")
+
+[node name="Malla" type="MeshInstance3D" parent="ObstaculosDia6/CajasHall"]
+mesh = SubResource("Mesh_obs8")

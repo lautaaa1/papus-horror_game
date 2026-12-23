@@ -1,0 +1,112 @@
+[gd_resource type="Resource" script_class="DialogueLine" format=3]
+
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_line.gd" id="1_line"]
+[ext_resource type="Script" path="res://src/systems/dialogue/dialogue_choice.gd" id="2_choice"]
+[sub_resource type="Resource" id="L0"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Traé lo que juntaste. Por las dudas."
+
+[sub_resource type="Resource" id="L1"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Eso. Vas a ver que no pasa nada."
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="C2"]
+script = ExtResource("2_choice")
+text = "Voy."
+next = SubResource("L1")
+
+[sub_resource type="Resource" id="L3"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Dale, es Pablo. ¿Qué te va a hacer?"
+next = SubResource("L0")
+
+[sub_resource type="Resource" id="C4"]
+script = ExtResource("2_choice")
+text = "No sé..."
+next = SubResource("L3")
+
+[sub_resource type="Resource" id="L5"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "¿Venís o no?"
+choices = Array[ExtResource("2_choice")]([SubResource("C2"), SubResource("C4")])
+
+[sub_resource type="Resource" id="L6"]
+script = ExtResource("1_line")
+speaker = "Mauri"
+text = "Hay que despejarse, boludo. Bailamos un poco y listo."
+next = SubResource("L5")
+
+[sub_resource type="Resource" id="L7"]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "Mañana es el 264. Vamos todos juntos y no te pasa nada :v"
+next = SubResource("L6")
+
+[sub_resource type="Resource" id="L8"]
+script = ExtResource("1_line")
+speaker = "Tomi"
+text = "Esta noche dormí en mi auto si querés. Lo estaciono en la plaza."
+next = SubResource("L7")
+
+[sub_resource type="Resource" id="L9"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "¿Una sorpresa? Entró a su casa, Tavo."
+next = SubResource("L8")
+
+[sub_resource type="Resource" id="L10"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Capaz te quería dar una sorpresa. Él es así, medio pegote."
+next = SubResource("L9")
+
+[sub_resource type="Resource" id="L11"]
+script = ExtResource("1_line")
+speaker = "Tavo"
+text = "Pará, pará. Dale, es Pablo."
+next = SubResource("L10")
+
+[sub_resource type="Resource" id="L12"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Te lo dije. Te lo dije mil veces."
+next = SubResource("L11")
+
+[sub_resource type="Resource" id="L13"]
+script = ExtResource("1_line")
+speaker = "Mauri"
+text = "¿QUÉ?"
+next = SubResource("L12")
+
+[sub_resource type="Resource" id="C14"]
+script = ExtResource("2_choice")
+text = "Pablo estaba adentro de mi depto."
+next = SubResource("L13")
+
+[sub_resource type="Resource" id="L15"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Mentís re mal, como siempre."
+next = SubResource("L11")
+
+[sub_resource type="Resource" id="C16"]
+script = ExtResource("2_choice")
+text = "Nada... me asusté por una boludez."
+next = SubResource("L15")
+
+[sub_resource type="Resource" id="L17"]
+script = ExtResource("1_line")
+speaker = "Sosa"
+text = "Hablá, {nombre}."
+choices = Array[ExtResource("2_choice")]([SubResource("C14"), SubResource("C16")])
+
+[resource]
+script = ExtResource("1_line")
+speaker = "Supra"
+text = "¿Qué pasó, papu? Te escucho agitado :v"
+next = SubResource("L17")

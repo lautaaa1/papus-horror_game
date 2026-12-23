@@ -2,8 +2,8 @@ class_name BosqueMapa
 extends Node3D
 ## El bosque de la pesadilla: oscuro, enorme, lleno de árboles, con lugares del grupo donde aparecen las moñadas.
 
-const SIZE: float = 360.0
-const TREES: int = 5200
+const SIZE: float = 200.0
+const TREES: int = 1800
 const TREE_GAP: float = 2.2
 const LANDMARK_CLEAR: float = 7.0
 const SPAWN_CLEAR: float = 6.0
@@ -13,22 +13,22 @@ const LEAVES: Color = Color(0.06, 0.1, 0.06)
 
 ## Lugares fijos del bosque: nombre, posición y qué se arma ahí.
 const LANDMARKS: Array[Dictionary] = [
-	{"name": "La 110 del Moya", "at": Vector2(-95, -80), "kind": &"moto"},
-	{"name": "El auto de la Celia", "at": Vector2(90, -100), "kind": &"auto"},
-	{"name": "El Golem", "at": Vector2(-120, 45), "kind": &"golem"},
-	{"name": "El banco de Racing", "at": Vector2(25, -30), "kind": &"banco"},
-	{"name": "El tanque", "at": Vector2(130, 20), "kind": &"tanque"},
-	{"name": "El contenedor", "at": Vector2(-35, 120), "kind": &"contenedor"},
-	{"name": "La carpa", "at": Vector2(60, 110), "kind": &"carpa"},
-	{"name": "El fogón", "at": Vector2(-70, -10), "kind": &"fogon"},
-	{"name": "La autobomba vieja", "at": Vector2(145, -145), "kind": &"autobomba"},
-	{"name": "El cartel de la FaMAF", "at": Vector2(-145, -145), "kind": &"cartel"},
-	{"name": "La casilla", "at": Vector2(0, 150), "kind": &"casilla"},
-	{"name": "La pared de PABLO", "at": Vector2(110, 75), "kind": &"pared"},
-	{"name": "La otra carpa", "at": Vector2(-150, 130), "kind": &"carpa"},
-	{"name": "El contenedor del fondo", "at": Vector2(150, 150), "kind": &"contenedor"},
-	{"name": "La casilla vieja", "at": Vector2(-20, -150), "kind": &"casilla"},
-	{"name": "El fogón apagado", "at": Vector2(70, 30), "kind": &"fogon"},
+	{"name": "La 110 del Moya", "at": Vector2(-52, -44), "kind": &"moto"},
+	{"name": "El auto de la Celia", "at": Vector2(50, -55), "kind": &"auto"},
+	{"name": "El Golem", "at": Vector2(-66, 25), "kind": &"golem"},
+	{"name": "El banco de Racing", "at": Vector2(14, -16), "kind": &"banco"},
+	{"name": "El tanque", "at": Vector2(72, 11), "kind": &"tanque"},
+	{"name": "El contenedor", "at": Vector2(-19, 66), "kind": &"contenedor"},
+	{"name": "La carpa", "at": Vector2(33, 61), "kind": &"carpa"},
+	{"name": "El fogón", "at": Vector2(-38, -6), "kind": &"fogon"},
+	{"name": "La autobomba vieja", "at": Vector2(80, -80), "kind": &"autobomba"},
+	{"name": "El cartel de la FaMAF", "at": Vector2(-80, -80), "kind": &"cartel"},
+	{"name": "La casilla", "at": Vector2(0, 82), "kind": &"casilla"},
+	{"name": "La pared de PABLO", "at": Vector2(61, 41), "kind": &"pared"},
+	{"name": "La otra carpa", "at": Vector2(-82, 72), "kind": &"carpa"},
+	{"name": "El contenedor del fondo", "at": Vector2(82, 82), "kind": &"contenedor"},
+	{"name": "La casilla vieja", "at": Vector2(-11, -82), "kind": &"casilla"},
+	{"name": "El fogón apagado", "at": Vector2(38, 16), "kind": &"fogon"},
 ]
 
 var spawn: Vector3 = Vector3(0, 0, 8)

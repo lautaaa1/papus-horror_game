@@ -18,6 +18,11 @@
 [ext_resource type="PackedScene" path="res://src/entities/items/soga.tscn" id="87_soga"]
 [ext_resource type="Resource" path="res://src/systems/inventario/items/soga.tres" id="86_item_soga"]
 
+[ext_resource type="Resource" path="res://src/systems/inventario/items/hielo.tres" id="72_item_hielo"]
+[ext_resource type="PackedScene" path="res://src/entities/items/hielo.tscn" id="71_modelo_hielo"]
+
+[ext_resource type="Resource" path="res://assets/dialogos/tavo/dia6.tres" id="70_dia6_tavo"]
+
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
 sky_top_color = Color(0.01, 0.012, 0.03, 1)
 sky_horizon_color = Color(0.07, 0.06, 0.09, 1)
@@ -144,6 +149,12 @@ script = ExtResource("98_charla_del_dia")
 dia = 5
 charla = ExtResource("89_dia5_tavo")
 tarea = &"contar_pibes"
+
+[sub_resource type="Resource" id="Dia6_tavo"]
+script = ExtResource("98_charla_del_dia")
+dia = 6
+charla = ExtResource("70_dia6_tavo")
+tarea = &"ver_pibes"
 
 [node name="CuartelBomberos" type="Node3D"]
 
@@ -1470,7 +1481,7 @@ omni_range = 4
 transform = Transform3D(0.8944, 0, -0.4472, 0, 1, 0, 0.4472, 0, 0.8944, 2.3, 0, -4.6)
 character_texture = ExtResource("91_textura_tavo")
 charlas = ExtResource("99_charlas_tavo")
-del_dia = Array[ExtResource("98_charla_del_dia")]([SubResource("Dia4_tavo"), SubResource("Dia5_tavo")])
+del_dia = Array[ExtResource("98_charla_del_dia")]([SubResource("Dia4_tavo"), SubResource("Dia5_tavo"), SubResource("Dia6_tavo")])
 height_m = 1.74
 body_shapes = Dictionary[StringName, float]({
 &"BaggyShort": 1.0
@@ -1483,7 +1494,40 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -2.8)
 [node name="Soga" parent="." instance=ExtResource("88_recogible")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -5.4)
 item = ExtResource("86_item_soga")
-desde_dia = 5
+amigo = &"tavo"
+requisito = 2
+escondite = 0
+
 
 [node name="Modelo" parent="Soga" instance=ExtResource("87_soga")]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0.06, 0)
+
+[node name="SogaEscondite1" parent="." instance=ExtResource("88_recogible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 0, -4.9)
+item = ExtResource("86_item_soga")
+amigo = &"tavo"
+requisito = 2
+escondite = 1
+
+[node name="Modelo" parent="SogaEscondite1" instance=ExtResource("87_soga")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0.02, 0)
+
+[node name="SogaEscondite2" parent="." instance=ExtResource("88_recogible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.0, 0, 3.6)
+item = ExtResource("86_item_soga")
+amigo = &"tavo"
+requisito = 2
+escondite = 2
+
+[node name="Modelo" parent="SogaEscondite2" instance=ExtResource("87_soga")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0.02, 0)
+
+[node name="FiestaHielo" parent="." instance=ExtResource("88_recogible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, -3.8)
+item = ExtResource("72_item_hielo")
+desde_dia = 6
+amigo = &"tavo"
+requisito = 1
+
+[node name="Modelo" parent="FiestaHielo" instance=ExtResource("71_modelo_hielo")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)

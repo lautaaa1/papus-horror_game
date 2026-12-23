@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://src/systems/inventario/item_data.gd" id="1_item"]
+[ext_resource type="PackedScene" path="res://src/entities/items/luces.tscn" id="2_modelo"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"luces"
+nombre = "Luces de colores"
+descripcion = "Una tira de luces de colores del Mauri, para el boliche."
+modelo = ExtResource("2_modelo")
+distancia = 0.8

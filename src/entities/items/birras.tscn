@@ -1,0 +1,218 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_caja"]
+albedo_color = Color(0.75, 0.15, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_botella"]
+albedo_color = Color(0.32, 0.17, 0.05, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_tapa"]
+albedo_color = Color(0.85, 0.75, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="M0"]
+material = SubResource("Mat_caja")
+size = Vector3(0.34, 0.16, 0.24)
+
+[sub_resource type="CylinderMesh" id="M1"]
+material = SubResource("Mat_botella")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.2
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M2"]
+material = SubResource("Mat_botella")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.06
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M3"]
+material = SubResource("Mat_tapa")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.012
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M4"]
+material = SubResource("Mat_botella")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.2
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M5"]
+material = SubResource("Mat_botella")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.06
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M6"]
+material = SubResource("Mat_tapa")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.012
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M7"]
+material = SubResource("Mat_botella")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.2
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M8"]
+material = SubResource("Mat_botella")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.06
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M9"]
+material = SubResource("Mat_tapa")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.012
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M10"]
+material = SubResource("Mat_botella")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.2
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M11"]
+material = SubResource("Mat_botella")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.06
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M12"]
+material = SubResource("Mat_tapa")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.012
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M13"]
+material = SubResource("Mat_botella")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.2
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M14"]
+material = SubResource("Mat_botella")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.06
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M15"]
+material = SubResource("Mat_tapa")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.012
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M16"]
+material = SubResource("Mat_botella")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.2
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M17"]
+material = SubResource("Mat_botella")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.06
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="M18"]
+material = SubResource("Mat_tapa")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.012
+radial_segments = 10
+
+[node name="Birras" type="Node3D"]
+
+[node name="P0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("M0")
+
+[node name="P1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.18, -0.055)
+mesh = SubResource("M1")
+
+[node name="P2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.31, -0.055)
+mesh = SubResource("M2")
+
+[node name="P3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.345, -0.055)
+mesh = SubResource("M3")
+
+[node name="P4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.18, 0.055)
+mesh = SubResource("M4")
+
+[node name="P5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.31, 0.055)
+mesh = SubResource("M5")
+
+[node name="P6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.345, 0.055)
+mesh = SubResource("M6")
+
+[node name="P7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.18, -0.055)
+mesh = SubResource("M7")
+
+[node name="P8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.31, -0.055)
+mesh = SubResource("M8")
+
+[node name="P9" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.345, -0.055)
+mesh = SubResource("M9")
+
+[node name="P10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.18, 0.055)
+mesh = SubResource("M10")
+
+[node name="P11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.31, 0.055)
+mesh = SubResource("M11")
+
+[node name="P12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.345, 0.055)
+mesh = SubResource("M12")
+
+[node name="P13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.18, -0.055)
+mesh = SubResource("M13")
+
+[node name="P14" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.31, -0.055)
+mesh = SubResource("M14")
+
+[node name="P15" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.345, -0.055)
+mesh = SubResource("M15")
+
+[node name="P16" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.18, 0.055)
+mesh = SubResource("M16")
+
+[node name="P17" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.31, 0.055)
+mesh = SubResource("M17")
+
+[node name="P18" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0.345, 0.055)
+mesh = SubResource("M18")

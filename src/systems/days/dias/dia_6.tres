@@ -1,10 +1,35 @@
 [gd_resource type="Resource" script_class="DayData" format=3]
 
 [ext_resource type="Script" path="res://src/systems/days/day_data.gd" id="1_day_data"]
+[ext_resource type="Resource" path="res://assets/dialogos/discord/dia6_llamada.tres" id="2_llamada"]
+[ext_resource type="Script" path="res://src/systems/tasks/tarea_data.gd" id="3_tarea"]
+[ext_resource type="Resource" path="res://assets/dialogos/discord/dia6_mensaje.tres" id="4_mensaje"]
+
+[sub_resource type="Resource" id="Tarea_juntar"]
+script = ExtResource("3_tarea")
+id = &"ver_pibes"
+texto = "Pasar por lo de los pibes antes de la fiesta (2)"
+aviso_cama = "Primero tengo que pasar a ver a los pibes."
+requeridos = 2
+
+[sub_resource type="Resource" id="Tarea_volver"]
+script = ExtResource("3_tarea")
+id = &"volver_depto"
+texto = "Volver a tu depto"
+aviso_cama = "Primero tengo que volver a casa."
+
+[sub_resource type="Resource" id="Tarea_escapar"]
+script = ExtResource("3_tarea")
+id = &"escapar_depto"
+texto = "Ver qué pasó en el living"
+aviso_cama = "No puedo quedarme acá."
 
 [resource]
 script = ExtResource("1_day_data")
 numero = 6
-titulo = "Volvés de trabajar"
+titulo = "Adentro"
 uber_habilitado = true
+llamada = ExtResource("2_llamada")
+tareas = Array[ExtResource("3_tarea")]([SubResource("Tarea_juntar"), SubResource("Tarea_volver"), SubResource("Tarea_escapar")])
+mensaje_inicio = ExtResource("4_mensaje")
 ausentes = Array[String](["Moya"])

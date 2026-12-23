@@ -7,7 +7,7 @@ const GROUP: StringName = &"camas"
 
 @export var pregunta: String = "Tu cama. ¿Qué hacés?"
 @export var opcion_dormir: String = "Dormir"
-@export var opcion_guardar: String = "Solo guardar"
+@export var opcion_guardar: String = "Guardar partida"
 @export var opcion_nada: String = "Nada"
 @export var aviso_guardado: String = "Partida guardada."
 

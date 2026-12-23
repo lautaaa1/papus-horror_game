@@ -34,6 +34,9 @@ const AMBIENT_SOUND: AudioStream = preload("res://assets/audio/sfx/pesadillas/bo
 const HEAD_SOUND: AudioStream = preload("res://assets/audio/sfx/pesadillas/cabeza_persecucion.ogg")
 const LARGO_SOUND: AudioStream = preload("res://assets/audio/sfx/pesadillas/largo.ogg")
 const SCREAM_SOUND: AudioStream = preload("res://assets/audio/sfx/pesadillas/grito_screamer.ogg")
+const STATIC_SOUND: AudioStream = preload("res://assets/audio/sfx/pesadillas/estatica_vhs.ogg")
+## Después del grito: pantalla negra con estática VHS y te despertás (no se vuelve a ver el bosque).
+const WAKE_STATIC_TIME: float = 0.9
 const BREATH_SOUND: AudioStream = preload("res://assets/audio/sfx/pablo/respiracion.ogg")
 const MOTO_SOUND: AudioStream = preload("res://assets/audio/sfx/auto_andando.ogg")
 const MOTO_SCENE: PackedScene = preload("res://src/levels/plaza_racing/props/moto_110.tscn")
@@ -55,7 +58,7 @@ void fragment() {
 	COLOR = vec4(mix(picture, vec3(n), amount * 0.75), 1.0);
 }
 """
-const HEAD_FROM: int = 5
+const HEAD_FROM: int = 3
 const EYE_HEIGHT: float = 1.6
 const WALK_SPEED: float = 3.4
 const SPRINT_SPEED: float = 5.8
@@ -67,25 +70,29 @@ const PICK_RANGE: float = 2.4
 const PICK_ANGLE_DEG: float = 30.0
 const STEP_EVERY: Vector2 = Vector2(0.55, 0.36)
 ## De la primera a la última moñada: cuánto lo podés mirar, cada cuánto aparece, a qué distancia y cuánto se queda.
-const LOOK_LIMIT: Vector2 = Vector2(3.0, 2.0)
-const LARGO_EVERY: Vector2 = Vector2(24.0, 7.0)
-const LARGO_DISTANCE: Vector2 = Vector2(34.0, 14.0)
+const LOOK_LIMIT: Vector2 = Vector2(2.0, 1.2)
+const LARGO_EVERY: Vector2 = Vector2(14.0, 5.0)
+const LARGO_DISTANCE: Vector2 = Vector2(26.0, 11.0)
 ## A veces aparece cerquita: la chance sube con las moñadas.
 const LARGO_CLOSE: Vector2 = Vector2(6.0, 11.0)
-const LARGO_CLOSE_CHANCE: Vector2 = Vector2(0.15, 0.45)
+const LARGO_CLOSE_CHANCE: Vector2 = Vector2(0.3, 0.6)
 const LARGO_STAY: Vector2 = Vector2(7.0, 11.0)
 const LARGO_NEAR: float = 20.0
-const LARGO_TOUCH: float = 2.2
+const LARGO_TOUCH: float = 3.0
+## Cuando no lo mirás, se te acerca de a poco.
+const LARGO_CREEP: Vector2 = Vector2(0.8, 2.0)
 const VIEW_ANGLE_DEG: float = 32.0
 const SIGHT_RANGE: float = 50.0
-const HEAD_SPEED: Vector2 = Vector2(6.5, 9.0)
+const HEAD_SPEED: Vector2 = Vector2(7.5, 10.5)
+## Alumbrada ya no se frena del todo: sigue a esta fracción de la velocidad.
+const HEAD_LIT_SLOW: float = 0.2
 const HEAD_CHASE: float = 18.0
-const HEAD_REST: Vector2 = Vector2(26.0, 14.0)
-const HEAD_START_DISTANCE: float = 32.0
-const HEAD_CATCH: float = 1.8
+const HEAD_REST: Vector2 = Vector2(16.0, 8.0)
+const HEAD_START_DISTANCE: float = 26.0
+const HEAD_CATCH: float = 2.4
 const HEAD_HEIGHT: float = 1.9
-const FLASH_RANGE: float = 22.0
-const FLASH_ANGLE_DEG: float = 24.0
+const FLASH_RANGE: float = 16.0
+const FLASH_ANGLE_DEG: float = 18.0
 const MOYA_FIRST: Vector2 = Vector2(40.0, 60.0)
 const MOYA_EVERY: Vector2 = Vector2(90.0, 160.0)
 const MOYA_SIDE: float = 12.0
@@ -117,6 +124,7 @@ var _moya_left: float = 0.0
 var _space: PhysicsDirectSpaceState3D
 
 var _static: ColorRect
+var _black: ColorRect
 var _note_label: Label
 var _prompt: Label
 var _stamina_bar: ProgressBar
@@ -227,7 +235,9 @@ func _update_largo(delta: float, progress: float) -> float:
 	if _sees(_largo.global_position + Vector3.UP * EntidadesBosque.LARGO_HEIGHT * 0.85):
 		_look += delta
 	else:
-		_look = maxf(_look - delta * 0.7, 0.0)
+		_look = maxf(_look - delta * 0.5, 0.0)
+		var flat := Vector3(to_player.x, 0, to_player.z)
+		_largo.global_position += flat.normalized() * minf(lerpf(LARGO_CREEP.x, LARGO_CREEP.y, progress) * delta, flat.length())
 	var limit := lerpf(LOOK_LIMIT.x, LOOK_LIMIT.y, progress)
 	var distance := Vector2(to_player.x, to_player.z).length()
 	var danger := maxf(_look / limit, clampf(1.0 - distance / LARGO_NEAR, 0.0, 1.0) * 0.8)
@@ -263,10 +273,10 @@ func _update_head(delta: float, progress: float) -> void:
 	var to_player := target - _big_head.global_position
 	_big_head.rotation.y = atan2(to_player.x, to_player.z)
 	_head_sound.volume_db = lerpf(-24.0, 4.0, clampf(1.0 - to_player.length() / (HEAD_START_DISTANCE * 1.2), 0.0, 1.0))
+	var step := lerpf(HEAD_SPEED.x, HEAD_SPEED.y, progress) * delta
 	if _lit(_big_head.global_position):
 		_big_head.position += Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * 0.02
-		return
-	var step := lerpf(HEAD_SPEED.x, HEAD_SPEED.y, progress) * delta
+		step *= HEAD_LIT_SLOW
 	_big_head.global_position += to_player.normalized() * minf(step, to_player.length())
 	if to_player.length() < HEAD_CATCH:
 		_die(&"cabeza")
@@ -403,8 +413,13 @@ func _die(cause: StringName) -> void:
 		await get_tree().create_timer(wait).timeout
 		elapsed += wait
 	_scare.visible = false
+	_black.visible = true
+	_set_static(1.0)
+	play_sound(STATIC_SOUND, 0.0)
+	await get_tree().create_timer(WAKE_STATIC_TIME).timeout
 	_set_static(0.0)
-	end_game(0, "Te despertás de golpe, transpirado. Fue una pesadilla... ¿no?")
+	_ended = true
+	finished.emit(0)
 
 
 func _set_static(amount: float) -> void:
@@ -500,6 +515,13 @@ func _build_hud(overlay: Control) -> void:
 	_static.visible = false
 	overlay.add_child(_static)
 	overlay.move_child(_static, 0)
+	_black = ColorRect.new()
+	_black.color = Color.BLACK
+	_black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_black.visible = false
+	overlay.add_child(_black)
+	overlay.move_child(_black, 0)
 	_note_label = Label.new()
 	_note_label.set_anchors_preset(Control.PRESET_CENTER)
 	_note_label.grow_horizontal = Control.GROW_DIRECTION_BOTH

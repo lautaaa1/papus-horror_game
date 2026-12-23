@@ -30,6 +30,10 @@
 [ext_resource type="PackedScene" path="res://src/levels/plaza_racing/props/moto_110.tscn" id="111_moto"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/moya.png" id="16_textura_moya"]
 
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/auto_andando.ogg" id="120_moto_sonido"]
+
+[ext_resource type="Resource" path="res://assets/dialogos/pablo/dia3_racing_moya.tres" id="121_dialogo_moya"]
+
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_noche"]
 sky_top_color = Color(0.01, 0.012, 0.03, 1)
 sky_horizon_color = Color(0.07, 0.06, 0.09, 1)
@@ -545,14 +549,20 @@ monitorable = false
 [node name="Zona" type="CollisionShape3D" parent="Juntada/Acercarse"]
 shape = SubResource("Shape_juntada")
 
-[node name="JuntadaRacing" type="Node3D" parent="." node_paths=PackedStringArray("moya_original", "extras")]
+[node name="JuntadaRacing" type="Node3D" parent="." node_paths=PackedStringArray("moya_original", "extras", "se_va_en_moto", "moto", "se_va_caminando", "hasta")]
 script = ExtResource("100_juntada")
 task_id = &"racing"
 dialogue = ExtResource("110_dialogo_racing")
 moya_original = NodePath("../Moya")
-end_line = "El Moya se va solo en la 110. Un rato después, Pablo también se va..."
+end_line = "Te quedás un rato más con los pibes. Se hace de noche..."
 moya_vuelve = false
 extras = [NodePath("Moto110")]
+se_va_en_moto = NodePath("Grupo/Moya")
+moto = NodePath("Moto110")
+se_va_caminando = NodePath("Grupo/Pablo")
+hasta = NodePath("PabloSeVa")
+dialogo_entre = ExtResource("121_dialogo_moya")
+moto_sound = ExtResource("120_moto_sonido")
 
 [node name="Grupo" type="Node3D" parent="JuntadaRacing"]
 
@@ -618,3 +628,6 @@ shape = SubResource("Shape_juntada")
 
 [node name="Moto110" parent="JuntadaRacing" instance=ExtResource("111_moto")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16.8, 0, -2.3)
+
+[node name="PabloSeVa" type="Marker3D" parent="JuntadaRacing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 4)

@@ -14,3 +14,5 @@ extends Resource
 @export var dialogo_si_avisaste: DialogueLine
 ## Gente que se une en el medio de la llamada (con el evento "entra:Nombre" en una línea).
 @export var se_unen: Array[ParticipanteLlamada] = []
+## Al cortar, te dormís ahí nomás (sin ir a la cama), por ejemplo cuando no podés volver a tu depto.
+@export var dormir_al_terminar: bool = false

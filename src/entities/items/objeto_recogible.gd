@@ -9,6 +9,14 @@ const GROUP: StringName = &"recogibles"
 
 @export var item: ItemData
 @export_range(1, 7) var desde_dia: int = 1
+## Si no está vacía, agarrarlo suma 1 a esa tarea del día.
+@export var tarea: StringName
+## De qué amigo es (sosa, supra, mauri, tavo): decide si aparece según cómo jugaste con él.
+@export var amigo: StringName
+## Siempre / solo si jugaste al menos un juego con el amigo / solo si le ganaste todos sus juegos.
+@export_enum("Siempre", "Jugaste con el amigo", "Le ganaste todo") var requisito: int = 0
+## -1: está siempre en este lugar. 0, 1, 2...: uno de los escondites posibles; main elige uno solo al azar.
+@export var escondite: int = -1
 
 @onready var _interactable: Interactable = $Interactable
 
