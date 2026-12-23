@@ -23,6 +23,24 @@
 [ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/gorra.tscn" id="27_gorra"]
 [ext_resource type="Texture2D" path="res://assets/textures/personajes/accesorios/gorra_gap.png" id="28_tex_gorra_gap"]
 [ext_resource type="PackedScene" path="res://src/entities/npc/accesorios/peluca_rulos.tscn" id="29_peluca"]
+[ext_resource type="Script" path="res://src/systems/dialogue/charla_del_dia.gd" id="30_charla_dia"]
+[ext_resource type="Resource" path="res://assets/dialogos/supra/dia7.tres" id="31_supra7"]
+[ext_resource type="Resource" path="res://assets/dialogos/sosa/dia7.tres" id="32_sosa7"]
+[ext_resource type="Resource" path="res://assets/dialogos/mauri/dia7.tres" id="33_mauri7"]
+[ext_resource type="Resource" path="res://assets/dialogos/tavo/dia7.tres" id="34_tavo7"]
+[ext_resource type="Texture2D" path="res://assets/textures/personajes/pablo.png" id="35_tex_pablo"]
+[ext_resource type="Script" path="res://src/systems/tasks/pablo_boliche.gd" id="36_pablo_boliche"]
+[ext_resource type="Resource" path="res://assets/dialogos/pablo/dia7_boliche_neutral.tres" id="37_pb_neutral"]
+[ext_resource type="Resource" path="res://assets/dialogos/pablo/dia7_boliche_burlon.tres" id="38_pb_burlon"]
+[ext_resource type="Resource" path="res://assets/dialogos/pablo/dia7_boliche_defensor.tres" id="39_pb_defensor"]
+[ext_resource type="Script" path="res://src/levels/boliche_264/bailarin_npc.gd" id="40_bailarin"]
+[ext_resource type="PackedScene" path="res://src/minijuegos/baile/parlante.tscn" id="41_parlante"]
+[ext_resource type="PackedScene" path="res://src/minijuegos/baile/minijuego_baile_corto.tscn" id="42_baile_corto"]
+[ext_resource type="Resource" path="res://assets/dialogos/mauri/baile_264_intro.tres" id="43_baile_intro"]
+[ext_resource type="Resource" path="res://assets/dialogos/mauri/baile_264_ya.tres" id="44_baile_ya"]
+[ext_resource type="Script" path="res://src/systems/tasks/aparicion_pablo.gd" id="45_aparicion"]
+[ext_resource type="Script" path="res://src/systems/tasks/apagon.gd" id="46_apagon"]
+[ext_resource type="Script" path="res://src/systems/tasks/busqueda.gd" id="47_busqueda"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
 sky_top_color = Color(0.02, 0.025, 0.05, 1)
@@ -316,6 +334,222 @@ size = Vector3(0.12, 2.6, 3)
 [sub_resource type="BoxMesh" id="Mesh_porton"]
 material = SubResource("Mat_reja")
 size = Vector3(0.08, 2.6, 3)
+
+[sub_resource type="Resource" id="Dia7_supra"]
+script = ExtResource("30_charla_dia")
+dia = 7
+charla = ExtResource("31_supra7")
+tarea = &"hablar_supra"
+
+[sub_resource type="Resource" id="Dia7_sosa"]
+script = ExtResource("30_charla_dia")
+dia = 7
+charla = ExtResource("32_sosa7")
+tarea = &"hablar_sosa"
+
+[sub_resource type="Resource" id="Dia7_mauri"]
+script = ExtResource("30_charla_dia")
+dia = 7
+charla = ExtResource("33_mauri7")
+tarea = &"hablar_mauri"
+
+[sub_resource type="Resource" id="Dia7_tavo"]
+script = ExtResource("30_charla_dia")
+dia = 7
+charla = ExtResource("34_tavo7")
+tarea = &"hablar_tavo"
+
+[sub_resource type="BoxShape3D" id="Shape_hablar_pablo"]
+size = Vector3(3.2, 2, 3.2)
+
+[sub_resource type="BoxShape3D" id="Shape_ap_barra"]
+size = Vector3(3, 2, 6)
+
+[sub_resource type="BoxShape3D" id="Shape_ap_bano"]
+size = Vector3(1.6, 2, 1.2)
+
+[sub_resource type="BoxShape3D" id="Shape_ap_pista"]
+size = Vector3(5, 2, 3)
+
+[sub_resource type="StandardMaterial3D" id="Mat_emergencia"]
+albedo_color = Color(1, 0.95, 0.85, 1)
+emission_enabled = true
+emission = Color(1, 0.95, 0.85, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="BoxShape3D" id="Shape_bano"]
+size = Vector3(6, 2, 4.6)
+
+[sub_resource type="StandardMaterial3D" id="Mat_sillon"]
+albedo_color = Color(0.32, 0.07, 0.07, 1)
+roughness = 0.50
+
+[sub_resource type="StandardMaterial3D" id="Mat_mesa"]
+albedo_color = Color(0.20, 0.13, 0.08, 1)
+roughness = 0.80
+
+[sub_resource type="StandardMaterial3D" id="Mat_heladera"]
+albedo_color = Color(0.75, 0.76, 0.74, 1)
+roughness = 0.30
+
+[sub_resource type="StandardMaterial3D" id="Mat_caja"]
+albedo_color = Color(0.45, 0.33, 0.20, 1)
+roughness = 1.00
+
+[sub_resource type="StandardMaterial3D" id="Mat_parlante"]
+albedo_color = Color(0.04, 0.04, 0.04, 1)
+roughness = 0.60
+
+[sub_resource type="StandardMaterial3D" id="Mat_barril"]
+albedo_color = Color(0.15, 0.22, 0.35, 1)
+roughness = 0.40
+
+[sub_resource type="BoxShape3D" id="Shape_mueble_0"]
+size = Vector3(0.900, 0.850, 1.900)
+
+[sub_resource type="BoxShape3D" id="Shape_mueble_1"]
+size = Vector3(0.850, 1.250, 0.850)
+
+[sub_resource type="BoxShape3D" id="Shape_mueble_2"]
+size = Vector3(0.850, 1.250, 0.820)
+
+[sub_resource type="BoxShape3D" id="Shape_mueble_3"]
+size = Vector3(0.750, 0.800, 1.700)
+
+[sub_resource type="BoxShape3D" id="Shape_mueble_4"]
+size = Vector3(0.750, 1.350, 0.750)
+
+[sub_resource type="BoxShape3D" id="Shape_mueble_5"]
+size = Vector3(0.750, 1.000, 0.750)
+
+[sub_resource type="BoxShape3D" id="Shape_mueble_6"]
+size = Vector3(0.850, 0.780, 1.300)
+
+[sub_resource type="BoxShape3D" id="Shape_mueble_7"]
+size = Vector3(0.850, 1.250, 1.420)
+
+[sub_resource type="BoxShape3D" id="Shape_mueble_8"]
+size = Vector3(0.850, 1.250, 1.570)
+
+[sub_resource type="BoxShape3D" id="Shape_mueble_9"]
+size = Vector3(0.850, 1.250, 0.480)
+
+[sub_resource type="BoxShape3D" id="Shape_mueble_10"]
+size = Vector3(0.850, 1.250, 0.350)
+
+[sub_resource type="BoxShape3D" id="Shape_mueble_11"]
+size = Vector3(0.850, 1.250, 0.690)
+
+[sub_resource type="BoxShape3D" id="Shape_mueble_12"]
+size = Vector3(1.900, 0.850, 0.900)
+
+[sub_resource type="BoxShape3D" id="Shape_mueble_13"]
+size = Vector3(1.700, 0.800, 0.750)
+
+[sub_resource type="BoxShape3D" id="Shape_mueble_14"]
+size = Vector3(1.300, 0.780, 0.850)
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_0"]
+size = Vector3(0.900, 0.450, 1.900)
+material = SubResource("Mat_sillon")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_1"]
+size = Vector3(0.315, 0.450, 1.900)
+material = SubResource("Mat_sillon")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_2"]
+size = Vector3(0.850, 0.620, 0.850)
+material = SubResource("Mat_caja")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_3"]
+size = Vector3(0.722, 0.600, 0.722)
+material = SubResource("Mat_caja")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_4"]
+size = Vector3(0.850, 0.620, 0.820)
+material = SubResource("Mat_caja")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_5"]
+size = Vector3(0.722, 0.600, 0.697)
+material = SubResource("Mat_caja")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_6"]
+size = Vector3(0.750, 0.800, 1.700)
+material = SubResource("Mat_heladera")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_7"]
+size = Vector3(0.750, 1.350, 0.750)
+material = SubResource("Mat_parlante")
+
+[sub_resource type="CylinderMesh" id="Mesh_mueble_8"]
+top_radius = 0.36
+bottom_radius = 0.36
+height = 1.00
+material = SubResource("Mat_barril")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_9"]
+size = Vector3(0.850, 0.060, 1.300)
+material = SubResource("Mat_mesa")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_10"]
+size = Vector3(0.060, 0.720, 0.060)
+material = SubResource("Mat_mesa")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_11"]
+size = Vector3(0.850, 0.620, 1.420)
+material = SubResource("Mat_caja")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_12"]
+size = Vector3(0.722, 0.600, 1.207)
+material = SubResource("Mat_caja")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_13"]
+size = Vector3(0.850, 0.620, 1.570)
+material = SubResource("Mat_caja")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_14"]
+size = Vector3(0.722, 0.600, 1.335)
+material = SubResource("Mat_caja")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_15"]
+size = Vector3(0.850, 0.620, 0.480)
+material = SubResource("Mat_caja")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_16"]
+size = Vector3(0.722, 0.600, 0.408)
+material = SubResource("Mat_caja")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_17"]
+size = Vector3(0.850, 0.620, 0.350)
+material = SubResource("Mat_caja")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_18"]
+size = Vector3(0.722, 0.600, 0.297)
+material = SubResource("Mat_caja")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_19"]
+size = Vector3(0.850, 0.620, 0.690)
+material = SubResource("Mat_caja")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_20"]
+size = Vector3(0.722, 0.600, 0.586)
+material = SubResource("Mat_caja")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_21"]
+size = Vector3(1.900, 0.450, 0.900)
+material = SubResource("Mat_sillon")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_22"]
+size = Vector3(1.900, 0.450, 0.315)
+material = SubResource("Mat_sillon")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_23"]
+size = Vector3(1.700, 0.800, 0.750)
+material = SubResource("Mat_heladera")
+
+[sub_resource type="BoxMesh" id="Mesh_mueble_24"]
+size = Vector3(1.300, 0.060, 0.850)
+material = SubResource("Mat_mesa")
 
 [node name="Boliche264" type="Node3D"]
 
@@ -1345,15 +1579,16 @@ light_energy = 0.90
 omni_range = 4.00
 shadow_enabled = true
 
-[node name="Multitud" type="Node3D" parent="."]
+[node name="Multitud" type="Node3D" parent="." node_paths=PackedStringArray("ruta")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 5.600, 0.000, 0.000)
 script = ExtResource("1_multitud")
 cantidad = 72
 area = Vector2(10.6, 14.6)
-huecos = Array[Vector4]([Vector4(0, 0, 0, 1.9), Vector4(-0.1, 0, -0.9, 1.2), Vector4(5.8, 0, -3, 1.6)])
+huecos = Array[Vector4]([Vector4(0, 0, 0, 1.9), Vector4(-0.1, 0, -0.9, 1.2), Vector4(5.8, 0, -3, 1.6), Vector4(-1.7, 0, 1.4, 1.0), Vector4(-2.3, 0, 2.5, 0.9), Vector4(-5.3, 0, 6.6, 1.0), Vector4(4.9, 0, -5.8, 1.6), Vector4(3.9, 0, 4.5, 0.8)])
 mirar_a = Vector3(0, 0, 0)
+ruta = [NodePath("../Huida/Arco"), NodePath("../Huida/Puerta"), NodePath("../Huida/Afuera")]
 
-[node name="GenteBarra" type="Node3D" parent="."]
+[node name="GenteBarra" type="Node3D" parent="." node_paths=PackedStringArray("ruta")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -6.000, 0.000, 2.500)
 script = ExtResource("1_multitud")
 cantidad = 12
@@ -1361,6 +1596,7 @@ area = Vector2(4.0, 8.0)
 energia = 0.3
 semilla = 77
 mirar_a = Vector3(-3.6, 0, 0)
+ruta = [NodePath("../Huida/Salon"), NodePath("../Huida/Puerta"), NodePath("../Huida/Afuera")]
 
 [node name="DJ" parent="." instance=ExtResource("5_avatar")]
 transform = Transform3D(-1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, -1.0000, 5.500, 0.000, -0.850)
@@ -1369,7 +1605,7 @@ transform = Transform3D(-1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000
 script = ExtResource("6_dj")
 dj = NodePath("../DJ")
 
-[node name="Musica" type="AudioStreamPlayer3D" parent="."]
+[node name="Musica" type="AudioStreamPlayer3D" parent="." groups=["musica_boliche"]]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 5.500, 2.000, 0.000)
 stream = ExtResource("4_musica")
 volume_db = 9.0
@@ -1377,7 +1613,7 @@ unit_size = 18.0
 max_distance = 60.0
 autoplay = true
 
-[node name="MusicaBarra" type="AudioStreamPlayer3D" parent="."]
+[node name="MusicaBarra" type="AudioStreamPlayer3D" parent="." groups=["musica_boliche"]]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -6.000, 2.000, 2.000)
 stream = ExtResource("4_musica")
 volume_db = -4.0
@@ -1439,13 +1675,14 @@ use_collision = true
 size = Vector3(24.600, 5.000, 11.000)
 material = SubResource("Mat_revoque")
 
-[node name="Previa" type="Node3D" parent="." node_paths=PackedStringArray("grupo", "entrada", "puertas_cerradas", "puertas_abiertas")]
+[node name="Previa" type="Node3D" parent="." node_paths=PackedStringArray("grupo", "entrada", "puertas_cerradas", "puertas_abiertas", "grupo_adentro")]
 script = ExtResource("21_previa")
 task_id = &"previa"
 grupo = NodePath("Grupo")
 entrada = NodePath("../Spawns/Entrada")
 puertas_cerradas = [NodePath("../PuertaCalleCerrada"), NodePath("../PortonCerrado")]
 puertas_abiertas = [NodePath("../PuertaCalleAbierta"), NodePath("../RejaPortonAbierta")]
+grupo_adentro = NodePath("../Noche")
 
 [node name="Grupo" type="Node3D" parent="Previa"]
 
@@ -1528,3 +1765,837 @@ shape = SubResource("Shape_porton")
 
 [node name="Malla" type="MeshInstance3D" parent="PortonCerrado"]
 mesh = SubResource("Mesh_porton")
+
+[node name="Noche" type="Node3D" parent="."]
+
+[node name="Supra" parent="Noche" instance=ExtResource("20_npc")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, -8.55, 0, 1.20)
+character_texture = ExtResource("22_tex_supra")
+height_m = 1.74
+body_shapes = Dictionary[StringName, float]({
+&"Baggy": 1.0
+})
+del_dia = Array[ExtResource("30_charla_dia")]([SubResource("Dia7_supra")])
+
+[node name="Cabeza" type="BoneAttachment3D" parent="Noche/Supra"]
+bone_name = "Head"
+use_external_skeleton = true
+external_skeleton = NodePath("../Modelo/Esqueleto/Skeleton3D")
+
+[node name="Gorra" parent="Noche/Supra/Cabeza" instance=ExtResource("27_gorra")]
+cap_texture = ExtResource("28_tex_gorra_gap")
+
+[node name="Sosa" parent="Noche" instance=ExtResource("20_npc")]
+transform = Transform3D(-0.7660, 0, 0.6429, 0, 1, 0, -0.6429, 0, -0.7660, 0.30, 0, 6.60)
+character_texture = ExtResource("23_tex_sosa")
+height_m = 1.71
+del_dia = Array[ExtResource("30_charla_dia")]([SubResource("Dia7_sosa")])
+
+[node name="Mauri" parent="Noche" instance=ExtResource("20_npc")]
+transform = Transform3D(-0.6585, 0, 0.7526, 0, 1, 0, -0.7526, 0, -0.6585, 3.90, 0, 1.40)
+character_texture = ExtResource("24_tex_mauri")
+height_m = 1.65
+del_dia = Array[ExtResource("30_charla_dia")]([SubResource("Dia7_mauri")])
+
+[node name="Cabeza" type="BoneAttachment3D" parent="Noche/Mauri"]
+bone_name = "Head"
+use_external_skeleton = true
+external_skeleton = NodePath("../Modelo/Esqueleto/Skeleton3D")
+
+[node name="PelucaRulos" parent="Noche/Mauri/Cabeza" instance=ExtResource("29_peluca")]
+
+[node name="Tavo" parent="Noche" instance=ExtResource("20_npc")]
+transform = Transform3D(0.6961, 0, -0.7179, 0, 1, 0, 0.7179, 0, 0.6961, 10.30, 0, -6.20)
+character_texture = ExtResource("25_tex_tavo")
+height_m = 1.74
+body_shapes = Dictionary[StringName, float]({
+&"BaggyShort": 1.0
+})
+del_dia = Array[ExtResource("30_charla_dia")]([SubResource("Dia7_tavo")])
+
+[node name="Pablo" parent="Noche" instance=ExtResource("20_npc")]
+transform = Transform3D(0.5241, 0, -0.8517, 0, 1, 0, 0.8517, 0, 0.5241, 10.90, 0, -5.40)
+character_texture = ExtResource("35_tex_pablo")
+height_m = 1.6
+
+[node name="BaileMauri" type="Node" parent="Noche" node_paths=PackedStringArray("npcs")]
+script = ExtResource("40_bailarin")
+npcs = [NodePath("../Mauri"), NodePath("../Supra"), NodePath("../Tavo")]
+
+[node name="PuntoBaile" parent="Noche" node_paths=PackedStringArray("amigo") instance=ExtResource("41_parlante")]
+transform = Transform3D(-0.7359, 0, 0.6771, 0, 1, 0, -0.6771, 0, -0.7359, 3.20, 0, 2.50)
+minijuego = ExtResource("42_baile_corto")
+intro = ExtResource("43_baile_intro")
+ya_jugaste = ExtResource("44_baile_ya")
+amigo = NodePath("../Mauri")
+
+[node name="PabloBoliche" type="Node3D" parent="." node_paths=PackedStringArray("pablo", "apariciones", "se_va")]
+script = ExtResource("36_pablo_boliche")
+task_id = &"pablo_boliche"
+pablo = NodePath("../Noche/Pablo")
+apariciones = [NodePath("ConTavo")]
+charla = ExtResource("37_pb_neutral")
+charla_burlon = ExtResource("38_pb_burlon")
+charla_defensor = ExtResource("39_pb_defensor")
+se_va = NodePath("SeVa")
+
+[node name="Pista" type="Marker3D" parent="PabloBoliche"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 4.5)
+
+[node name="Barra" type="Marker3D" parent="PabloBoliche"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.9, 0, 5.0)
+
+[node name="PuertaBano" type="Marker3D" parent="PabloBoliche"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.4, 0, -3.9)
+
+[node name="ConTavo" type="Marker3D" parent="PabloBoliche"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 0, -5.4)
+
+[node name="SeVa" type="Marker3D" parent="PabloBoliche"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, -4.0)
+
+[node name="HablarConPablo" type="Area3D" parent="PabloBoliche"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0, 1, -4.6)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Zona" type="CollisionShape3D" parent="PabloBoliche/HablarConPablo"]
+shape = SubResource("Shape_hablar_pablo")
+
+[node name="AparicionBarra" type="Node3D" parent="." node_paths=PackedStringArray("pablo", "lugar")]
+script = ExtResource("45_aparicion")
+task_id = &"pablo_barra"
+pablo = NodePath("../Noche/Pablo")
+lugar = NodePath("../PabloBoliche/Barra")
+
+[node name="Area" type="Area3D" parent="AparicionBarra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.60, 1, 2.50)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Zona" type="CollisionShape3D" parent="AparicionBarra/Area"]
+shape = SubResource("Shape_ap_barra")
+
+[node name="AparicionBano" type="Node3D" parent="." node_paths=PackedStringArray("pablo", "lugar")]
+script = ExtResource("45_aparicion")
+task_id = &"pablo_bano"
+pablo = NodePath("../Noche/Pablo")
+lugar = NodePath("../PabloBoliche/PuertaBano")
+
+[node name="Area" type="Area3D" parent="AparicionBano"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.20, 1, -3.90)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Zona" type="CollisionShape3D" parent="AparicionBano/Area"]
+shape = SubResource("Shape_ap_bano")
+
+[node name="AparicionPista" type="Node3D" parent="." node_paths=PackedStringArray("pablo", "lugar")]
+script = ExtResource("45_aparicion")
+task_id = &"pablo_pista"
+pablo = NodePath("../Noche/Pablo")
+lugar = NodePath("../PabloBoliche/Pista")
+
+[node name="Area" type="Area3D" parent="AparicionPista"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.50, 1, 3.60)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Zona" type="CollisionShape3D" parent="AparicionPista/Area"]
+shape = SubResource("Shape_ap_pista")
+
+[node name="Huida" type="Node3D" parent="."]
+
+[node name="Arco" type="Marker3D" parent="Huida"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -1.000, 0.000, 0.000)
+
+[node name="Salon" type="Marker3D" parent="Huida"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -5.000, 0.000, 4.200)
+
+[node name="Puerta" type="Marker3D" parent="Huida"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -4.000, 0.000, 7.300)
+
+[node name="Afuera" type="Marker3D" parent="Huida"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -4.000, 0.000, 9.600)
+
+[node name="Emergencia" type="Node3D" parent="."]
+visible = false
+
+[node name="LuzPista" type="OmniLight3D" parent="Emergencia"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 8.000, 3.300, -7.500)
+light_color = Color(1, 0.92, 0.8, 1)
+light_energy = 1.1
+omni_range = 11.0
+shadow_enabled = true
+
+[node name="LamparaPista" type="CSGBox3D" parent="Emergencia"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 8.000, 3.500, -7.900)
+size = Vector3(0.6, 0.15, 0.12)
+material = SubResource("Mat_emergencia")
+
+[node name="LuzSalon" type="OmniLight3D" parent="Emergencia"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -6.000, 3.400, 2.000)
+light_color = Color(0.9, 0.12, 0.08, 1)
+light_energy = 0.7
+omni_range = 9.0
+shadow_enabled = true
+
+[node name="Apagon" type="Node3D" parent="." node_paths=PackedStringArray("entorno", "luces_boliche", "apagar", "salidas", "gente", "bailarines", "ocultar", "desactivar", "puerta_cerrada", "puerta_abierta", "emergencia", "amigos", "lugares_amigos", "lugar_jugador")]
+script = ExtResource("46_apagon")
+task_id = &"apagon"
+entorno = NodePath("../WorldEnvironment")
+luces_boliche = NodePath("../Luces")
+apagar = [NodePath("../Barra/LuzBarra"), NodePath("../Barra/TiraLed"), NodePath("../Banos/LuzBano"), NodePath("../Bombita"), NodePath("../Bombita2"), NodePath("../Bombita3"), NodePath("../LuzBombita"), NodePath("../LuzBombita2"), NodePath("../LuzBombita3"), NodePath("../LedTecho"), NodePath("../LedTecho2"), NodePath("../LedTecho3"), NodePath("../LedTecho4"), NodePath("../LedTecho5"), NodePath("../LedTecho6"), NodePath("../LedTecho7"), NodePath("../LedTecho8"), NodePath("../LedTecho9"), NodePath("../LedTecho10"), NodePath("../LedTecho11"), NodePath("../LedTecho12"), NodePath("../LedTecho13"), NodePath("../LedTecho14"), NodePath("../LedTecho15"), NodePath("../LedTecho16"), NodePath("../LedTecho17"), NodePath("../LedTecho18")]
+salidas = [NodePath("../Pista/LuzSalida"), NodePath("../Pista/LuzSalidaCalle")]
+gente = [NodePath("../Multitud"), NodePath("../GenteBarra")]
+bailarines = NodePath("../Noche/BaileMauri")
+ocultar = [NodePath("../DJ"), NodePath("../Noche/Supra")]
+desactivar = [NodePath("../AnimacionDJ"), NodePath("../Noche/PuntoBaile")]
+puerta_cerrada = NodePath("../PuertaCalleCerrada")
+puerta_abierta = NodePath("../PuertaCalleAbierta")
+emergencia = NodePath("../Emergencia")
+amigos = [NodePath("../Noche/Mauri"), NodePath("../Noche/Sosa"), NodePath("../Noche/Tavo")]
+lugares_amigos = [NodePath("Reunion/Mauri"), NodePath("Reunion/Sosa"), NodePath("Reunion/Tavo")]
+lugar_jugador = NodePath("Reunion/Jugador")
+
+[node name="Reunion" type="Node3D" parent="Apagon"]
+
+[node name="Mauri" type="Marker3D" parent="Apagon/Reunion"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 6.600, 0.000, -2.500)
+
+[node name="Sosa" type="Marker3D" parent="Apagon/Reunion"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 7.300, 0.000, -1.300)
+
+[node name="Tavo" type="Marker3D" parent="Apagon/Reunion"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 6.900, 0.000, -3.900)
+
+[node name="Jugador" type="Marker3D" parent="Apagon/Reunion"]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -1.0000, 0.0000, 0.0000, 8.800, 0.000, -2.600)
+
+[node name="Laberinto" type="Node3D" parent="."]
+visible = false
+
+[node name="Sillon1" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9993, 0.0000, 0.0362, 0.0000, 1.0000, 0.0000, -0.0362, 0.0000, 0.9993, 1.624, 0.000, -6.900)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Sillon1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+shape = SubResource("Shape_mueble_0")
+
+[node name="Base" type="MeshInstance3D" parent="Laberinto/Sillon1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.225, 0.000)
+mesh = SubResource("Mesh_mueble_0")
+
+[node name="Respaldo" type="MeshInstance3D" parent="Laberinto/Sillon1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.292, 0.650, 0.000)
+mesh = SubResource("Mesh_mueble_1")
+
+[node name="Cajas2" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(1.0000, 0.0000, 0.0037, 0.0000, 1.0000, 0.0000, -0.0037, 0.0000, 1.0000, 1.609, 0.000, -5.485)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Cajas2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+shape = SubResource("Shape_mueble_1")
+
+[node name="Abajo" type="MeshInstance3D" parent="Laberinto/Cajas2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.310, 0.000)
+mesh = SubResource("Mesh_mueble_2")
+
+[node name="Arriba" type="MeshInstance3D" parent="Laberinto/Cajas2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040, 0.930, -0.030)
+mesh = SubResource("Mesh_mueble_3")
+
+[node name="Cajas3" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9967, 0.0000, 0.0817, 0.0000, 1.0000, 0.0000, -0.0817, 0.0000, 0.9967, 1.564, 0.000, -4.610)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Cajas3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+shape = SubResource("Shape_mueble_2")
+
+[node name="Abajo" type="MeshInstance3D" parent="Laberinto/Cajas3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.310, 0.000)
+mesh = SubResource("Mesh_mueble_4")
+
+[node name="Arriba" type="MeshInstance3D" parent="Laberinto/Cajas3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040, 0.930, -0.030)
+mesh = SubResource("Mesh_mueble_5")
+
+[node name="Heladera4" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9961, 0.0000, 0.0882, 0.0000, 1.0000, 0.0000, -0.0882, 0.0000, 0.9961, 1.651, 0.000, -1.750)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Heladera4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.400, 0)
+shape = SubResource("Shape_mueble_3")
+
+[node name="Cuerpo" type="MeshInstance3D" parent="Laberinto/Heladera4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.400, 0.000)
+mesh = SubResource("Mesh_mueble_6")
+
+[node name="Parlante5" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9997, 0.0000, 0.0253, 0.0000, 1.0000, 0.0000, -0.0253, 0.0000, 0.9997, 1.675, 0.000, -0.485)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Parlante5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("Shape_mueble_4")
+
+[node name="Cuerpo" type="MeshInstance3D" parent="Laberinto/Parlante5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.675, 0.000)
+mesh = SubResource("Mesh_mueble_7")
+
+[node name="Sillon6" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9989, 0.0000, 0.0476, 0.0000, 1.0000, 0.0000, -0.0476, 0.0000, 0.9989, 1.518, 0.000, 0.880)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Sillon6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+shape = SubResource("Shape_mueble_0")
+
+[node name="Base" type="MeshInstance3D" parent="Laberinto/Sillon6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.225, 0.000)
+mesh = SubResource("Mesh_mueble_0")
+
+[node name="Respaldo" type="MeshInstance3D" parent="Laberinto/Sillon6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.292, 0.650, 0.000)
+mesh = SubResource("Mesh_mueble_1")
+
+[node name="Barril7" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9999, 0.0000, -0.0121, 0.0000, 1.0000, 0.0000, 0.0121, 0.0000, 0.9999, 1.620, 0.000, 2.245)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Barril7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.500, 0)
+shape = SubResource("Shape_mueble_5")
+
+[node name="Tambor" type="MeshInstance3D" parent="Laberinto/Barril7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.500, 0.000)
+mesh = SubResource("Mesh_mueble_8")
+
+[node name="Cajas8" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9954, 0.0000, 0.0963, 0.0000, 1.0000, 0.0000, -0.0963, 0.0000, 0.9954, 1.683, 0.000, 4.625)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Cajas8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+shape = SubResource("Shape_mueble_1")
+
+[node name="Abajo" type="MeshInstance3D" parent="Laberinto/Cajas8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.310, 0.000)
+mesh = SubResource("Mesh_mueble_2")
+
+[node name="Arriba" type="MeshInstance3D" parent="Laberinto/Cajas8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040, 0.930, -0.030)
+mesh = SubResource("Mesh_mueble_3")
+
+[node name="Mesa9" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9999, 0.0000, 0.0113, 0.0000, 1.0000, 0.0000, -0.0113, 0.0000, 0.9999, 1.575, 0.000, 5.740)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Mesa9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.390, 0)
+shape = SubResource("Shape_mueble_6")
+
+[node name="Tapa" type="MeshInstance3D" parent="Laberinto/Mesa9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.750, 0.000)
+mesh = SubResource("Mesh_mueble_9")
+
+[node name="Pata00" type="MeshInstance3D" parent="Laberinto/Mesa9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.345, 0.360, -0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata02" type="MeshInstance3D" parent="Laberinto/Mesa9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.345, 0.360, 0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata20" type="MeshInstance3D" parent="Laberinto/Mesa9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.345, 0.360, -0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata22" type="MeshInstance3D" parent="Laberinto/Mesa9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.345, 0.360, 0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Cajas10" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9999, 0.0000, -0.0162, 0.0000, 1.0000, 0.0000, 0.0162, 0.0000, 0.9999, 1.505, 0.000, 7.140)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Cajas10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+shape = SubResource("Shape_mueble_7")
+
+[node name="Abajo" type="MeshInstance3D" parent="Laberinto/Cajas10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.310, 0.000)
+mesh = SubResource("Mesh_mueble_11")
+
+[node name="Arriba" type="MeshInstance3D" parent="Laberinto/Cajas10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040, 0.930, -0.030)
+mesh = SubResource("Mesh_mueble_12")
+
+[node name="Cajas11" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9971, 0.0000, -0.0764, 0.0000, 1.0000, 0.0000, 0.0764, 0.0000, 0.9971, 3.788, 0.000, -5.375)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Cajas11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+shape = SubResource("Shape_mueble_1")
+
+[node name="Abajo" type="MeshInstance3D" parent="Laberinto/Cajas11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.310, 0.000)
+mesh = SubResource("Mesh_mueble_2")
+
+[node name="Arriba" type="MeshInstance3D" parent="Laberinto/Cajas11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040, 0.930, -0.030)
+mesh = SubResource("Mesh_mueble_3")
+
+[node name="Mesa12" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9964, 0.0000, -0.0849, 0.0000, 1.0000, 0.0000, 0.0849, 0.0000, 0.9964, 3.713, 0.000, -4.260)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Mesa12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.390, 0)
+shape = SubResource("Shape_mueble_6")
+
+[node name="Tapa" type="MeshInstance3D" parent="Laberinto/Mesa12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.750, 0.000)
+mesh = SubResource("Mesh_mueble_9")
+
+[node name="Pata00" type="MeshInstance3D" parent="Laberinto/Mesa12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.345, 0.360, -0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata02" type="MeshInstance3D" parent="Laberinto/Mesa12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.345, 0.360, 0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata20" type="MeshInstance3D" parent="Laberinto/Mesa12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.345, 0.360, -0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata22" type="MeshInstance3D" parent="Laberinto/Mesa12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.345, 0.360, 0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Cajas13" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9998, 0.0000, 0.0220, 0.0000, 1.0000, 0.0000, -0.0220, 0.0000, 0.9998, 3.800, 0.000, -2.785)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Cajas13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+shape = SubResource("Shape_mueble_8")
+
+[node name="Abajo" type="MeshInstance3D" parent="Laberinto/Cajas13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.310, 0.000)
+mesh = SubResource("Mesh_mueble_13")
+
+[node name="Arriba" type="MeshInstance3D" parent="Laberinto/Cajas13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040, 0.930, -0.030)
+mesh = SubResource("Mesh_mueble_14")
+
+[node name="Parlante14" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9988, 0.0000, -0.0491, 0.0000, 1.0000, 0.0000, 0.0491, 0.0000, 0.9988, 3.731, 0.000, 2.375)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Parlante14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("Shape_mueble_4")
+
+[node name="Cuerpo" type="MeshInstance3D" parent="Laberinto/Parlante14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.675, 0.000)
+mesh = SubResource("Mesh_mueble_7")
+
+[node name="Sillon15" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9995, 0.0000, -0.0304, 0.0000, 1.0000, 0.0000, 0.0304, 0.0000, 0.9995, 3.885, 0.000, 3.740)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Sillon15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+shape = SubResource("Shape_mueble_0")
+
+[node name="Base" type="MeshInstance3D" parent="Laberinto/Sillon15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.225, 0.000)
+mesh = SubResource("Mesh_mueble_0")
+
+[node name="Respaldo" type="MeshInstance3D" parent="Laberinto/Sillon15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.292, 0.650, 0.000)
+mesh = SubResource("Mesh_mueble_1")
+
+[node name="Barril16" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9959, 0.0000, 0.0909, 0.0000, 1.0000, 0.0000, -0.0909, 0.0000, 0.9959, 3.753, 0.000, 5.105)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Barril16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.500, 0)
+shape = SubResource("Shape_mueble_5")
+
+[node name="Tambor" type="MeshInstance3D" parent="Laberinto/Barril16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.500, 0.000)
+mesh = SubResource("Mesh_mueble_8")
+
+[node name="Cajas17" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9976, 0.0000, 0.0695, 0.0000, 1.0000, 0.0000, -0.0695, 0.0000, 0.9976, 3.770, 0.000, 5.760)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Cajas17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+shape = SubResource("Shape_mueble_9")
+
+[node name="Abajo" type="MeshInstance3D" parent="Laberinto/Cajas17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.310, 0.000)
+mesh = SubResource("Mesh_mueble_15")
+
+[node name="Arriba" type="MeshInstance3D" parent="Laberinto/Cajas17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040, 0.930, -0.030)
+mesh = SubResource("Mesh_mueble_16")
+
+[node name="Mesa18" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9981, 0.0000, -0.0623, 0.0000, 1.0000, 0.0000, 0.0623, 0.0000, 0.9981, 8.395, 0.000, -7.200)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Mesa18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.390, 0)
+shape = SubResource("Shape_mueble_6")
+
+[node name="Tapa" type="MeshInstance3D" parent="Laberinto/Mesa18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.750, 0.000)
+mesh = SubResource("Mesh_mueble_9")
+
+[node name="Pata00" type="MeshInstance3D" parent="Laberinto/Mesa18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.345, 0.360, -0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata02" type="MeshInstance3D" parent="Laberinto/Mesa18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.345, 0.360, 0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata20" type="MeshInstance3D" parent="Laberinto/Mesa18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.345, 0.360, -0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata22" type="MeshInstance3D" parent="Laberinto/Mesa18"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.345, 0.360, 0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Cajas19" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9986, 0.0000, -0.0529, 0.0000, 1.0000, 0.0000, 0.0529, 0.0000, 0.9986, 8.453, 0.000, -6.335)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Cajas19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+shape = SubResource("Shape_mueble_10")
+
+[node name="Abajo" type="MeshInstance3D" parent="Laberinto/Cajas19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.310, 0.000)
+mesh = SubResource("Mesh_mueble_17")
+
+[node name="Arriba" type="MeshInstance3D" parent="Laberinto/Cajas19"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040, 0.930, -0.030)
+mesh = SubResource("Mesh_mueble_18")
+
+[node name="Cajas20" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9974, 0.0000, 0.0727, 0.0000, 1.0000, 0.0000, -0.0727, 0.0000, 0.9974, 8.326, 0.000, -4.175)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Cajas20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+shape = SubResource("Shape_mueble_1")
+
+[node name="Abajo" type="MeshInstance3D" parent="Laberinto/Cajas20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.310, 0.000)
+mesh = SubResource("Mesh_mueble_2")
+
+[node name="Arriba" type="MeshInstance3D" parent="Laberinto/Cajas20"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040, 0.930, -0.030)
+mesh = SubResource("Mesh_mueble_3")
+
+[node name="Mesa21" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9992, 0.0000, -0.0405, 0.0000, 1.0000, 0.0000, 0.0405, 0.0000, 0.9992, 8.306, 0.000, -3.060)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Mesa21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.390, 0)
+shape = SubResource("Shape_mueble_6")
+
+[node name="Tapa" type="MeshInstance3D" parent="Laberinto/Mesa21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.750, 0.000)
+mesh = SubResource("Mesh_mueble_9")
+
+[node name="Pata00" type="MeshInstance3D" parent="Laberinto/Mesa21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.345, 0.360, -0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata02" type="MeshInstance3D" parent="Laberinto/Mesa21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.345, 0.360, 0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata20" type="MeshInstance3D" parent="Laberinto/Mesa21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.345, 0.360, -0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata22" type="MeshInstance3D" parent="Laberinto/Mesa21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.345, 0.360, 0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Heladera22" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9990, 0.0000, 0.0451, 0.0000, 1.0000, 0.0000, -0.0451, 0.0000, 0.9990, 8.314, 0.000, -1.520)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Heladera22"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.400, 0)
+shape = SubResource("Shape_mueble_3")
+
+[node name="Cuerpo" type="MeshInstance3D" parent="Laberinto/Heladera22"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.400, 0.000)
+mesh = SubResource("Mesh_mueble_6")
+
+[node name="Parlante23" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9999, 0.0000, 0.0102, 0.0000, 1.0000, 0.0000, -0.0102, 0.0000, 0.9999, 8.479, 0.000, -0.255)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Parlante23"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("Shape_mueble_4")
+
+[node name="Cuerpo" type="MeshInstance3D" parent="Laberinto/Parlante23"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.675, 0.000)
+mesh = SubResource("Mesh_mueble_7")
+
+[node name="Cajas24" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9989, 0.0000, 0.0473, 0.0000, 1.0000, 0.0000, -0.0473, 0.0000, 0.9989, 8.366, 0.000, 0.335)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Cajas24"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+shape = SubResource("Shape_mueble_10")
+
+[node name="Abajo" type="MeshInstance3D" parent="Laberinto/Cajas24"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.310, 0.000)
+mesh = SubResource("Mesh_mueble_17")
+
+[node name="Arriba" type="MeshInstance3D" parent="Laberinto/Cajas24"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040, 0.930, -0.030)
+mesh = SubResource("Mesh_mueble_18")
+
+[node name="Barril25" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9970, 0.0000, -0.0777, 0.0000, 1.0000, 0.0000, 0.0777, 0.0000, 0.9970, 8.334, 0.000, 2.575)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Barril25"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.500, 0)
+shape = SubResource("Shape_mueble_5")
+
+[node name="Tambor" type="MeshInstance3D" parent="Laberinto/Barril25"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.500, 0.000)
+mesh = SubResource("Mesh_mueble_8")
+
+[node name="Cajas26" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9982, 0.0000, 0.0591, 0.0000, 1.0000, 0.0000, -0.0591, 0.0000, 0.9982, 8.310, 0.000, 3.415)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Cajas26"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+shape = SubResource("Shape_mueble_1")
+
+[node name="Abajo" type="MeshInstance3D" parent="Laberinto/Cajas26"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.310, 0.000)
+mesh = SubResource("Mesh_mueble_2")
+
+[node name="Arriba" type="MeshInstance3D" parent="Laberinto/Cajas26"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040, 0.930, -0.030)
+mesh = SubResource("Mesh_mueble_3")
+
+[node name="Mesa27" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9986, 0.0000, -0.0533, 0.0000, 1.0000, 0.0000, 0.0533, 0.0000, 0.9986, 8.467, 0.000, 4.530)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Mesa27"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.390, 0)
+shape = SubResource("Shape_mueble_6")
+
+[node name="Tapa" type="MeshInstance3D" parent="Laberinto/Mesa27"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.750, 0.000)
+mesh = SubResource("Mesh_mueble_9")
+
+[node name="Pata00" type="MeshInstance3D" parent="Laberinto/Mesa27"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.345, 0.360, -0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata02" type="MeshInstance3D" parent="Laberinto/Mesa27"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.345, 0.360, 0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata20" type="MeshInstance3D" parent="Laberinto/Mesa27"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.345, 0.360, -0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata22" type="MeshInstance3D" parent="Laberinto/Mesa27"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.345, 0.360, 0.570)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Sillon28" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9970, 0.0000, 0.0779, 0.0000, 1.0000, 0.0000, -0.0779, 0.0000, 0.9970, 8.374, 0.000, 6.170)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Sillon28"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+shape = SubResource("Shape_mueble_0")
+
+[node name="Base" type="MeshInstance3D" parent="Laberinto/Sillon28"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.225, 0.000)
+mesh = SubResource("Mesh_mueble_0")
+
+[node name="Respaldo" type="MeshInstance3D" parent="Laberinto/Sillon28"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.292, 0.650, 0.000)
+mesh = SubResource("Mesh_mueble_1")
+
+[node name="Cajas29" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9998, 0.0000, 0.0177, 0.0000, 1.0000, 0.0000, -0.0177, 0.0000, 0.9998, 8.416, 0.000, 7.505)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Cajas29"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+shape = SubResource("Shape_mueble_11")
+
+[node name="Abajo" type="MeshInstance3D" parent="Laberinto/Cajas29"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.310, 0.000)
+mesh = SubResource("Mesh_mueble_19")
+
+[node name="Arriba" type="MeshInstance3D" parent="Laberinto/Cajas29"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040, 0.930, -0.030)
+mesh = SubResource("Mesh_mueble_20")
+
+[node name="Sillon30" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9958, 0.0000, 0.0918, 0.0000, 1.0000, 0.0000, -0.0918, 0.0000, 0.9958, 9.950, 0.000, -0.400)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Sillon30"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+shape = SubResource("Shape_mueble_12")
+
+[node name="Base" type="MeshInstance3D" parent="Laberinto/Sillon30"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.225, 0.000)
+mesh = SubResource("Mesh_mueble_21")
+
+[node name="Respaldo" type="MeshInstance3D" parent="Laberinto/Sillon30"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.650, 0.292)
+mesh = SubResource("Mesh_mueble_22")
+
+[node name="Barril31" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9951, 0.0000, 0.0993, 0.0000, 1.0000, 0.0000, -0.0993, 0.0000, 0.9951, 10.600, 0.000, 4.600)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Barril31"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.500, 0)
+shape = SubResource("Shape_mueble_5")
+
+[node name="Tambor" type="MeshInstance3D" parent="Laberinto/Barril31"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.500, 0.000)
+mesh = SubResource("Mesh_mueble_8")
+
+[node name="Cajas32" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9952, 0.0000, -0.0981, 0.0000, 1.0000, 0.0000, 0.0981, 0.0000, 0.9952, 6.000, 0.000, 4.200)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Cajas32"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+shape = SubResource("Shape_mueble_1")
+
+[node name="Abajo" type="MeshInstance3D" parent="Laberinto/Cajas32"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.310, 0.000)
+mesh = SubResource("Mesh_mueble_2")
+
+[node name="Arriba" type="MeshInstance3D" parent="Laberinto/Cajas32"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040, 0.930, -0.030)
+mesh = SubResource("Mesh_mueble_3")
+
+[node name="Heladera33" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9949, 0.0000, -0.1012, 0.0000, 1.0000, 0.0000, 0.1012, 0.0000, 0.9949, 6.000, 0.000, -5.600)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Heladera33"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.400, 0)
+shape = SubResource("Shape_mueble_13")
+
+[node name="Cuerpo" type="MeshInstance3D" parent="Laberinto/Heladera33"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.400, 0.000)
+mesh = SubResource("Mesh_mueble_23")
+
+[node name="Sillon34" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9996, 0.0000, -0.0285, 0.0000, 1.0000, 0.0000, 0.0285, 0.0000, 0.9996, -4.800, 0.000, 1.400)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Sillon34"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+shape = SubResource("Shape_mueble_12")
+
+[node name="Base" type="MeshInstance3D" parent="Laberinto/Sillon34"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.225, 0.000)
+mesh = SubResource("Mesh_mueble_21")
+
+[node name="Respaldo" type="MeshInstance3D" parent="Laberinto/Sillon34"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.650, 0.292)
+mesh = SubResource("Mesh_mueble_22")
+
+[node name="Mesa35" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9996, 0.0000, -0.0287, 0.0000, 1.0000, 0.0000, 0.0287, 0.0000, 0.9996, -2.800, 0.000, 3.600)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Mesa35"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.390, 0)
+shape = SubResource("Shape_mueble_14")
+
+[node name="Tapa" type="MeshInstance3D" parent="Laberinto/Mesa35"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.750, 0.000)
+mesh = SubResource("Mesh_mueble_24")
+
+[node name="Pata00" type="MeshInstance3D" parent="Laberinto/Mesa35"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.570, 0.360, -0.345)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata02" type="MeshInstance3D" parent="Laberinto/Mesa35"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.570, 0.360, 0.345)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata20" type="MeshInstance3D" parent="Laberinto/Mesa35"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.570, 0.360, -0.345)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Pata22" type="MeshInstance3D" parent="Laberinto/Mesa35"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.570, 0.360, 0.345)
+mesh = SubResource("Mesh_mueble_10")
+
+[node name="Barril36" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9976, 0.0000, 0.0698, 0.0000, 1.0000, 0.0000, -0.0698, 0.0000, 0.9976, -6.200, 0.000, -0.600)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Barril36"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.500, 0)
+shape = SubResource("Shape_mueble_5")
+
+[node name="Tambor" type="MeshInstance3D" parent="Laberinto/Barril36"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.500, 0.000)
+mesh = SubResource("Mesh_mueble_8")
+
+[node name="Cajas37" type="StaticBody3D" parent="Laberinto"]
+transform = Transform3D(0.9990, 0.0000, -0.0438, 0.0000, 1.0000, 0.0000, 0.0438, 0.0000, 0.9990, -8.300, 0.000, 3.200)
+
+[node name="Forma" type="CollisionShape3D" parent="Laberinto/Cajas37"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.625, 0)
+shape = SubResource("Shape_mueble_1")
+
+[node name="Abajo" type="MeshInstance3D" parent="Laberinto/Cajas37"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000, 0.310, 0.000)
+mesh = SubResource("Mesh_mueble_2")
+
+[node name="Arriba" type="MeshInstance3D" parent="Laberinto/Cajas37"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.040, 0.930, -0.030)
+mesh = SubResource("Mesh_mueble_3")
+
+[node name="Busqueda" type="Node3D" parent="." node_paths=PackedStringArray("amigos", "supra", "pablo", "supra_atado", "porton", "aparece_pablo", "puerta_bano", "ruido_birras", "bano", "laberinto")]
+script = ExtResource("47_busqueda")
+task_id = &"busqueda"
+amigos = [NodePath("../Noche/Mauri"), NodePath("../Noche/Sosa"), NodePath("../Noche/Tavo")]
+supra = NodePath("../Noche/Supra")
+pablo = NodePath("../Noche/Pablo")
+supra_atado = NodePath("SupraAtado")
+porton = NodePath("Porton")
+aparece_pablo = NodePath("AparecePablo")
+puerta_bano = NodePath("PuertaBano")
+ruido_birras = NodePath("RuidoBirras")
+bano = NodePath("Bano")
+laberinto = NodePath("../Laberinto")
+
+[node name="SupraAtado" type="Marker3D" parent="Busqueda"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -11.000, 0.000, -6.650)
+
+[node name="AparecePablo" type="Marker3D" parent="Busqueda"]
+transform = Transform3D(-0.9397, 0.0000, -0.3420, 0.0000, 1.0000, 0.0000, 0.3420, 0.0000, -0.9397, -5.200, 0.000, 0.300)
+
+[node name="PuertaBano" type="Marker3D" parent="Busqueda"]
+transform = Transform3D(-0.9397, 0.0000, -0.3420, 0.0000, 1.0000, 0.0000, 0.3420, 0.0000, -0.9397, -7.200, 0.000, -2.400)
+
+[node name="RuidoBirras" type="Marker3D" parent="Busqueda"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -10.500, 0.000, 5.500)
+
+[node name="Porton" type="Marker3D" parent="Busqueda"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 11.200, 0.000, -3.000)
+
+[node name="Bano" type="Area3D" parent="Busqueda"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -9.000, 1.000, -5.400)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Zona" type="CollisionShape3D" parent="Busqueda/Bano"]
+shape = SubResource("Shape_bano")

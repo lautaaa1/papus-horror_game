@@ -16,6 +16,8 @@ const LINEAS_OBJETOS: Dictionary = {
 ## Puertas que se cierran una vez adentro (la de la calle y el portón) y las hojas abiertas que se sacan.
 @export var puertas_cerradas: Array[Node3D] = []
 @export var puertas_abiertas: Array[Node3D] = []
+## Los pibes adentro del boliche: aparecen recién cuando entrás.
+@export var grupo_adentro: Node3D
 
 ## Lo pone main: lo que tenés en el inventario.
 var objetos: Array[StringName] = []
@@ -34,6 +36,7 @@ func setup(active: bool, player: Player) -> void:
 	_player = player
 	_set_group_visible(active)
 	_set_doors_closed(not active)
+	_set_visible(grupo_adentro, not active)
 
 
 func speakers() -> Array[Npc]:
@@ -89,6 +92,7 @@ func _charla() -> DialogueLine:
 func _enter() -> void:
 	_set_group_visible(false)
 	_set_doors_closed(true)
+	_set_visible(grupo_adentro, true)
 	_player.global_transform = entrada.global_transform
 
 
@@ -102,5 +106,11 @@ func _set_doors_closed(closed: bool) -> void:
 
 
 func _set_group_visible(value: bool) -> void:
-	grupo.visible = value
-	grupo.process_mode = Node.PROCESS_MODE_INHERIT if value else Node.PROCESS_MODE_DISABLED
+	_set_visible(grupo, value)
+
+
+func _set_visible(node: Node3D, value: bool) -> void:
+	if node == null:
+		return
+	node.visible = value
+	node.process_mode = Node.PROCESS_MODE_INHERIT if value else Node.PROCESS_MODE_DISABLED

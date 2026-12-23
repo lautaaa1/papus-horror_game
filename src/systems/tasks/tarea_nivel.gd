@@ -27,3 +27,13 @@ func progress_text() -> String:
 ## NPCs que hablan en las charlas de esta tarea: la cámara enfoca al que habla.
 func speakers() -> Array[Npc]:
 	return []
+
+
+## Si devuelve true, main no le da a este NPC su charla de siempre (la tarea maneja lo que pasa con él).
+func handles_npc(_npc: Npc) -> bool:
+	return false
+
+
+## Opción elegida en una charla (por si la tarea la necesita).
+func choice(_tag: StringName) -> void:
+	pass

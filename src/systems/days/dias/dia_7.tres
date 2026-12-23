@@ -1,10 +1,80 @@
 [gd_resource type="Resource" script_class="DayData" format=3]
 
 [ext_resource type="Script" path="res://src/systems/days/day_data.gd" id="1_day_data"]
+[ext_resource type="Script" path="res://src/systems/tasks/tarea_data.gd" id="2_tarea"]
+[ext_resource type="Resource" path="res://assets/dialogos/tomi/dia7_mensaje.tres" id="3_mensaje"]
+
+[sub_resource type="Resource" id="T_previa"]
+script = ExtResource("2_tarea")
+id = &"previa"
+texto = "Ir al 264 con el Tomi y encontrarte con los pibes en la vereda"
+aviso_cama = "Esta noche es el 264. No me puedo quedar durmiendo."
+
+[sub_resource type="Resource" id="T_hablar_supra"]
+script = ExtResource("2_tarea")
+id = &"hablar_supra"
+texto = "Buscar al Supra en la barra"
+aviso_cama = "Esta noche es el 264. No me puedo quedar durmiendo."
+
+[sub_resource type="Resource" id="T_hablar_mauri"]
+script = ExtResource("2_tarea")
+id = &"hablar_mauri"
+texto = "Ir con el Mauri a la pista, al lado del DJ"
+aviso_cama = "Esta noche es el 264. No me puedo quedar durmiendo."
+
+[sub_resource type="Resource" id="T_hablar_sosa"]
+script = ExtResource("2_tarea")
+id = &"hablar_sosa"
+texto = "Encontrar al Fran, que vigila desde un rincón"
+aviso_cama = "Esta noche es el 264. No me puedo quedar durmiendo."
+
+[sub_resource type="Resource" id="T_hablar_tavo"]
+script = ExtResource("2_tarea")
+id = &"hablar_tavo"
+texto = "Hablar con el Tavo, al fondo de la pista"
+aviso_cama = "Esta noche es el 264. No me puedo quedar durmiendo."
+
+[sub_resource type="Resource" id="T_pablo_barra"]
+script = ExtResource("2_tarea")
+id = &"pablo_barra"
+texto = "Ir a la barra"
+aviso_cama = "Esta noche es el 264. No me puedo quedar durmiendo."
+
+[sub_resource type="Resource" id="T_pablo_bano"]
+script = ExtResource("2_tarea")
+id = &"pablo_bano"
+texto = "Ir al baño"
+aviso_cama = "Esta noche es el 264. No me puedo quedar durmiendo."
+
+[sub_resource type="Resource" id="T_pablo_pista"]
+script = ExtResource("2_tarea")
+id = &"pablo_pista"
+texto = "Volver a la pista"
+aviso_cama = "Esta noche es el 264. No me puedo quedar durmiendo."
+
+[sub_resource type="Resource" id="T_pablo_boliche"]
+script = ExtResource("2_tarea")
+id = &"pablo_boliche"
+texto = "Volver con el Tavo"
+aviso_cama = "Esta noche es el 264. No me puedo quedar durmiendo."
+
+[sub_resource type="Resource" id="T_apagon"]
+script = ExtResource("2_tarea")
+id = &"apagon"
+texto = "Se cortó la luz"
+aviso_cama = "Esta noche es el 264. No me puedo quedar durmiendo."
+
+[sub_resource type="Resource" id="T_busqueda"]
+script = ExtResource("2_tarea")
+id = &"busqueda"
+texto = "Encontrar a los pibes"
+aviso_cama = "Esta noche es el 264. No me puedo quedar durmiendo."
 
 [resource]
 script = ExtResource("1_day_data")
 numero = 7
 titulo = "Boliche 264"
 uber_habilitado = true
+tareas = Array[ExtResource("2_tarea")]([SubResource("T_previa"), SubResource("T_hablar_supra"), SubResource("T_hablar_mauri"), SubResource("T_hablar_sosa"), SubResource("T_hablar_tavo"), SubResource("T_pablo_barra"), SubResource("T_pablo_bano"), SubResource("T_pablo_pista"), SubResource("T_pablo_boliche"), SubResource("T_apagon"), SubResource("T_busqueda")])
+mensaje_inicio = ExtResource("3_mensaje")
 ausentes = Array[String](["Moya"])

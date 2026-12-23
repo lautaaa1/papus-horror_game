@@ -69,6 +69,8 @@ var _bone: Dictionary[StringName, int] = {}
 var _base: Dictionary[StringName, Quaternion] = {}
 var _parent_rest: Dictionary[StringName, Quaternion] = {}
 var _time: float = 0.0
+## Velocidad a mano (m/s) para muñecos sin cuerpo físico (la gente del boliche). Menor que cero: usa el cuerpo.
+var speed_override: float = -1.0
 var _phase: float = 0.0
 var _walk_blend: float = 0.0
 var _yaw: float = 0.0
@@ -97,7 +99,9 @@ func _process(delta: float) -> void:
 
 func _update_walk(delta: float) -> void:
 	var speed := 0.0
-	if body != null:
+	if speed_override >= 0.0:
+		speed = speed_override
+	elif body != null:
 		speed = Vector2(body.velocity.x, body.velocity.z).length()
 	var target := 1.0 if speed > min_walk_speed else 0.0
 	_walk_blend = move_toward(_walk_blend, target, WALK_BLEND_SPEED * delta)

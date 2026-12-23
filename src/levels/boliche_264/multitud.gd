@@ -1,6 +1,9 @@
 class_name Multitud
 extends Node3D
 ## Gente del boliche: aparecen al azar en un área, cada uno con su ropa y su forma de bailar, al ritmo de la música.
+## huir() los hace correr por la ruta hasta afuera, donde desaparecen (el apagón).
+
+signal se_fueron
 
 enum Baile { SALTO, BALANCEO, PUNO, GIRO, CABECEO }
 
@@ -21,10 +24,13 @@ const PEINADOS: Array[int] = [AvatarData.PeloEstilo.RAPADO, AvatarData.PeloEstil
 ## Qué tan movidos están (1 = la pista, menos = la barra).
 @export_range(0.0, 1.0) var energia: float = 1.0
 @export var semilla: int = 264
+## Camino por el que se van cuando huyen. En el primer punto se abren un poco; en el último desaparecen.
+@export var ruta: Array[Marker3D] = []
 
 var bailando: bool = true
 var _gente: Array[Dictionary] = []
 var _time: float = 0.0
+var _huyendo: bool = false
 
 
 func _ready() -> void:
@@ -91,7 +97,26 @@ func _random_look(rng: RandomNumberGenerator) -> AvatarData:
 	return data
 
 
+func huir() -> void:
+	bailando = false
+	if ruta.is_empty():
+		se_fueron.emit()
+		return
+	_huyendo = true
+	var rng := RandomNumberGenerator.new()
+	rng.seed = semilla + 1
+	for person: Dictionary in _gente:
+		person.paso = 0
+		person.espera = rng.randf_range(0.0, 2.2)
+		person.vel = rng.randf_range(3.0, 4.6)
+		person.desvio = Vector3(rng.randf_range(-1.6, 1.6), 0, rng.randf_range(-1.6, 1.6))
+		person.fuera = false
+
+
 func _process(delta: float) -> void:
+	if _huyendo:
+		_process_huida(delta)
+		return
 	_time += delta
 	for person: Dictionary in _gente:
 		var avatar: Avatar = person.avatar
@@ -133,3 +158,40 @@ func _process(delta: float) -> void:
 			animator.set(&"arms_up", up)
 			animator.set(&"knife_arm", fist)
 			animator.set(&"lean", lean)
+
+
+func _process_huida(delta: float) -> void:
+	var quedan := 0
+	for person: Dictionary in _gente:
+		if person.fuera:
+			continue
+		quedan += 1
+		var avatar: Avatar = person.avatar
+		var animator: Node = person.animator
+		animator.set(&"arms_up", 0.0)
+		animator.set(&"knife_arm", 0.0)
+		animator.set(&"lean", 0.0)
+		person.espera -= delta
+		if person.espera > 0.0:
+			animator.set(&"speed_override", 0.0)
+			continue
+		var target := to_local(ruta[person.paso].global_position)
+		if person.paso == 0:
+			target += person.desvio
+		var to := target - avatar.position
+		to.y = 0.0
+		if to.length() < 0.4:
+			person.paso += 1
+			if person.paso >= ruta.size():
+				person.fuera = true
+				avatar.visible = false
+				avatar.process_mode = Node.PROCESS_MODE_DISABLED
+			continue
+		avatar.position += to.normalized() * minf(person.vel * delta, to.length())
+		avatar.position.y = 0.0
+		avatar.rotation.y = lerp_angle(avatar.rotation.y, atan2(to.x, to.z), minf(delta * 10.0, 1.0))
+		animator.set(&"speed_override", person.vel)
+		animator.set(&"run", 1.0)
+	if quedan == 0:
+		_huyendo = false
+		se_fueron.emit()

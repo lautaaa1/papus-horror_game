@@ -6,6 +6,10 @@ extends Minijuego
 
 const AVATAR_SCENE: PackedScene = preload("res://src/entities/avatar/avatar.tscn")
 const SONG_PATH: String = "res://assets/audio/music/hollywood_swinging.mp3"
+## La versión del boliche usa un pedazo del tema del 264 (tempo fijo, medido del tema).
+const SONG_264: String = "res://assets/audio/music/boliche_baile.ogg"
+const GOLPE_264: float = 0.4478
+const FASE_264: float = 0.235
 const BEAT: float = 0.54
 const FIRST_BEAT: int = 6
 const CALM_NOTES: int = 24
@@ -29,6 +33,9 @@ const HIT_LINES: Array[String] = ["¡ESO, BOLUDO!", "Kanye estaría orgulloso.",
 const MAURI_MISS_LINES: Array[String] = ["Uh, me trabé, boludo.", "Esa no vale, me picaba la pierna.", "JAJAJA me re perdí."]
 const MISS_LINES: Array[String] = ["JAJAJAJA bailás como el Luquitas.", "Down, era la otra.", "JAJAJA ¿qué fue eso?", "Pelotudo, seguí el ritmo."]
 
+## Versión corta (la del boliche): menos letras y para la música del 264 mientras dura.
+@export var corto: bool = false
+
 var player_dancer: Node3D
 var _mauri: Npc
 var _notes: Array[Dictionary] = []
@@ -41,14 +48,20 @@ var _combo: int = 0
 var _track: Control
 var _judge_label: Label
 var _music: AudioStreamPlayer
+var _beat_list: PackedFloat32Array
 var _rigs: Dictionary = {}
 var _moves: Dictionary = {}
 
 
 func _ready() -> void:
+	if corto:
+		_pause_boliche(true)
+		tree_exiting.connect(_pause_boliche.bind(false))
 	build_stage(Color(0.06, 0.04, 0.08), Color(0.02, 0.0, 0.04))
-	var overlay := build_overlay("A BAILAR CON EL MAURI", "Mauri")
+	var overlay := build_overlay("A BAILAR CON EL MAURI EN EL 264" if corto else "A BAILAR CON EL MAURI", "Mauri")
 	_add_disco_lights()
+	if corto:
+		_build_boliche()
 	_mauri = spawn_friend(&"mauri", Vector3(-0.65, 0, 0), 0.0)
 	_mauri.set_physics_process(false)
 	_freeze_animator(_mauri)
@@ -147,13 +160,15 @@ func _mauri_dances(note: Dictionary) -> void:
 
 ## Primero una letra cada dos golpes; después una por golpe y a veces otra en el medio.
 func _build_notes() -> void:
-	var beats := GolpesHollywood.BEATS
+	var beats := _beats()
 	var index := FIRST_BEAT
-	for i: int in CALM_NOTES:
+	var calm := 12 if corto else CALM_NOTES
+	var fast := 28 if corto else FAST_BEATS
+	for i: int in calm:
 		_add_note(beats[index], TRAVEL_CALM)
 		index += 2
 	_fast_at = beats[index]
-	for i: int in FAST_BEATS:
+	for i: int in fast:
 		_add_note(beats[index], TRAVEL_FAST)
 		if randf() < FAST_EXTRA and index + 1 < beats.size():
 			_add_note((beats[index] + beats[index + 1]) / 2.0, TRAVEL_FAST)
@@ -192,7 +207,7 @@ func _animate() -> void:
 
 ## En qué golpe del tema estamos (con decimales), para que el vaivén vaya al ritmo real.
 func _beat_position(time: float) -> float:
-	var beats := GolpesHollywood.BEATS
+	var beats := _beats()
 	var index := beats.bsearch(time) - 1
 	if index < 0:
 		return maxf(time, 0.0) / BEAT
@@ -309,11 +324,12 @@ func _move_camera() -> void:
 
 
 func _start_music() -> void:
-	if not ResourceLoader.exists(SONG_PATH):
-		push_warning("MinijuegoBaile: falta la canción en %s" % SONG_PATH)
+	var path := SONG_264 if corto else SONG_PATH
+	if not ResourceLoader.exists(path):
+		push_warning("MinijuegoBaile: falta la canción en %s" % path)
 		return
 	_music = AudioStreamPlayer.new()
-	_music.stream = load(SONG_PATH)
+	_music.stream = load(path)
 	add_child(_music)
 	_music.volume_db = -4.0
 	_music.play()
@@ -401,3 +417,44 @@ func _add_disco_lights() -> void:
 		var tween := create_tween().set_loops()
 		tween.tween_property(light, "light_energy", 0.4, BEAT * (i + 1) / 2.0)
 		tween.tween_property(light, "light_energy", 2.5, BEAT * (i + 1) / 2.0)
+
+
+func _pause_boliche(paused: bool) -> void:
+	for player: Node in get_tree().get_nodes_in_group(&"musica_boliche"):
+		(player as AudioStreamPlayer3D).stream_paused = paused
+
+
+## Golpes del tema: los medidos de Hollywood Swinging, o los del pedazo del 264 (tempo fijo).
+func _beats() -> PackedFloat32Array:
+	if not corto:
+		return GolpesHollywood.BEATS
+	if _beat_list.is_empty():
+		for n: int in 120:
+			_beat_list.append(FASE_264 + n * GOLPE_264)
+	return _beat_list
+
+
+## El 264 alrededor: gente bailando en ronda, luces rojas y verdes y el cartel.
+func _build_boliche() -> void:
+	var gente := Multitud.new()
+	gente.cantidad = 42
+	gente.area = Vector2(13, 13)
+	gente.huecos = [Vector4(0, 0, 0, 2.3), Vector4(0, 0, 3.5, 3.4), Vector4(1.8, 0, 2.4, 1.8), Vector4(-1.8, 0, 2.4, 1.8)] as Array[Vector4]
+	gente.mirar_a = Vector3(0, 0, 0.01)
+	gente.golpe = GOLPE_264
+	gente.semilla = 2640
+	stage.add_child(gente)
+	for i: int in 4:
+		var light := OmniLight3D.new()
+		light.light_color = [Color(1, 0.1, 0.15), Color(0.2, 1, 0.35), Color(0.9, 0.2, 1), Color(1, 0.55, 0.2)][i]
+		light.light_energy = 2.0
+		light.omni_range = 9.0
+		light.position = Vector3(cos(i * TAU / 4.0) * 4.0, 3.2, sin(i * TAU / 4.0) * 4.0)
+		stage.add_child(light)
+	var cartel := Label3D.new()
+	cartel.text = "264"
+	cartel.font_size = 160
+	cartel.pixel_size = 0.01
+	cartel.modulate = Color(0.95, 0.95, 0.92)
+	cartel.position = Vector3(0, 3.2, -6.2)
+	stage.add_child(cartel)

@@ -71,6 +71,13 @@ const GOODBYES: Dictionary = {
 	&"tavo": "Dale, amigooo. Cuidate.",
 }
 const FLIPPER_TALKED: StringName = &"flipper_charlado"
+## Si todavía no es su turno en el orden de las tareas, el amigo te frena con esto (y no gasta su charla del día).
+const WAIT_LINES: Dictionary = {
+	&"supra": "¡Bancá, papu, que este tema es una locura! :v",
+	&"mauri": "¡Bancá que termina este tema, boludo!",
+	&"sosa": "Andá a dar una vuelta, wachin. Después hablamos.",
+	&"tavo": "¡Ahora no, amigooo! Andá a ver a los otros, después vení.",
+}
 const FLIPPER_TALK_TAG: StringName = &"flipper_charla"
 const TOMI_FLASHLIGHT: DialogueLine = preload("res://assets/dialogos/tomi/linterna.tres")
 const SOSA_FLIPPER: DialogueLine = preload("res://assets/dialogos/sosa/flipper.tres")
@@ -264,6 +271,7 @@ func _add_tasks_action() -> void:
 	_add_key_action(FRIENDS_ACTION, KEY_F)
 	_add_key_action(INVENTORY_ACTION, KEY_I)
 	_add_key_action(FLASHLIGHT_ACTION, KEY_L)
+	_add_key_action(Busqueda.TRAP_ACTION, KEY_Q)
 
 
 func _add_key_action(action: StringName, keycode: Key) -> void:
@@ -477,6 +485,9 @@ func _connect_npcs(level: Node3D) -> void:
 func _on_npc_spoken(npc: Npc) -> void:
 	if _dialogue_runner.is_running():
 		return
+	for tarea: TareaNivel in _active_tareas():
+		if tarea.handles_npc(npc):
+			return
 	var line := _line_for(npc)
 	if line == null:
 		return
@@ -488,6 +499,8 @@ func _on_npc_spoken(npc: Npc) -> void:
 func _line_for(npc: Npc) -> DialogueLine:
 	var key := StringName(npc.name)
 	for del_dia: CharlaDelDia in npc.del_dia:
+		if del_dia.dia == _day_cycle.current.numero and not key in _charlas_hoy and _not_its_turn(del_dia.tarea):
+			return _wait_line(npc)
 		if del_dia.dia == _day_cycle.current.numero and not key in _charlas_hoy:
 			_charlas_hoy.append(key)
 			_add_friendship(npc, FRIENDSHIP_DAY_TALK)
@@ -511,9 +524,26 @@ func _line_for(npc: Npc) -> DialogueLine:
 	if hint != null:
 		_charlas_hoy.append(hint_key)
 		return hint
-	if charlas == null:
+	if charlas == null and not GOODBYES.has(friend):
 		return npc.dialogue
 	return _day_talk(npc, friend)
+
+
+## La tarea de esta charla es de hoy pero todavía no le toca (las tareas van en orden).
+func _not_its_turn(task_id: StringName) -> bool:
+	if task_id.is_empty() or task_id in _tareas_hechas or _is_task_pending(task_id):
+		return false
+	for tarea: TareaData in _day_cycle.current.tareas:
+		if tarea.id == task_id:
+			return true
+	return false
+
+
+func _wait_line(npc: Npc) -> DialogueLine:
+	var line := DialogueLine.new()
+	line.speaker = String(npc.name)
+	line.text = WAIT_LINES.get(StringName(String(npc.name).to_lower()), "Después hablamos.")
+	return line
 
 
 ## Charlas nuevas cada día: assets/dialogos/<amigo>/dia<N>_extra<K>.tres, una por vez y sin repetir.
@@ -537,7 +567,7 @@ func _day_talk(npc: Npc, friend: StringName) -> DialogueLine:
 
 ## Si ya le ganaste todo y todavía no encontraste su trampa, te tira una pista de dónde está.
 func _trap_hint(friend: StringName) -> DialogueLine:
-	if not TRAPS.has(friend) or not _won_all(friend) or _level == null:
+	if not TRAPS.has(friend) or not _won_all(friend) or _level == null or _day_cycle.current.numero >= 7:
 		return null
 	var item_id: StringName = TRAPS[friend]
 	if item_id in _inventario:
@@ -591,6 +621,20 @@ func _connect_tareas(level: Node3D) -> void:
 		tarea.setup(pending, _player)
 		if pending:
 			_progreso[tarea.task_id] = tarea.progress_text()
+
+
+func _use_item(item_id: StringName) -> void:
+	_inventario.erase(item_id)
+
+
+func _active_tareas() -> Array[TareaNivel]:
+	var result: Array[TareaNivel] = []
+	if _level == null:
+		return result
+	for tarea: TareaNivel in get_tree().get_nodes_in_group(TareaNivel.GROUP):
+		if _level.is_ancestor_of(tarea) and _is_task_pending(tarea.task_id):
+			result.append(tarea)
+	return result
 
 
 ## Las tareas van en orden: solo está activa la primera que falta.
@@ -841,6 +885,8 @@ func _end_minigame(amount: int, amigo_id: StringName) -> void:
 
 
 func _on_choice_made(tag: StringName) -> void:
+	for tarea: TareaNivel in _active_tareas():
+		tarea.choice(tag)
 	if tag == FLIPPER_TAG or tag == FLIPPER_TALK_TAG:
 		if not FLIPPER_TALKED in _eventos_hechos:
 			_eventos_hechos.append(FLIPPER_TALKED)
@@ -1239,6 +1285,15 @@ func _prepare_tarea(tarea: TareaNivel) -> void:
 	var previa := tarea as Previa
 	if previa != null:
 		previa.objetos = _inventario.duplicate()
+	var busqueda := tarea as Busqueda
+	if busqueda != null:
+		busqueda.objetos = _inventario.duplicate()
+		if not busqueda.caught.is_connected(_restart_day):
+			busqueda.caught.connect(_restart_day)
+			busqueda.objeto_usado.connect(_use_item)
+	var pablo_boliche := tarea as PabloBoliche
+	if pablo_boliche != null:
+		pablo_boliche.camino = _pablo_path()
 	var adentro := tarea as PabloAdentro
 	if adentro != null:
 		adentro.camino = _pablo_path()
